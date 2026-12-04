@@ -1,11 +1,12 @@
-# Cricada
+# cricKGet
 
 IPL squad analysis: who played with whom, how age relates to performance, how complete each XI was across the roles a
 T20 side needs, and whether auctions filled the gaps.
 
 Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnjs). `index.html#csk` opens on a team.
-The page has four parts: a player network per franchise, a league-wide age chart, a team-by-season completeness grid,
-and an auction view for any team and auction.
+The page has five tabs: a player network per franchise, a league-wide age chart, a team-by-season completeness grid,
+how each squad was built (auction, trades, signings, retentions) with what happened to last season's gaps, and a
+player table. The last tab used is remembered.
 
 ## Questions
 
@@ -14,8 +15,8 @@ and an auction view for any team and auction.
    how good the slot holders were.
 3. **Can individual performances carry a squad with gaps?** Compare quality and star power (best three players) as
    predictors of win %.
-4. **Did auctions fill the gaps?** Link each sale to the buying team's gaps from the season before, then check who
-   played and held those slots afterwards.
+4. **Did auctions fill the gaps?** Link each sale, trade, signing and retention to the team's gaps from the season
+   before, then check who held those slots afterwards and how they came to the team.
 
 ## Findings so far
 
@@ -29,6 +30,10 @@ and an auction view for any team and auction.
 - 80% of gaps at least halve the next season, and it makes no difference whether the team bought a player with that
   role (79%) or not (81%). Most gaps close on their own (regression to the mean, existing players moving roles).
 - Buys hold a gap slot in 16% of its matches after a regular auction and 71% after a mega auction.
+- Who held a gap slot the next season, after a regular auction: players already in the squad 70% (retained 25%,
+  kept on 38%, no record 7%), auction buys 15%, trades and signings 3%, still short 12%. After a mega auction: auction
+  buys 71%, already in the squad 16%. Between mega auctions gaps are mostly closed by the players a team already has.
+- Trades fit a gap of the team trading in about as often as auction buys do (13% of trades with an earlier role).
 - Price rank tracks the buy's best earlier role score only weakly (r = 0.20). 97% of the top 10% most expensive buys
   played that season, against 52% of the cheapest half. Buys with no IPL record are 47% of buys and 24% of spend.
 
@@ -38,8 +43,8 @@ than predicting one.
 ## Open questions
 
 - Does a gap that stays open cost wins, after allowing for quality elsewhere in the XI?
-- Retentions, trades and injury replacements are missing from the auction data; adding them would show the full set
-  of ways teams fill a gap.
+- Replacement signings are listed only for some years (2011, 2012, 2014, 2015); a fuller list would move some
+  "no record" players into replacements (Phil Salt at KKR in 2024, for one).
 - Which roles are cheapest to fill per unit of quality at auction?
 - Extend to other T20 leagues on Cricsheet (BBL, PSL, CPL, SA20) with the same scripts.
 
@@ -55,6 +60,7 @@ Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnj
 | Birth dates, full names | Wikidata SPARQL on ESPNcricinfo ID (P2697) | cached in `data/wikidata_cache.json` |
 | Bowling style, listed role | Wikipedia cricketer infoboxes | `data/wiki_roles.csv` |
 | Auction sales and prices | Wikipedia "List of YYYY Indian Premier League personnel changes" | 2009 to 2026; no page for 2008 |
+| Retentions, trades, signings | same pages | retention lists for 2011, 2014, 2018–2026; trades most years |
 
 ESPNcricinfo blocks automated access (Akamai 403), so it is not scraped.
 
@@ -83,7 +89,8 @@ python3 -I scripts/analyse_completeness.py   # prints win % against coverage, qu
 python3 -I scripts/sensitivity_roles.py      # same, with each role threshold varied
 python3 -I scripts/fetch_auctions.py      # -> data/raw/wiki_auction/YYYY.html (cached)
 python3 -I scripts/parse_auctions.py --resolve   # -> data/auctions.csv (--resolve follows Wikipedia redirects; cached)
-python3 -I scripts/build_auctions.py      # -> data/auction_buys.csv, auction_gaps.csv, auctions.json
+python3 -I scripts/parse_moves.py         # -> data/squad_moves.csv (retentions, trades, replacement and other signings)
+python3 -I scripts/build_auctions.py      # -> data/acquisitions.csv, auction_gaps.csv, auctions.json
 python3 -I scripts/analyse_auctions.py    # prints targeting, gap closure and price results
 python3 -I scripts/render.py              # -> dashboard/index.html
 ```
@@ -140,7 +147,7 @@ Coverage = filled/14, quality = mean slot z. Star power = mean of the team's thr
 best three players add little once quality is in. These use the same season's performances, so they describe the
 team that played; a predictive version (for judging auctions) should score players on their earlier seasons.
 
-## Auctions
+## Auctions and other moves
 
 `parse_auctions.py` reads each year's sold-player tables (merged cells expanded, columns found by name) and links
 players by Wikipedia page to ESPNcricinfo ID to Cricsheet name, with a name match as fallback. It finds 1,556 sales,
@@ -157,7 +164,18 @@ played an IPL match.
 - Mega auctions (2011, 2014, 2018, 2022, 2025) are flagged: squads were mostly rebuilt, so last season's gaps say less.
 - The chance baseline in `analyse_auctions.py` scores each team's buys against a random other team's gaps in the same
   auction.
-- Only sales are included: retentions, trades and replacement signings are not.
+
+`parse_moves.py` reads the retention, trade (transfer, trading window), replacement and signing tables on the same
+pages: 1,183 rows. Retention lists appear per team, so the team comes from the caption or the header just before
+each table; 2009–2013 trades are written as "To <team> <player>" cells. Totals match published figures where known
+(18 retained in 2018, 46 in 2025, 173 in 2026). Salaries are parsed when the table gives one; a bracketed dollar
+conversion after a rupee figure is ignored.
+
+`build_auctions.py` gives each player who joined or stayed with a team for a season one way they came (first match
+wins): auction, trade, replacement, signing, retained (published list), **kept on** (no list entry, but played for the
+team the season before: a contract carried over, which is how most squads continued between mega auctions before
+2018), or **no record** (played, but none of the above). Each gap slot's next season is then split by how the holders
+came, plus the share still short.
 
 ## Licences
 

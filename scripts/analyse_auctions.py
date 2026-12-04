@@ -1,9 +1,9 @@
-"""Do teams buy for last season's gaps, and do those buys fill them? Reads data/auction_*.csv."""
+"""Do teams buy for last season's gaps, and who fills them? Reads data/acquisitions.csv and data/auction_gaps.csv."""
 import os
 import numpy as np, pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-b = pd.read_csv(f"{ROOT}/data/auction_buys.csv"); g = pd.read_csv(f"{ROOT}/data/auction_gaps.csv")
+A = pd.read_csv(f"{ROOT}/data/acquisitions.csv"); b = A[A.how == "auction"].copy(); g = pd.read_csv(f"{ROOT}/data/auction_gaps.csv")
 b["has_prior"] = b.prior_roles.notna(); b["targets_gap"] = b.targets.notna()
 b["played"] = b.matches_after > 0
 pct = lambda x: f"{100 * x:.0f}%"
@@ -53,3 +53,16 @@ print(f"  r(price percentile, earlier best role score) = {np.corrcoef(d.price_pc
 print(f"  expensive buys (top 10% of their auction) that played: {pct(b[b.price_pct >= 0.9].played.mean())}; "
       f"cheapest half: {pct(b[b.price_pct <= 0.5].played.mean())}")
 print(f"  buys with no IPL record: {pct((~b.has_prior).mean())} of buys, {pct(spend(b[~b.has_prior]) / spend(b))} of spend")
+
+# 4. who held last season's gap slots?
+HOW = ["auction", "trade", "replacement", "signing", "retained", "kept", "other"]
+gg = g[g.short_after.notna()]
+print("\n== Who held last season's gap slots (share of slot-matches; the rest is still short)")
+for label, d in [("all", gg), ("regular", gg[~gg.mega]), ("mega", gg[gg.mega])]:
+    print(f"  {label:8} " + ", ".join(f"{h_} {pct(d[f'held_{h_}'].mean())}" for h_ in HOW) + f", short {pct(d.short_after.mean())}")
+t = A[A.how == "trade"]; tp = t[t.prior_roles.notna()]
+tp_fit = [fits(r, gs.get((r.season, r.team), set())) for r in tp.itertuples()]
+print(f"\n  trades: {len(t)}, {len(tp)} with an earlier role, {pct(np.mean(tp_fit))} of those fit a gap of the team trading in")
+print(f"  gaps with a trade for the role: {g.traded_for.notna().sum()}")
+print("\n  players per team-season by how they came: " +
+      ", ".join(f"{h_} {A[A.how == h_].groupby(['season', 'team']).size().reindex(A.groupby(['season', 'team']).size().index, fill_value=0).mean():.1f}" for h_ in HOW))

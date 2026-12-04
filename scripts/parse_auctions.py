@@ -43,7 +43,7 @@ def franchise(cell, year):
 
 
 def amount(cell, header):
-    c = cell.replace(",", "")
+    c = re.sub(r"\(.*?\)", "", cell).replace(",", "")   # drop "(US$210,000)" conversions after a rupee price
     m = re.search(r"(\d+(?:\.\d+)?)", c)
     if not m:
         return None, None
@@ -124,9 +124,8 @@ def resolve_redirects():
         time.sleep(6)
 
 
-def main():
-    if "--resolve" in sys.argv:
-        resolve_redirects()
+def make_linker():
+    """cell -> (wiki title, player name, Cricsheet id or ''), via Wikipedia link -> ESPNcricinfo ID, then name."""
     wiki = list(csv.DictReader(open(f"{ROOT}/data/wiki_roles.csv")))
     title_ci = {r["title"]: r["cricinfo"] for r in wiki if r["title"]}
     ipl = json.load(open(f"{ROOT}/data/ipl.json"))
@@ -135,8 +134,23 @@ def main():
     for t in ipl["teams"]:
         for p in t["players"]:
             name_id.setdefault(norm(p["name"]), p["id"])
-    rp = f"{ROOT}/data/raw/wiki_redirects.json"     # link title -> canonical page title (scripts/resolve_redirects)
+    rp = f"{ROOT}/data/raw/wiki_redirects.json"     # link title -> canonical page title (--resolve)
     redirects = json.load(open(rp)) if os.path.exists(rp) else {}
+
+    def link(cell, text=None):
+        a = cell.find("a", title=True) if cell is not None else None
+        title = a.get("title", "") if a else ""
+        title = redirects.get(title, title)
+        raw = text if text is not None else (cell.get_text(" ", strip=True) if cell is not None else "")
+        pname = re.sub(r"\s*[\[(†*].*$", "", raw).strip()
+        return title, pname, ci_id.get(title_ci.get(title, ""), "") or name_id.get(norm(pname), "")
+    return link
+
+
+def main():
+    if "--resolve" in sys.argv:
+        resolve_redirects()
+    link = make_linker()
     out, report = [], []
     for y in range(2009, 2027):
         path = f"{ROOT}/data/raw/wiki_auction/{y}.html"
@@ -170,11 +184,7 @@ def main():
                 if not fr or amt is None:
                     continue
                 base, _ = amount(get(ci_base), heads[ci_base] if ci_base is not None else "")
-                a = cells[ci_name].find("a")
-                title = a.get("title", "") if a else ""
-                title = redirects.get(title, title)
-                pname = re.sub(r"\s*[\[(†*].*$", "", get(ci_name)).strip()
-                pid = ci_id.get(title_ci.get(title, ""), "") or name_id.get(norm(pname), "")
+                title, pname, pid = link(cells[ci_name])
                 if cur == "USD":
                     amt, base = amt / 1e5 * USD_INR[y], (base / 1e5 * USD_INR[y]) if base else None
                 rows_y.append(dict(season=y, franchise=fr, player=pname, wiki_title=title, player_id=pid,
