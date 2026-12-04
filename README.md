@@ -3,7 +3,7 @@
 IPL squad analysis: who played with whom, how age relates to performance, how complete each XI was across the roles a
 T20 side needs, and whether auctions filled the gaps.
 
-Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnjs). `index.html#csk` opens on a team.
+Open `dashboard/index.html` (data and D3 embedded; works offline). `index.html#csk` opens on a team.
 The page has five tabs: a player network per franchise, a league-wide age chart, a team-by-season completeness grid,
 how each squad was built (auction, trades, signings, retentions) with what happened to last season's gaps, and a
 player table. The last tab used is remembered.
@@ -48,7 +48,7 @@ than predicting one.
 - Which roles are cheapest to fill per unit of quality at auction?
 - Extend to other T20 leagues on Cricsheet (BBL, PSL, CPL, SA20) with the same scripts.
 
-Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnjs). `index.html#csk` opens on a team.
+Open `dashboard/index.html` (data and D3 embedded; works offline). `index.html#csk` opens on a team.
 
 ## Data
 
@@ -104,6 +104,22 @@ Python 3 with `scipy` and `beautifulsoup4` + `lxml`.
 Renames are merged: Delhi Daredevils/Capitals, Kings XI Punjab/Punjab Kings, Royal Challengers Bangalore/Bengaluru,
 Rising Pune Supergiants/Supergiant. Deccan Chargers and Sunrisers Hyderabad are kept apart (different owners).
 Former teams: Deccan Chargers, Pune Warriors, Kochi Tuskers Kerala, Rising Pune Supergiant, Gujarat Lions.
+
+## Network view
+
+The page design (dark theme, inspector panel, teammate path finder) started from a hand-edited copy of the dashboard;
+`dashboard/template.html` is that page with the data replaced by placeholders, and `render.py` inlines D3 from
+`vendor/` so the page works offline.
+
+- **Layout.** *Grouped* (default) finds teammate groups with Louvain community detection on games played together,
+  then draws each group as a compact spiral (best-linked players in the middle), with groups in era order and
+  captioned with the middle 80% of their seasons. Groups of one or two players join "Few shared games". Links
+  between groups are drawn faint. *Free* is a force layout with unlinked players on a ring outside. Both layouts
+  are settled before drawing, and labels that would overlap are dropped.
+- **Size by: network position.** Computed on the links drawn, so they change with the seasons and the threshold:
+  teammates linked (degree); games with linked teammates (weighted degree); bridging between groups (betweenness,
+  unweighted, normalised); linked to well-linked players (eigenvector centrality on games together).
+- **Colour by.** Teammate group, role, or first season in the window.
 
 ## Definitions
 

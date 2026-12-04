@@ -16,6 +16,9 @@ auc = open(f"{ROOT}/data/auctions.json").read()
 json.loads(auc)
 assert "/*AUC*/null" in html
 html = html.replace("/*AUC*/null", auc.replace("</", "<\\/"))
+d3 = open(f"{ROOT}/vendor/d3.v7.9.0.min.js").read().strip()   # inlined so the page works offline
+assert "/*D3*/" in html
+html = html.replace("/*D3*/", d3.replace("</", "<\\/"), 1)
 out = f"{ROOT}/dashboard/index.html"
 open(out, "w").write(html)
 print(out, f"{len(html)/1e6:.1f} MB")
