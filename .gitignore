@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+# raw Cricsheet downloads (fetch with scripts/get_cricsheet.sh)
+data/raw/*.zip
+data/raw/ipl/
+data/raw/intl/
+data/raw/people.csv

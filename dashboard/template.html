@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPL Player Networks</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff;
+  --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --edge: #8a8a8a; --accent: #3a225d;
+  --s4: #f2a600; --blankc: #ec4647;
+  --seq-0: #eaf3fe; --seq-1: #0e3d7e; --div-lo: #ec4647; --div-mid: #efefef; --div-hi: #1b64be;
+  /* franchise colours, loosely after each team's kit, stepped apart so neighbours stay distinguishable */
+  --t-kkr: #6a4ce2; --t-csk: #e0a800; --t-mi: #1f5fbf; --t-rcb: #d62828; --t-dc: #2bb3d9;
+  --t-pbks: #a0522d; --t-rr: #e8489a; --t-srh: #f47230; --t-gt: #44546a; --t-lsg: #00a878; --t-old: #b0b0b0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919;
+    --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --edge: #8a8a8a; --accent: #b9a3e3;
+    --s4: #d28e05; --blankc: #eb6263;
+    --seq-0: #1d2a3a; --seq-1: #84b9f3; --div-lo: #eb6263; --div-mid: #383838; --div-hi: #519ced;
+    --t-kkr: #9887ef; --t-csk: #f2c200; --t-mi: #4a8ae8; --t-rcb: #eb5555; --t-dc: #4cc6e8;
+    --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #8a9bb5; --t-lsg: #1cc28e; --t-old: #6a6a6a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919;
+  --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --edge: #8a8a8a; --accent: #b9a3e3;
+    --s4: #d28e05; --blankc: #eb6263;
+    --seq-0: #1d2a3a; --seq-1: #84b9f3; --div-lo: #eb6263; --div-mid: #383838; --div-hi: #519ced;
+  --t-kkr: #9887ef; --t-csk: #f2c200; --t-mi: #4a8ae8; --t-rcb: #eb5555; --t-dc: #4cc6e8;
+  --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #8a9bb5; --t-lsg: #1cc28e; --t-old: #6a6a6a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 24px 8px; max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 2px; font-weight: 650; }
+h2 { font-size: 15px; margin: 0; font-weight: 600; }
+.sub { color: var(--ink-2); margin: 0; }
+.filters { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--grid); }
+.filters .row { max-width: 1400px; margin: 0 auto; padding: 10px 24px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+label.ctl { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+select, input[type=search] { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; }
+input[type=range] { accent-color: var(--accent); }
+main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
+.card-head { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.card-head .ctls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.note { color: var(--ink-2); font-size: 12.5px; margin: 6px 0 0; }
+.legend { display: flex; gap: 6px 14px; flex-wrap: wrap; color: var(--ink-2); font-size: 12.5px; }
+.legend span::before, .legend button::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--c); margin-right: 5px; vertical-align: -1px; }
+.legend .ovs::before { background: none; border: 1.5px dashed var(--ink-2); width: 9px; height: 9px; }
+.legend .trend::before { width: 16px; height: 2px; border-radius: 1px; background: var(--ink); vertical-align: 3px; }
+.legend button { font: inherit; color: var(--ink-2); background: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 2px 8px; cursor: pointer; }
+.legend button:hover { border-color: var(--axis); }
+.legend button[aria-pressed="true"] { border-color: var(--ink-2); color: var(--ink); }
+.legend.dim button[aria-pressed="false"] { opacity: .45; }
+.net-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; }
+#net { width: 100%; height: 640px; display: block; cursor: grab; }
+#net:active { cursor: grabbing; }
+#side { border-left: 1px solid var(--grid); padding-left: 14px; max-height: 640px; overflow: auto; font-size: 13px; }
+#side h3 { margin: 0 0 4px; font-size: 15px; }
+#side table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#side td { padding: 2px 0; border-bottom: 1px solid var(--grid); }
+#side td:last-child { text-align: right; }
+#side .muted { color: var(--ink-2); }
+#side tr.mate { cursor: pointer; }
+#side tr.mate:hover td { color: var(--accent); }
+#scatter { width: 100%; height: 560px; display: block; }
+.axis text { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.axis path, .axis line { stroke: var(--axis); }
+.grid line { stroke: var(--grid); }
+.grid path { display: none; }
+.axis-title { fill: var(--ink-2); font-size: 12px; }
+.lbl { fill: var(--ink); font-size: 11.5px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.node circle { stroke: var(--surface); stroke-width: 1.5px; }
+.node.ovs circle:not(.hit) { stroke: var(--ink-2); stroke-dasharray: 2.5 2; stroke-width: 1.2px; }
+.node { transition: opacity .15s; }
+.faded { opacity: .12; }
+.edge { stroke: var(--edge); }
+.edge.hi { stroke: var(--accent); }
+.band { fill: var(--ink); opacity: .09; }
+.trendline { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; }
+.trenddot { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ring); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px;
+  padding: 8px 10px; font-size: 12.5px; max-width: 280px; display: none; font-variant-numeric: tabular-nums; }
+#tip b { display: block; font-size: 13px; margin-bottom: 2px; }
+#tip .k { color: var(--ink-2); }
+#tip hr { border: 0; border-top: 1px solid var(--grid); margin: 6px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+.tbl-wrap { overflow: auto; max-height: 480px; margin-top: 10px; }
+table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+table.data th, table.data td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+table.data th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 600; cursor: pointer; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.comp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
+#heat { width: 100%; display: block; }
+#heat rect.cell { stroke: var(--surface); stroke-width: 2px; cursor: pointer; }
+#heat rect.cell.sel { stroke: var(--ink); stroke-width: 2px; }
+#heat text { fill: var(--ink-2); font-size: 11.5px; }
+#compSc { width: 100%; height: 320px; display: block; }
+#aucGaps { font-size: 13px; }
+#aucGaps table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#aucGaps td { padding: 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+#aucGaps td.num { text-align: right; white-space: nowrap; padding-left: 6px; }
+#aucBuys td.l { text-align: left; white-space: normal; min-width: 120px; }
+.tag { display: inline-block; padding: 0 6px; border-radius: 9px; font-size: 11.5px; background: var(--grid); color: var(--ink); }
+.tag.hit { background: var(--accent); color: var(--surface); }
+.muted { color: var(--ink-2); }
+h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2); }
+#compSide { font-size: 13px; }
+#compSide h3 { margin: 0 0 2px; font-size: 15px; }
+#compSide .muted { color: var(--ink-2); }
+#compSide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+#compSide td { padding: 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+#compSide td.num { text-align: right; white-space: nowrap; padding-left: 6px; }
+.fillbar { display: flex; gap: 2px; height: 8px; margin: 3px 0 2px; width: 100%; }
+.fillbar span { display: block; height: 100%; border-radius: 2px; }
+.f-filled { background: var(--s1); } .f-weak { background: var(--s4); } .f-blank { background: var(--blankc); }
+.leg-fill span::before { border-radius: 2px !important; }
+.btn { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 3px 10px; cursor: pointer; margin-top: 8px; }
+.btn:hover { border-color: var(--ink-2); }
+@media (max-width: 900px) {
+  .comp-wrap { grid-template-columns: 1fr; }
+  .net-wrap { grid-template-columns: 1fr; }
+  #side { border-left: 0; padding-left: 0; border-top: 1px solid var(--grid); padding-top: 10px; max-height: none; }
+  #net { height: 480px; }
+  header, .filters .row, main { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>IPL player networks</h1>
+  <p class="sub" id="subtitle"></p>
+</header>
+<div class="filters"><div class="row">
+  <label class="ctl">Seasons <select id="from"></select> to <select id="to"></select></label>
+</div></div>
+<main>
+  <section class="card">
+    <div class="card-head">
+      <h2>Who played with whom</h2>
+      <div class="ctls">
+        <label class="ctl">Team <select id="team"></select></label>
+        <label class="ctl">Find player <input type="search" id="find" list="names" placeholder="Name" size="14"></label>
+        <datalist id="names"></datalist>
+      </div>
+    </div>
+    <div class="card-head">
+      <div class="legend" id="legendNet"></div>
+      <div class="ctls">
+        <label class="ctl">Size by <select id="sizeBy"></select></label>
+        <label class="ctl">Link if at least <input type="range" id="minShared" min="1" max="40" value="5"> <span id="minSharedV">5</span> games together</label>
+      </div>
+    </div>
+    <div class="net-wrap">
+      <svg id="net" role="img" aria-label="Network of players linked by matches played together"></svg>
+      <aside id="side"></aside>
+    </div>
+    <p class="note" id="netNote"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Performance by age, all teams</h2>
+      <div class="ctls"><label class="ctl">Y axis <select id="yStat"></select></label></div>
+    </div>
+    <div class="legend" id="legendSc"></div>
+    <svg id="scatter" role="img" aria-label="Each player's season: age against the selected statistic, coloured by team, with the median at each age"></svg>
+    <p class="note" id="scNote"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>How complete was each XI?</h2>
+      <div class="ctls"><label class="ctl">Colour by <select id="heatBy">
+        <option value="coverage">Slots filled (coverage)</option>
+        <option value="quality">Quality of the slot holders</option>
+        <option value="win_pct">Win %</option>
+      </select></label></div>
+    </div>
+    <p class="note" style="margin:0 0 8px">Every XI is checked against 14 slots: two openers, a No. 3–4, a middle-order batter, a finisher; two bowlers each for the powerplay, the middle overs and the death; a spinner, a wicketkeeper and a sixth bowler.
+      A bowler who regularly bowls in two phases fills a seat in both. A slot is filled when someone in that XI held the role that season and scored at least <span id="replV"></span> against the league; weak when the holder scored lower; blank when nobody held the role.
+      Cells average over the season's matches. Click a cell for the slot breakdown.</p>
+    <div class="comp-wrap">
+      <div>
+        <div class="legend" id="legendHeat"></div>
+        <svg id="heat" role="img" aria-label="Team by season grid of squad completeness"></svg>
+      </div>
+      <aside id="compSide"></aside>
+    </div>
+    <div class="comp-wrap" style="margin-top:12px">
+      <div>
+        <h3 class="mini">Role quality against results, every team-season</h3>
+        <svg id="compSc" role="img" aria-label="Team-season role quality against win percentage"></svg>
+      </div>
+      <div id="compStats" class="note"></div>
+    </div>
+  </section>
+
+  <section class="card" id="aucCard">
+    <div class="card-head">
+      <h2>Did the auction fill the gaps?</h2>
+      <div class="ctls"><label class="ctl">Team <select id="aucTeam"></select></label>
+        <label class="ctl">Auction before <select id="aucSeason"></select></label></div>
+    </div>
+    <p class="note" style="margin:0 0 8px">A gap is a slot the team was short in (weak or blank) in at least <span id="gapV"></span> of last season's matches.
+      Each buy is described by the roles he held in his most recent earlier IPL season, so nothing he did after the auction counts.
+      A buy targets a gap when one of those roles is a gap slot. Clicking a cell in the grid above picks the auction before that season.
+      Sales only: retentions, trades and injury replacements are not included.</p>
+    <div class="comp-wrap auc-wrap">
+      <div><h3 class="mini">Buys</h3><div class="tbl-wrap" style="max-height:420px;margin-top:0"><table class="data" id="aucBuys"></table></div></div>
+      <aside id="aucGaps"></aside>
+    </div>
+    <div id="aucStats" class="note" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary id="tblTitle">Player table</summary>
+      <div class="tbl-wrap"><table class="data" id="tbl"></table></div>
+    </details>
+  </section>
+  <p class="note">Data: Cricsheet ball-by-ball records (cricsheet.org). Birth dates and full names from Wikidata, matched on ESPNcricinfo player ID.
+    Nationality is the side a player has played most internationals for (Wikidata for Afghans, whom Cricsheet does not cover, and for uncapped players).
+    Roles are inferred from the selected seasons: bowler means at least 1.5 overs a game on average, batter means at least 8 balls faced a game or 15 runs an innings.
+    Impact score is runs plus 20 per wicket.</p>
+</main>
+<div id="tip"></div>
+
+<script>
+const DATA = /*DATA*/null;
+const COMP = /*COMP*/null;
+const AUC = /*AUC*/null;
+
+// ---------- stat definitions ----------
+// network/table floors apply to the whole window; scatter floors apply per player-season
+const FLOOR = {net: {bf: 60, bb: 120}, season: {bf: 50, bb: 72}};
+const STATS = [
+  {k: "impact", label: "Impact score (runs + 20 per wicket)", f: t => t.r + 20 * t.w},
+  {k: "m", label: "Matches", f: t => t.m},
+  {k: "r", label: "Runs", f: t => t.r, need: "bat"},
+  {k: "w", label: "Wickets", f: t => t.w, need: "bowl"},
+  {k: "sr", label: "Batting strike rate", f: (t, F) => t.bf >= F.bf ? 100 * t.r / t.bf : null, bat: true},
+  {k: "avg", label: "Batting average", f: (t, F) => t.bf >= F.bf && t.out > 0 ? t.r / t.out : null, bat: true},
+  {k: "rpi", label: "Runs per innings", f: (t, F) => t.bf >= F.bf && t.inn > 0 ? t.r / t.inn : null, bat: true},
+  {k: "s6", label: "Sixes", f: t => t.s6, need: "bat"},
+  {k: "bnd", label: "Boundary % of balls faced", f: (t, F) => t.bf >= F.bf ? 100 * (t.f4 + t.s6) / t.bf : null, bat: true},
+  {k: "eco", label: "Economy (runs per over)", f: (t, F) => t.bb >= F.bb ? 6 * t.rc / t.bb : null, bowl: true, lowGood: true},
+  {k: "bavg", label: "Bowling average", f: (t, F) => t.bb >= F.bb && t.w > 0 ? t.rc / t.w : null, bowl: true, lowGood: true},
+  {k: "bsr", label: "Bowling strike rate (balls per wicket)", f: (t, F) => t.bb >= F.bb && t.w > 0 ? t.bb / t.w : null, bowl: true, lowGood: true},
+  {k: "dot", label: "Dot ball %", f: (t, F) => t.bb >= F.bb ? 100 * t.dots / t.bb : null, bowl: true},
+  {k: "wpm", label: "Wickets per match", f: (t, F) => t.bb >= F.bb ? t.w / t.m : null, bowl: true},
+  {k: "ct", label: "Catches", f: t => t.ct},
+];
+const SBY = Object.fromEntries(STATS.map(s => [s.k, s]));
+const ROLES = [{k: "Batter", c: "var(--s1)"}, {k: "Bowler", c: "var(--s2)"}, {k: "All-rounder", c: "var(--s3)"}];
+const roleColor = Object.fromEntries(ROLES.map(r => [r.k, r.c]));
+const teamColor = t => t.active ? `var(--t-${t.slug})` : "var(--t-old)";
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const RATE = new Set(["sr", "avg", "rpi", "bnd", "eco", "bavg", "bsr", "dot", "wpm"]);
+const fmt = (v, k) => v == null ? "–" : RATE.has(k) ? d3.format(k === "wpm" ? ".2f" : ".1f")(v) : d3.format(",")(Math.round(v));
+const TEAMS = DATA.teams, bySlug = new Map(TEAMS.map(t => [t.slug, t]));
+const allSeasons = [...new Set(TEAMS.flatMap(t => Object.keys(t.matches_per_season)))].sort();
+let T = TEAMS[0], byId = new Map();
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const inWindow = s => s >= $("from").value && s <= $("to").value;
+const YEAR = 31557600000;
+
+function totals(p) {
+  const t = {m:0,inn:0,r:0,bf:0,out:0,f4:0,s6:0,hs:0,fifty:0,hund:0,bb:0,rc:0,w:0,dots:0,ct:0,st:0};
+  for (const [s, v] of Object.entries(p.seasons)) if (inWindow(s))
+    for (const k in t) t[k] = k === "hs" ? Math.max(t[k], v[k]) : t[k] + v[k];
+  return t;
+}
+function role(t) {
+  const bowls = t.bb / t.m >= 9, bats = t.bf / t.m >= 8 || (t.inn && t.r / t.inn >= 15);
+  return bowls && bats ? "All-rounder" : bowls ? "Bowler" : "Batter";
+}
+function ageAt(p, ds) {
+  if (!p.dob || !ds.length) return null;
+  const dob = +new Date(p.dob);
+  return d3.mean(ds, d => (new Date(d) - dob) / YEAR);
+}
+const overseas = p => !!p.country && p.country !== "India";
+
+function current() {
+  return T.players.map(p => {
+    const t = totals(p);
+    if (!t.m) return null;
+    const o = {p, t, role: role(t), ovs: overseas(p)};
+    for (const s of STATS) o[s.k] = s.f(t, FLOOR.net);
+    return o;
+  }).filter(Boolean);
+}
+
+// ---------- tooltip ----------
+const tip = $("tip");
+function tipLines(title, lines) {
+  tip.replaceChildren(el("b", {}, title));
+  for (const ln of lines) {
+    if (ln === "hr") { tip.append(el("hr")); continue; }
+    const [k, v] = ln, d = el("div");
+    d.append(el("span", {class: "k"}, k + (v !== "" ? " " : "")), document.createTextNode(v)); tip.append(d);
+  }
+  tip.style.display = "block";
+}
+function moveTip(ev) {
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function playerTip(ev, o, extra = []) {
+  tipLines(o.p.name, [
+    [o.role + (o.t.st ? ", keeper" : "") + (o.p.country ? " · " + o.p.country : ""), ""],
+    ["Matches", fmt(o.m)],
+    ["Runs", fmt(o.r) + (o.t.bf ? ` (SR ${d3.format(".1f")(100 * o.t.r / o.t.bf)})` : "")],
+    ["Wickets", fmt(o.w) + (o.t.bb ? ` (econ ${d3.format(".2f")(6 * o.t.rc / o.t.bb)})` : "")],
+    ...extra]);
+  moveTip(ev);
+}
+
+// ---------- controls ----------
+for (const id of ["from", "to"]) for (const s of allSeasons) $(id).append(el("option", {value: s}, s));
+$("from").value = allSeasons[0]; $("to").value = allSeasons[allSeasons.length - 1];
+const og1 = el("optgroup", {label: "Current teams"}), og2 = el("optgroup", {label: "Former teams"});
+for (const t of TEAMS) {
+  const yrs = Object.keys(t.matches_per_season);
+  (t.active ? og1 : og2).append(el("option", {value: t.slug}, t.active ? t.name : `${t.name} (${yrs[0]}–${yrs.at(-1)})`));
+}
+$("team").append(og1, og2);
+for (const s of STATS) {
+  if (!s.lowGood) $("sizeBy").append(el("option", {value: s.k}, s.label));
+  $("yStat").append(el("option", {value: s.k}, s.label));
+}
+$("sizeBy").value = "impact"; $("yStat").value = "sr";
+for (const r of ROLES) { const s = el("span", {}, r.k); s.style.setProperty("--c", r.c); $("legendNet").append(s); }
+$("legendNet").append(el("span", {class: "ovs"}, "overseas player"));
+
+// ---------- network ----------
+const net = d3.select("#net");
+const gZoom = net.append("g"), gE = gZoom.append("g"), gN = gZoom.append("g"), gL = gZoom.append("g");
+const zoom = d3.zoom().scaleExtent([0.3, 5]).on("zoom", e => gZoom.attr("transform", e.transform));
+net.call(zoom);
+net.on("click", e => { if (e.target === net.node()) focus(null); });
+let sim, nodes = [], links = [], focused = null, pos = new Map();
+
+function fit() {
+  if (!nodes.length) return;
+  const W = $("net").clientWidth, H = $("net").clientHeight, pad = 30;
+  const linked = new Set(links.flatMap(l => [l.source, l.target]));
+  const fs = linked.size ? nodes.filter(n => linked.has(n)) : nodes;   // unlinked outliers may sit off-screen
+  const x0 = d3.min(fs, n => n.x - n.rad), x1 = d3.max(fs, n => n.x + n.rad);
+  const y0 = d3.min(fs, n => n.y - n.rad - 16), y1 = d3.max(fs, n => n.y + n.rad);
+  const k = Math.min(2.5, (W - 2 * pad) / (x1 - x0 || 1), (H - 2 * pad) / (y1 - y0 || 1));
+  net.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k));
+}
+function labelSet() {
+  const big = [...nodes].sort((a, b) => b.rad - a.rad).slice(0, 14).map(n => n.p.id);
+  if (focused) big.push(focused);
+  gL.selectAll("text").data(nodes.filter(n => big.includes(n.p.id)), n => n.p.id).join("text")
+    .attr("class", "lbl").attr("text-anchor", "middle").text(n => n.p.id)
+    .attr("x", n => n.x).attr("y", n => n.y - n.rad - 4);
+}
+
+function drawNetwork() {
+  const W = $("net").clientWidth, H = $("net").clientHeight;
+  const cur = current(), minS = +$("minShared").value, sk = $("sizeBy").value;
+  const ids = new Set(cur.map(o => o.p.id));
+  nodes = cur.map(o => Object.assign(o, pos.get(o.p.id) || {x: W / 2 + (Math.random() - .5) * 200, y: H / 2 + (Math.random() - .5) * 200}));
+  const idx = new Map(nodes.map(n => [n.p.id, n]));
+  links = [];
+  for (const e of T.edges) {
+    if (!ids.has(e.a) || !ids.has(e.b)) continue;
+    let w = 0; for (const [s, v] of Object.entries(e.s)) if (inWindow(s)) w += v;
+    if (w >= minS) links.push({source: idx.get(e.a), target: idx.get(e.b), w});
+  }
+  const small = nodes.length < 40;
+  const vals = nodes.map(n => n[sk]).filter(v => v != null);
+  const lo = (SBY[sk].bat || SBY[sk].bowl) && vals.length ? d3.min(vals) * .9 : 0;
+  const rs = d3.scaleSqrt().domain([lo, d3.max(vals) || 1]).range([3, small ? 22 : 16]).clamp(true);
+  for (const n of nodes) n.rad = n[sk] == null ? 3 : rs(n[sk]);
+  const wmax = d3.max(links, l => l.w) || 1;
+  const ww = d3.scaleLinear().domain([minS, wmax]).range([0.5, 4]);
+  const wo = d3.scaleLinear().domain([minS, wmax]).range([0.12, 0.55]);
+
+  gE.selectAll("line").data(links, l => l.source.p.id + "|" + l.target.p.id).join("line")
+    .attr("class", "edge").attr("stroke-width", l => ww(l.w)).attr("stroke-opacity", l => wo(l.w));
+  const ng = gN.selectAll("g.node").data(nodes, n => n.p.id).join(enter => {
+      const g = enter.append("g").attr("class", "node");
+      g.append("circle"); g.append("circle").attr("class", "hit").attr("fill", "transparent").attr("stroke", "none");
+      return g;
+    })
+    .classed("ovs", n => n.ovs)
+    .on("mousemove", (ev, n) => playerTip(ev, n, [[SBY[sk].label, fmt(n[sk], sk)], ["Teammates linked", String(links.filter(l => l.source === n || l.target === n).length)]]))
+    .on("mouseleave", hideTip)
+    .on("click", (ev, n) => { ev.stopPropagation(); focus(n.p.id); })
+    .call(d3.drag()
+      .on("start", (ev, n) => { if (!ev.active) sim.alphaTarget(0.2).restart(); n.fx = n.x; n.fy = n.y; })
+      .on("drag", (ev, n) => { n.fx = ev.x; n.fy = ev.y; })
+      .on("end", (ev, n) => { if (!ev.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
+  ng.select("circle:not(.hit)").attr("r", n => n.rad).attr("fill", n => roleColor[n.role]);
+  ng.select("circle.hit").attr("r", n => Math.max(n.rad + 4, 12));
+  labelSet();
+
+  const deg = new Map(); for (const l of links) for (const e of [l.source, l.target]) deg.set(e, (deg.get(e) || 0) + 1);
+  if (sim) sim.stop();
+  sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).distance(l => (small ? 60 : 30) + 150 / Math.sqrt(l.w)).strength(l => Math.min(1, l.w / 30)))
+    .force("charge", d3.forceManyBody().strength(small ? -400 : -110))
+    .force("collide", d3.forceCollide(n => n.rad + 4))
+    .force("x", d3.forceX(W / 2).strength(n => deg.get(n) || !small ? 0.04 : 0.25))
+    .force("y", d3.forceY(H / 2).strength(n => deg.get(n) || !small ? 0.06 : 0.3))
+    .alpha(pos.size ? 0.5 : 1)
+    .on("tick", () => {
+      gE.selectAll("line").attr("x1", l => l.source.x).attr("y1", l => l.source.y).attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+      gN.selectAll("g.node").attr("transform", n => `translate(${n.x},${n.y})`);
+      gL.selectAll("text").attr("x", n => n.x).attr("y", n => n.y - n.rad - 4);
+      for (const n of nodes) pos.set(n.p.id, {x: n.x, y: n.y});
+    })
+    .on("end", fit);
+  const iso = nodes.filter(n => !deg.get(n)).length;
+  $("netNote").textContent = !nodes.length ? `${T.name} played no matches in the selected seasons.` :
+    `${nodes.length} players, ${links.length} links. ` +
+    (iso ? `${iso} players share fewer than ${minS} games with anyone and float unlinked. ` : "") +
+    `Link thickness is the number of games played together. Rate stats need ${FLOOR.net.bf} balls faced or ${FLOOR.net.bb} balls bowled; players below that are drawn at the smallest size.`;
+  focus(focused && idx.has(focused) ? focused : null);
+}
+
+function focus(id) {
+  focused = id;
+  const side = $("side");
+  if (!id) {
+    gN.selectAll("g.node").classed("faded", false);
+    gE.selectAll("line").classed("hi", false).classed("faded", false);
+    side.replaceChildren(el("p", {class: "muted"}, "Click a player to see who they played with most. Click empty space to clear. Drag to pan, scroll to zoom."));
+    labelSet();
+    return;
+  }
+  const n = nodes.find(n => n.p.id === id);
+  if (!n) return;
+  const mates = [];
+  for (const e of T.edges) {
+    if (e.a !== id && e.b !== id) continue;
+    let w = 0; for (const [s, v] of Object.entries(e.s)) if (inWindow(s)) w += v;
+    if (w) mates.push({id: e.a === id ? e.b : e.a, w});
+  }
+  mates.sort((a, b) => b.w - a.w);
+  const nb = new Set([id]);
+  for (const l of links) if (l.source.p.id === id || l.target.p.id === id) { nb.add(l.source.p.id); nb.add(l.target.p.id); }
+  gN.selectAll("g.node").classed("faded", d => !nb.has(d.p.id));
+  gE.selectAll("line").classed("hi", l => l.source.p.id === id || l.target.p.id === id)
+    .classed("faded", l => !(l.source.p.id === id || l.target.p.id === id));
+
+  side.replaceChildren(el("h3", {}, n.p.name));
+  const ds = n.p.dates.filter(d => inWindow(d.slice(0, 4)));
+  const a = n.p.dob && ds.length ? (new Date(ds.at(-1)) - new Date(n.p.dob)) / YEAR : null;
+  side.append(el("p", {class: "muted"}, `${n.role}${n.t.st ? ", keeper" : ""}${n.p.country ? " · " + n.p.country : ""}${a ? " · age " + Math.floor(a) + " at last game" : ""}`));
+  const tb = el("table");
+  for (const [k, v] of [["Matches", fmt(n.m)], ["Runs", fmt(n.r)], ["Batting SR", fmt(n.sr, "sr")], ["Batting avg", fmt(n.avg, "avg")],
+    ["High score", String(n.t.hs)], ["Wickets", fmt(n.w)], ["Economy", fmt(n.eco, "eco")], ["Catches", fmt(n.ct)]]) {
+    const tr = el("tr"); tr.append(el("td", {class: "muted"}, k), el("td", {}, v)); tb.append(tr);
+  }
+  side.append(tb, el("h3", {style: "margin-top:12px"}, `Played with (${mates.length})`));
+  const mt = el("table");
+  for (const m of mates) {
+    const tr = el("tr", {class: "mate"}); tr.append(el("td", {}, byId.get(m.id).name), el("td", {}, m.w + (m.w === 1 ? " game" : " games")));
+    tr.addEventListener("click", () => focus(m.id)); mt.append(tr);
+  }
+  side.append(mt);
+  labelSet();
+}
+
+// ---------- age scatter: one dot per player-season per team, all teams ----------
+const sc = d3.select("#scatter");
+const picked = new Set();   // team slugs isolated from the legend; empty = all
+function seasonPoints(yk) {
+  const st = SBY[yk], pts = [];
+  let noVal = 0, noAge = 0;
+  for (const t of TEAMS) for (const p of t.players) for (const [s, v] of Object.entries(p.seasons)) {
+    if (!inWindow(s)) continue;
+    const F = FLOOR.season;
+    // counting stats get the same floor in the age chart, so bowlers' batting seasons do not drag the runs median to zero
+    const y = (st.need === "bat" && v.bf < F.bf) || (st.need === "bowl" && v.bb < F.bb) ? null : st.f(v, F);
+    if (y == null) { noVal++; continue; }
+    const x = ageAt(p, p.dates.filter(d => d.startsWith(s)));
+    if (x == null) { noAge++; continue; }
+    pts.push({t, p, s, v, x, y});
+  }
+  return {pts, noVal, noAge};
+}
+function legendSc() {
+  const lg = $("legendSc"); lg.replaceChildren();
+  lg.classList.toggle("dim", picked.size > 0);
+  const groups = [...TEAMS.filter(t => t.active).map(t => ({key: t.slug, label: t.slug.toUpperCase(), title: t.name, c: teamColor(t)})),
+    {key: "old", label: "Former teams", title: TEAMS.filter(t => !t.active).map(t => t.name).join(", "), c: "var(--t-old)"}];
+  for (const g of groups) {
+    const b = el("button", {type: "button", "aria-pressed": String(picked.has(g.key)), title: g.title}, g.label);
+    b.style.setProperty("--c", g.c);
+    b.onclick = () => { picked.has(g.key) ? picked.delete(g.key) : picked.add(g.key); drawScatter(); };
+    lg.append(b);
+  }
+  lg.append(el("span", {class: "trend"}, "median at each age (band: middle half)"));
+}
+const groupKey = t => t.active ? t.slug : "old";
+
+function drawScatter() {
+  legendSc();
+  const W = $("scatter").clientWidth, H = $("scatter").clientHeight, M = {t: 14, r: 20, b: 44, l: 58};
+  const yk = $("yStat").value, st = SBY[yk];
+  const {pts, noVal, noAge} = seasonPoints(yk);
+  const on = d => !picked.size || picked.has(groupKey(d.t));
+  const shown = pts.filter(on);
+  sc.selectAll("*").remove();
+  if (!pts.length) { $("scNote").textContent = "No player-seasons in the selected window."; return; }
+  const x = d3.scaleLinear().domain(d3.extent(pts, d => d.x)).nice().range([M.l, W - M.r]);
+  // clip extreme tails so a handful of outliers do not flatten the cloud
+  const ys = pts.map(d => d.y).sort(d3.ascending);
+  const yHi = d3.quantile(ys, 0.995), yLo = st.bat || st.bowl ? d3.quantile(ys, 0.005) : 0;
+  const y = d3.scaleLinear().domain([yLo, yHi]).nice().range([H - M.b, M.t]).clamp(true);
+  sc.append("g").attr("class", "grid").attr("transform", `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - M.l - M.r)).tickFormat(""));
+  sc.append("g").attr("class", "axis").attr("transform", `translate(0,${H - M.b})`).call(d3.axisBottom(x).ticks(12));
+  sc.append("g").attr("class", "axis").attr("transform", `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
+  sc.append("text").attr("class", "axis-title").attr("x", (M.l + W - M.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text("Age during the season");
+  sc.append("text").attr("class", "axis-title").attr("transform", `translate(14,${(M.t + H - M.b) / 2}) rotate(-90)`).attr("text-anchor", "middle")
+    .text(st.label + " in the season" + (st.lowGood ? " (lower is better)" : ""));
+
+  // dots: faded ones first so the isolated teams sit on top
+  const order = [...pts].sort((a, b) => on(a) - on(b));
+  sc.append("g").selectAll("circle").data(order).join("circle")
+    .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 4)
+    .attr("fill", d => on(d) ? teamColor(d.t) : "var(--axis)")
+    .attr("fill-opacity", d => on(d) ? 0.7 : 0.25)
+    .attr("stroke", "var(--surface)").attr("stroke-width", 0.8);
+
+  // median and IQR per whole year of age, over the shown dots; ages with fewer than 15 player-seasons are skipped
+  const bins = d3.rollups(shown, v => {
+    const a = v.map(d => d.y).sort(d3.ascending);
+    return {n: a.length, q1: d3.quantile(a, .25), med: d3.quantile(a, .5), q3: d3.quantile(a, .75)};
+  }, d => Math.floor(d.x)).filter(([, b]) => b.n >= 15).sort((a, b) => a[0] - b[0])
+    .map(([age, b]) => ({age, ...b}));
+  const bx = b => x(b.age + 0.5);
+  sc.append("path").datum(bins).attr("class", "band")
+    .attr("d", d3.area().x(bx).y0(b => y(b.q1)).y1(b => y(b.q3)).curve(d3.curveMonotoneX));
+  sc.append("path").datum(bins).attr("class", "trendline")
+    .attr("d", d3.line().x(bx).y(b => y(b.med)).curve(d3.curveMonotoneX));
+  sc.append("g").selectAll("circle").data(bins).join("circle").attr("class", "trenddot")
+    .attr("cx", bx).attr("cy", b => y(b.med)).attr("r", 3.5);
+  // name the peak, the one direct label on this chart
+  const peak = bins.length ? bins.reduce((a, b) => (st.lowGood ? b.med < a.med : b.med > a.med) ? b : a) : null;
+  if (peak) sc.append("text").attr("class", "lbl").attr("x", bx(peak)).attr("y", y(peak.med) - 10).attr("text-anchor", "middle")
+    .text(`best median at ${peak.age}: ${fmt(peak.med, yk)}`);
+
+  // hover: nearest shown dot, plus that age's summary
+  const del = d3.Delaunay.from(shown, d => x(d.x), d => y(d.y));
+  const ring = sc.append("circle").attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).style("display", "none");
+  sc.append("rect").attr("x", M.l).attr("y", M.t).attr("width", W - M.l - M.r).attr("height", H - M.t - M.b).attr("fill", "transparent")
+    .on("mousemove", ev => {
+      const [mx, my] = d3.pointer(ev);
+      const age = Math.floor(x.invert(mx)), b = bins.find(b => b.age === age);
+      const lines = [];
+      const i = shown.length ? del.find(mx, my) : -1, d = shown[i];
+      const near = d && Math.hypot(x(d.x) - mx, y(d.y) - my) <= 12;
+      if (near) {
+        ring.style("display", null).attr("cx", x(d.x)).attr("cy", y(d.y)).attr("r", 6);
+        lines.push([d.t.name + ", " + d.s, ""], ["Age", d3.format(".1f")(d.x)], [st.label, fmt(d.y, yk)],
+          ["Matches", String(d.v.m)], "hr");
+      } else ring.style("display", "none");
+      if (b) lines.push([`Age ${age}`, `median ${fmt(b.med, yk)}, middle half ${fmt(b.q1, yk)} to ${fmt(b.q3, yk)}`], ["Player-seasons", String(b.n)]);
+      else lines.push([`Age ${age}`, "too few player-seasons for a median"]);
+      tipLines(near ? d.p.name : `Age ${age}`, near ? lines : lines.slice(0));
+      moveTip(ev);
+    })
+    .on("mouseleave", () => { hideTip(); ring.style("display", "none"); });
+
+  const bits = [`${d3.format(",")(shown.length)} player-seasons shown` + (picked.size ? ` (of ${d3.format(",")(pts.length)})` : "") + ". One dot is one player's season for one team."];
+  if (noVal) bits.push(`${d3.format(",")(noVal)} seasons left out for too small a sample (${st.bowl || st.need === "bowl" ? FLOOR.season.bb + " balls bowled" : st.bat || st.need === "bat" ? FLOOR.season.bf + " balls faced" : "no value"} in the season).`);
+  if (noAge) bits.push(`${noAge} without a known birth date.`);
+  if (yHi < ys.at(-1)) bits.push(`The top 0.5% of values are drawn at the top edge.`);
+  if (!bins.length) bits.push("No age has 15 or more of the shown player-seasons, so there is no median line.");
+  bits.push("Click team names to isolate them.");
+  $("scNote").textContent = bits.join(" ");
+}
+
+// ---------- table ----------
+let sortK = "m", sortDir = -1;
+function drawTable() {
+  $("tblTitle").textContent = `Player table: ${T.name}`;
+  const cols = [["name", "Player"], ["role", "Role"], ["country", "Country"], ["age", "Age (avg)"], ["m", "M"], ["r", "Runs"], ["sr", "SR"], ["avg", "Avg"], ["s6", "6s"],
+    ["w", "Wkts"], ["eco", "Econ"], ["bavg", "Bowl avg"], ["ct", "Ct"], ["impact", "Impact"]];
+  const rows = current().map(o => ({...o, name: o.p.name, country: o.p.country || "", age: ageAt(o.p, o.p.dates.filter(d => inWindow(d.slice(0, 4))))}));
+  const text = new Set(["name", "role", "country"]);
+  rows.sort((a, b) => { const A = a[sortK], B = b[sortK]; if (A == null) return 1; if (B == null) return -1; return (A < B ? -1 : A > B ? 1 : 0) * sortDir; });
+  const t = $("tbl"); t.replaceChildren();
+  const hr = el("tr");
+  for (const [k, l] of cols) {
+    const th = el("th", {}, l + (k === sortK ? (sortDir < 0 ? " ↓" : " ↑") : ""));
+    th.onclick = () => { sortDir = k === sortK ? -sortDir : (text.has(k) ? 1 : -1); sortK = k; drawTable(); };
+    hr.append(th);
+  }
+  const th = el("thead"); th.append(hr); t.append(th);
+  const tb = el("tbody");
+  for (const r of rows) {
+    const tr = el("tr");
+    for (const [k] of cols) tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "–") : fmt(r[k], k)));
+    tb.append(tr);
+  }
+  t.append(tb);
+}
+
+// ---------- squad completeness ----------
+const CS = COMP.team_seasons, csKey = (t, s) => t + "|" + s;
+const csBy = new Map(CS.map(r => [csKey(r.team, r.season), r]));
+let csSel = null;
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const HEAT = {
+  coverage: {label: "Slots filled", fmt: v => d3.format(".0%")(v), div: false},
+  quality: {label: "Quality (0 = league average holder)", fmt: v => d3.format("+.2f")(v), div: true, mid: 0},
+  win_pct: {label: "Win %", fmt: v => d3.format(".0%")(v), div: true, mid: 0.5},
+};
+function heatScale(k) {
+  const vals = CS.map(r => r[k]).filter(v => v !== "" && v != null), h = HEAT[k];
+  if (!h.div) return d3.scaleSequential(d3.interpolateRgb(cssVar("--seq-0"), cssVar("--seq-1"))).domain(d3.extent(vals));
+  const m = d3.max(vals, v => Math.abs(v - h.mid));
+  return d3.scaleDiverging(d3.interpolateRgbBasis([cssVar("--div-lo"), cssVar("--div-mid"), cssVar("--div-hi")])).domain([h.mid - m, h.mid, h.mid + m]);
+}
+function drawHeat() {
+  const k = $("heatBy").value, h = HEAT[k], sc = heatScale(k);
+  const seasons = [...new Set(CS.map(r => r.season))].sort();
+  const W = $("heat").clientWidth || 800, L = 46, top = 18, cw = Math.max(14, (W - L) / seasons.length), ch = 24;
+  const svg = d3.select("#heat").attr("height", top + ch * TEAMS.length + 4);
+  svg.selectAll("*").remove();
+  svg.append("g").selectAll("text").data(seasons).join("text")
+    .attr("x", (s, i) => L + i * cw + cw / 2).attr("y", 12).attr("text-anchor", "middle")
+    .text((s, i) => cw >= 34 || i % 2 === 0 ? s : "");
+  svg.append("g").selectAll("text").data(TEAMS).join("text")
+    .attr("x", L - 6).attr("y", (t, i) => top + i * ch + ch / 2 + 4).attr("text-anchor", "end").text(t => t.slug.toUpperCase());
+  const cells = [];
+  TEAMS.forEach((t, i) => seasons.forEach((s, j) => { const r = csBy.get(csKey(t.slug, s)); if (r) cells.push({r, i, j}); }));
+  svg.append("g").selectAll("rect").data(cells).join("rect")
+    .attr("class", d => "cell" + (csSel === d.r ? " sel" : ""))
+    .attr("x", d => L + d.j * cw).attr("y", d => top + d.i * ch).attr("width", cw).attr("height", ch).attr("rx", 3)
+    .attr("fill", d => d.r[k] === "" ? "var(--grid)" : sc(d.r[k]))
+    .on("mousemove", (ev, d) => {
+      tipLines(`${d.r.franchise}, ${d.r.season}`, [["Won", `${d.r.wins} of ${d.r.decided}`], ["Slots filled", d3.format(".0%")(d.r.coverage)],
+        ["Quality", d3.format("+.2f")(d.r.quality)], ["Top-3 players", d3.format("+.2f")(d.r.star3)]]);
+      moveTip(ev);
+    })
+    .on("mouseleave", hideTip)
+    .on("click", (ev, d) => { csSel = d.r; drawHeat(); drawCompSide(); drawCompSc(); aucPick(d.r.team, +d.r.season); });
+  // legend: low, mid, high swatches with values
+  const dom = sc.domain(), lg = $("legendHeat"); lg.replaceChildren(el("span", {style: "--c:transparent"}, h.label + ":"));
+  for (const v of (dom.length === 3 ? dom : [dom[0], (dom[0] + dom[1]) / 2, dom[1]])) {
+    const s = el("span", {}, h.fmt(v)); s.style.setProperty("--c", sc(v)); lg.append(s);
+  }
+}
+function drawCompSide() {
+  const side = $("compSide"), r = csSel;
+  if (!r) { side.replaceChildren(el("p", {class: "muted"}, "Click a team-season to see which slots it filled, who filled them and where the gaps were.")); return; }
+  side.replaceChildren(el("h3", {}, `${r.franchise}, ${r.season}`));
+  side.append(el("p", {class: "muted"}, `Won ${r.wins} of ${r.decided}. Slots filled ${d3.format(".0%")(r.coverage)}, quality ${d3.format("+.2f")(r.quality)}, top-3 players ${d3.format("+.2f")(r.star3)}.`));
+  const lg = el("div", {class: "legend leg-fill"});
+  for (const [c, t] of [["var(--s1)", "filled"], ["var(--s4)", "weak"], ["var(--blankc)", "blank"]]) { const s = el("span", {}, t); s.style.setProperty("--c", c); lg.append(s); }
+  side.append(lg);
+  const tb = el("table");
+  for (const s of r.slots) {
+    const tot = s.filled + s.weak + s.blank || 1, tr = el("tr"), td = el("td");
+    td.append(el("div", {}, s.slot + (s.copies > 1 ? ` ×${s.copies}` : "")));
+    const bar = el("div", {class: "fillbar", role: "img", "aria-label": `${s.filled} filled, ${s.weak} weak, ${s.blank} blank`});
+    for (const [n, c] of [[s.filled, "f-filled"], [s.weak, "f-weak"], [s.blank, "f-blank"]]) if (n) { const b = el("span", {class: c}); b.style.width = (100 * n / tot) + "%"; bar.append(b); }
+    td.append(bar, el("div", {class: "muted"}, s.who.length ? s.who.map(w => w.name).join(", ") : "nobody in the role"));
+    const blankPct = (s.weak + s.blank) / tot;
+    tr.append(td, el("td", {class: "num"}, (blankPct ? d3.format(".0%")(blankPct) + " short" : "always") + (s.z != null ? ` · ${d3.format("+.2f")(s.z)}` : "")));
+    tb.append(tr);
+  }
+  side.append(tb);
+  const b = el("button", {class: "btn", type: "button"}, `Show ${r.team.toUpperCase()} ${r.season} in the network`);
+  b.onclick = () => {
+    $("from").value = $("to").value = String(r.season); setTeam(r.team); windowChanged();
+    $("net").scrollIntoView({behavior: "smooth", block: "center"});
+  };
+  side.append(b);
+}
+function corr(a, b) { const ma = d3.mean(a), mb = d3.mean(b); let n = 0, da = 0, db = 0;
+  a.forEach((x, i) => { n += (x - ma) * (b[i] - mb); da += (x - ma) ** 2; db += (b[i] - mb) ** 2; }); return n / Math.sqrt(da * db); }
+function drawCompSc() {
+  const pts = CS.filter(r => r.decided >= 8 && r.win_pct !== "");
+  const W = $("compSc").clientWidth || 600, H = 320, M = {t: 10, r: 14, b: 40, l: 48};
+  const svg = d3.select("#compSc"); svg.selectAll("*").remove();
+  const x = d3.scaleLinear().domain(d3.extent(pts, r => r.quality)).nice().range([M.l, W - M.r]);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - M.b, M.t]);
+  svg.append("g").attr("class", "grid").attr("transform", `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - M.l - M.r)).tickFormat(""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - M.b})`).call(d3.axisBottom(x).ticks(8));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")));
+  svg.append("text").attr("class", "axis-title").attr("x", (M.l + W - M.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").text("Quality of the slot holders (0 = league average)");
+  svg.append("text").attr("class", "axis-title").attr("transform", `translate(12,${(M.t + H - M.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Win %");
+  const team = r => bySlug.get(r.team);
+  svg.append("g").selectAll("circle").data(pts).join("circle")
+    .attr("cx", r => x(r.quality)).attr("cy", r => y(r.win_pct)).attr("r", r => r === csSel ? 7 : 4.5)
+    .attr("fill", r => teamColor(team(r))).attr("fill-opacity", r => csSel && r !== csSel ? 0.35 : 0.85)
+    .attr("stroke", r => r === csSel ? "var(--ink)" : "var(--surface)").attr("stroke-width", r => r === csSel ? 2 : 1)
+    .style("cursor", "pointer")
+    .on("mousemove", (ev, r) => { tipLines(`${r.franchise}, ${r.season}`, [["Won", `${r.wins} of ${r.decided}`], ["Quality", d3.format("+.2f")(r.quality)], ["Slots filled", d3.format(".0%")(r.coverage)]]); moveTip(ev); })
+    .on("mouseleave", hideTip)
+    .on("click", (ev, r) => { csSel = r; drawHeat(); drawCompSide(); drawCompSc(); aucPick(r.team, +r.season); });
+  const wp = pts.map(r => r.win_pct), f = v => d3.format("+.2f")(v);
+  const box = $("compStats"); box.replaceChildren();
+  box.append(el("p", {}, `Across ${pts.length} team-seasons, how closely each measure tracks win %:`));
+  const tb = el("table", {class: "data"});
+  for (const [k, l] of [["quality", "Quality of the slot holders"], ["star3", "Best three players"], ["coverage", "Slots filled"]]) {
+    const tr = el("tr"); tr.append(el("td", {}, l), el("td", {}, "r = " + f(corr(pts.map(r => r[k]), wp)))); tb.append(tr);
+  }
+  box.append(tb);
+  box.append(el("p", {}, "Having someone in every slot matters little. The quality of the slot holders matters most, and once that is known the best three players add almost nothing. "
+    + "Scores use the same season's performances, so they describe the team that played rather than predict it."));
+}
+
+// ---------- wiring ----------
+function subtitle() {
+  const n = allSeasons.filter(inWindow).reduce((a, s) => a + (T.matches_per_season[s] || 0), 0);
+  const w = `${$("from").value}${$("from").value !== $("to").value ? " to " + $("to").value : ""}`;
+  $("subtitle").textContent = `IPL ${w}. Network: ${T.name}, ${n} matches. Age chart: every team.`;
+}
+function setTeam(slug) {
+  T = bySlug.get(slug) || TEAMS[0];
+  $("team").value = T.slug;
+  byId = new Map(T.players.map(p => [p.id, p]));
+  $("names").replaceChildren(...T.players.map(p => el("option", {value: p.name})));
+  pos.clear(); focused = null; $("find").value = "";
+  try { history.replaceState(null, "", "#" + T.slug); } catch (e) {}
+}
+function teamChanged() { setTeam($("team").value); subtitle(); drawNetwork(); drawTable(); }
+function windowChanged() {
+  if ($("from").value > $("to").value) $("to").value = $("from").value;
+  pos.clear(); subtitle(); drawNetwork(); drawScatter(); drawTable();
+}
+$("team").onchange = teamChanged;
+$("from").onchange = $("to").onchange = windowChanged;
+$("sizeBy").onchange = drawNetwork;
+$("minShared").oninput = () => { $("minSharedV").textContent = $("minShared").value; drawNetwork(); };
+$("yStat").onchange = drawScatter;
+$("find").onchange = () => { const p = T.players.find(p => p.name.toLowerCase() === $("find").value.toLowerCase()); if (p) focus(p.id); };
+addEventListener("hashchange", () => { if (bySlug.has(location.hash.slice(1)) && location.hash.slice(1) !== T.slug) teamChanged.call(null, $("team").value = location.hash.slice(1)); });
+$("heatBy").onchange = drawHeat;
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawScatter(); drawHeat(); drawCompSc(); }, 150); });
+setTeam(location.hash.slice(1) || "kkr");
+windowChanged();
+$("replV").textContent = d3.format("+.2f")(COMP.rules.replacement) + " SD";
+drawHeat(); drawCompSide(); drawCompSc();
+
+// ---------- auctions ----------
+const fmtCr = l => l >= 100 ? `₹${d3.format(".2f")(l / 100)} cr` : `₹${d3.format(".0f")(l)} lakh`;
+const pctF = d3.format(".0%");
+let aucTeam = "kkr", aucSeason = 2024;
+function aucInit() {
+  const ts = [...new Set(AUC.buys.map(b => b.team))];
+  const sel = $("aucTeam");
+  for (const t of TEAMS) if (ts.includes(t.slug)) sel.append(el("option", {value: t.slug}, t.name));
+  sel.value = aucTeam;
+  sel.onchange = () => { aucTeam = sel.value; aucSeasons(); drawAuction(); };
+  $("aucSeason").onchange = () => { aucSeason = +$("aucSeason").value; drawAuction(); };
+  $("gapV").textContent = pctF(AUC.gap_short);
+  aucSeasons(); drawAuction(); aucStats();
+}
+function aucSeasons() {
+  const ss = [...new Set(AUC.buys.filter(b => b.team === aucTeam).map(b => b.season))].sort((a, b) => a - b);
+  const sel = $("aucSeason"); sel.replaceChildren(...ss.map(s => el("option", {value: s}, s + (AUC.mega.includes(s) ? " (mega)" : ""))));
+  if (!ss.includes(aucSeason)) aucSeason = ss[ss.length - 1];
+  sel.value = aucSeason;
+}
+function aucPick(team, season) {
+  if (!AUC.buys.some(b => b.team === team && b.season === season)) return;
+  aucTeam = team; $("aucTeam").value = team; aucSeason = season; aucSeasons(); drawAuction();
+}
+function drawAuction() {
+  const buys = AUC.buys.filter(b => b.team === aucTeam && b.season === aucSeason).sort((a, b) => b.amount_lakh - a.amount_lakh);
+  const gaps = AUC.gaps.filter(g => g.team === aucTeam && g.season === aucSeason).sort((a, b) => b.short_before - a.short_before);
+  const tb = $("aucBuys"); tb.replaceChildren();
+  const hd = el("tr"); for (const c of ["Player", "Price", "Price rank", "Earlier roles", "Played", "Held"]) hd.append(el("th", {}, c));
+  tb.append(el("thead", {}, "")); tb.firstChild.append(hd);
+  const body = el("tbody"); tb.append(body);
+  for (const b of buys) {
+    const tr = el("tr");
+    tr.append(el("td", {class: "l"}, b.player));
+    tr.append(el("td", {}, fmtCr(b.amount_lakh)), el("td", {}, `top ${pctF(Math.max(0.01, 1 - b.price_pct))}`));
+    const roles = el("td", {class: "l"});
+    if (!b.prior_roles) roles.append(el("span", {class: "muted"}, b.player_id ? "no earlier IPL role" : "no earlier IPL record"));
+    else {
+      const tg = b.targets ? b.targets.split(";") : [];
+      roles.append(el("span", {class: "muted"}, b.prior_season + ": "));
+      for (const pr of b.prior_roles.split(";")) { const [k, z] = pr.split(":");
+        roles.append(el("span", {class: "tag" + (tg.includes(k) ? " hit" : ""), title: `score ${z}`}, k), " "); }
+    }
+    tr.append(roles, el("td", {}, b.matches_after ? String(b.matches_after) : "no"));
+    tr.append(el("td", {class: "l"}, b.held_after ? b.held_after.split(";").map(x => { const [k, v] = x.split(":"); return `${k} ${pctF(+v)}`; }).join(", ") : "–"));
+    body.append(tr);
+  }
+  if (!buys.length) body.append(el("tr", {}, "")), body.lastChild.append(el("td", {class: "l", colspan: 6}, "No sales recorded."));
+  const side = $("aucGaps"); side.replaceChildren(el("h3", {}, `Gaps from ${aucSeason - 1}`));
+  if (!gaps.length) { side.append(el("p", {class: "muted"}, AUC.buys.some(b => b.team === aucTeam && b.season === aucSeason) && !CS.some(r => r.team === aucTeam && +r.season === aucSeason - 1) ? "New team: no earlier season." : "No slot was short often enough to count as a gap.")); return; }
+  side.append(el("p", {class: "muted"}, "Share of matches short in the slot, last season and after the auction, and how much of the slot this auction's buys held."));
+  const t = el("table");
+  for (const g of gaps) {
+    const tr = el("tr"), td = el("td");
+    td.append(el("div", {}, g.slot));
+    td.append(el("div", {class: "muted"}, g.targeted_by ? "targeted: " + g.targeted_by.split(";").join(", ") : "no buy had this role before"));
+    if (g.buy_fillers) td.append(el("div", {class: "muted"}, "held by: " + g.buy_fillers.split(";").join(", ")));
+    const after = g.short_after === "" ? "no season" : pctF(g.short_after);
+    tr.append(td, el("td", {class: "num"}, `${pctF(g.short_before)} → ${after}`), el("td", {class: "num"}, `buys ${pctF(g.filled_by_buys)}`));
+    t.append(tr);
+  }
+  side.append(t);
+}
+function aucStats() {
+  const G = AUC.gaps.filter(g => g.short_after !== ""), B = AUC.buys;
+  const closed = g => g.short_after <= g.short_before / 2;
+  const tg = G.filter(g => g.targeted_by), nt = G.filter(g => !g.targeted_by);
+  const reg = G.filter(g => !g.mega), meg = G.filter(g => g.mega);
+  const withPrior = B.filter(b => b.prior_roles);
+  $("aucStats").replaceChildren(
+    el("p", {}, `All auctions 2009–2026: ${B.length} sales, ${G.length} gaps with a following season. ` +
+      `${pctF(withPrior.length / B.length)} of buys had an earlier IPL role and ${pctF(withPrior.filter(b => b.targets).length / withPrior.length)} of those had one in a gap slot.`),
+    el("p", {}, `Gaps that halved or better: ${pctF(tg.filter(closed).length / tg.length)} when the team bought someone with that role, ${pctF(nt.filter(closed).length / nt.length)} when it did not. ` +
+      `Most gaps close either way, so a closed gap is weak evidence the auction closed it.`),
+    el("p", {}, `Share of a gap slot held by that auction's buys: ${pctF(d3.mean(reg, g => g.filled_by_buys))} after regular auctions, ${pctF(d3.mean(meg, g => g.filled_by_buys))} after mega auctions, when squads are rebuilt.`));
+}
+aucInit();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+team,franchise,season,matches,decided,wins,win_pct,coverage,quality,star3,gaps
+csk,Chennai Super Kings,2008,16,16,9,0.562,0.911,0.025,0.798,Death bowler:0.62
+dec,Deccan Chargers,2008,14,14,2,0.143,0.944,0.015,0.972,Death bowler:0.43
+dc,Delhi Capitals,2008,14,14,7,0.5,0.923,0.161,0.916,Spinner:0.43;Finisher:0.29;Sixth bowler:0.29
+kkr,Kolkata Knight Riders,2008,13,13,6,0.462,0.791,-0.303,0.789,Middle-overs bowler:1.08;Opener:0.77;Death bowler:0.54;Spinner:0.54
+mi,Mumbai Indians,2008,14,14,7,0.5,0.796,-0.205,0.649,Finisher:1.00;Spinner:0.79;Middle-overs bowler:0.43;Death bowler:0.36
+pbks,Punjab Kings,2008,15,15,10,0.667,0.948,0.162,0.765,
+rr,Rajasthan Royals,2008,16,16,13,0.812,0.92,0.181,1.112,Opener:0.44;Death bowler:0.38
+rcb,Royal Challengers Bengaluru,2008,14,14,4,0.286,0.699,-0.539,0.336,Opener:1.36;Death bowler:1.21;Finisher:1.00;Spinner:0.29
+csk,Chennai Super Kings,2009,14,14,8,0.571,0.862,0.203,1.244,Death bowler:1.07;Powerplay bowler:0.57
+dec,Deccan Chargers,2009,16,16,9,0.562,0.929,0.304,1.214,Middle-overs bowler:0.56
+dc,Delhi Capitals,2009,15,15,10,0.667,0.952,0.306,0.855,Finisher:0.33
+kkr,Kolkata Knight Riders,2009,13,12,3,0.25,0.769,-0.362,0.454,Middle-overs bowler:0.92;Death bowler:0.62;Powerplay bowler:0.46;Opener:0.46;Finisher:0.38
+mi,Mumbai Indians,2009,13,13,5,0.385,0.901,0.125,0.786,Middle-overs bowler:0.77;Death bowler:0.54
+pbks,Punjab Kings,2009,14,14,7,0.5,0.974,0.002,0.444,Middle-overs bowler:0.36
+rr,Rajasthan Royals,2009,13,12,5,0.417,0.846,-0.156,0.803,Middle-overs bowler:0.77;Top order:0.62;Death bowler:0.46;Finisher:0.31
+rcb,Royal Challengers Bengaluru,2009,16,16,9,0.562,0.911,0.041,0.928,Opener:0.44;Finisher:0.25;Wicketkeeper:0.25
+csk,Chennai Super Kings,2010,16,15,9,0.6,0.929,0.306,0.883,Middle-overs bowler:0.56
+dec,Deccan Chargers,2010,16,16,8,0.5,0.875,0.091,0.977,Finisher:1.00;Death bowler:0.56
+dc,Delhi Capitals,2010,14,14,7,0.5,0.842,-0.01,0.615,Death bowler:0.86;Finisher:0.57;Sixth bowler:0.36
+kkr,Kolkata Knight Riders,2010,14,14,7,0.5,0.959,-0.053,0.581,Death bowler:0.43
+mi,Mumbai Indians,2010,16,16,11,0.688,0.96,0.34,0.878,Death bowler:0.31
+pbks,Punjab Kings,2010,14,13,3,0.231,0.898,-0.025,0.716,Death bowler:0.50;Middle-overs bowler:0.50;Opener:0.43
+rr,Rajasthan Royals,2010,14,14,6,0.429,0.913,0.05,0.834,Finisher:0.57
+rcb,Royal Challengers Bengaluru,2010,16,16,8,0.5,0.982,0.274,0.878,
+csk,Chennai Super Kings,2011,16,16,11,0.688,0.978,0.442,1.268,
+dec,Deccan Chargers,2011,14,14,6,0.429,0.954,0.23,0.619,Powerplay bowler:0.29
+dc,Delhi Capitals,2011,14,13,4,0.308,0.755,-0.216,0.691,Top order:1.00;Wicketkeeper:0.79;Death bowler:0.71;Spinner:0.43;Opener:0.29
+ktk,Kochi Tuskers Kerala,2011,14,14,6,0.429,0.837,-0.162,0.495,Death bowler:2.00
+kkr,Kolkata Knight Riders,2011,15,15,8,0.533,0.895,0.175,0.87,Finisher:0.60;Wicketkeeper:0.33;Death bowler:0.27
+mi,Mumbai Indians,2011,16,16,10,0.625,0.911,0.053,0.848,Death bowler:1.00;Opener:0.25
+pwi,Pune Warriors,2011,14,13,4,0.308,0.893,0.152,0.751,Finisher:1.00;Death bowler:0.29
+pbks,Punjab Kings,2011,14,14,7,0.5,0.878,0.083,0.982,Death bowler:1.07;Finisher:0.57
+rr,Rajasthan Royals,2011,13,13,6,0.462,0.984,0.079,0.454,
+rcb,Royal Challengers Bengaluru,2011,16,16,10,0.625,0.929,0.308,1.276,Middle-overs bowler:0.44;Death bowler:0.25
+csk,Chennai Super Kings,2012,18,18,10,0.556,0.917,0.053,0.701,Death bowler:1.00
+dec,Deccan Chargers,2012,15,15,4,0.267,0.867,0.019,1.165,Opener:0.73;Finisher:0.40;Death bowler:0.27
+dc,Delhi Capitals,2012,18,18,11,0.611,0.929,0.02,1.021,Opener:0.67
+kkr,Kolkata Knight Riders,2012,17,17,12,0.706,0.966,0.209,1.228,Opener:0.29
+mi,Mumbai Indians,2012,17,17,10,0.588,0.895,-0.058,0.861,Opener:0.71;Death bowler:0.47
+pwi,Pune Warriors,2012,16,16,4,0.25,0.888,-0.074,0.485,Opener:0.94;Death bowler:0.31
+pbks,Punjab Kings,2012,16,16,8,0.5,0.857,-0.086,0.628,Death bowler:0.56;Opener:0.56;Wicketkeeper:0.56
+rr,Rajasthan Royals,2012,16,16,7,0.438,0.938,0.079,0.955,Death bowler:0.62
+rcb,Royal Challengers Bengaluru,2012,15,15,8,0.533,0.881,0.165,1.244,Sixth bowler:1.00;Opener:0.47
+csk,Chennai Super Kings,2013,18,18,12,0.667,0.984,0.505,1.286,
+dc,Delhi Capitals,2013,16,15,3,0.2,0.902,-0.125,0.492,Middle-overs bowler:0.56;Death bowler:0.38;Opener:0.25
+kkr,Kolkata Knight Riders,2013,16,16,6,0.375,0.955,0.145,0.723,Powerplay bowler:0.50
+mi,Mumbai Indians,2013,19,19,13,0.684,0.91,0.283,0.873,Death bowler:0.79;Opener:0.32
+pwi,Pune Warriors,2013,16,16,4,0.25,0.955,0.004,0.655,Middle-overs bowler:0.25
+pbks,Punjab Kings,2013,16,16,8,0.5,0.888,0.013,1.097,Death bowler:0.81;Finisher:0.44;Sixth bowler:0.31
+rr,Rajasthan Royals,2013,18,18,11,0.611,0.909,0.138,0.808,Spinner:0.44;Death bowler:0.33
+rcb,Royal Challengers Bengaluru,2013,16,14,8,0.571,0.871,0.234,1.426,Opener:0.44;Finisher:0.38;Sixth bowler:0.38
+srh,Sunrisers Hyderabad,2013,17,16,9,0.562,0.95,0.117,0.796,
+csk,Chennai Super Kings,2014,16,16,10,0.625,0.969,0.36,0.941,Death bowler:0.25
+dc,Delhi Capitals,2014,14,14,2,0.143,0.893,-0.113,0.438,Opener:0.93;Death bowler:0.50
+kkr,Kolkata Knight Riders,2014,16,15,11,0.733,0.982,0.372,0.953,Middle-overs bowler:0.25
+mi,Mumbai Indians,2014,15,15,7,0.467,0.938,0.056,0.882,Death bowler:0.60
+pbks,Punjab Kings,2014,17,17,12,0.706,0.958,0.516,1.398,Powerplay bowler:0.29
+rr,Rajasthan Royals,2014,14,13,6,0.462,0.959,0.119,0.764,
+rcb,Royal Challengers Bengaluru,2014,14,14,5,0.357,0.964,0.088,0.557,
+srh,Sunrisers Hyderabad,2014,14,14,6,0.429,0.995,0.19,0.812,
+csk,Chennai Super Kings,2015,17,17,10,0.588,1.0,0.342,0.839,
+dc,Delhi Capitals,2015,14,13,5,0.385,0.929,0.05,0.799,Powerplay bowler:0.29;Middle-overs bowler:0.29
+kkr,Kolkata Knight Riders,2015,13,13,7,0.538,0.945,0.186,1.079,Finisher:0.54
+mi,Mumbai Indians,2015,16,16,10,0.625,0.982,0.373,1.03,
+pbks,Punjab Kings,2015,14,13,2,0.154,0.893,-0.246,0.382,Finisher:1.00;Middle-overs bowler:0.36
+rr,Rajasthan Royals,2015,14,12,7,0.583,0.888,-0.084,0.486,Death bowler:0.71;Opener:0.29
+rcb,Royal Challengers Bengaluru,2015,16,14,8,0.571,0.862,0.321,1.334,Death bowler:1.19;Powerplay bowler:0.25
+srh,Sunrisers Hyderabad,2015,14,14,7,0.5,1.0,0.132,0.818,
+dc,Delhi Capitals,2016,14,14,7,0.5,0.898,0.151,0.638,Opener:1.07
+gl,Gujarat Lions,2016,16,16,9,0.562,0.987,0.076,0.75,
+kkr,Kolkata Knight Riders,2016,15,15,8,0.533,0.852,0.072,0.75,Death bowler:1.40;Powerplay bowler:0.33
+mi,Mumbai Indians,2016,14,14,7,0.5,0.903,0.114,0.77,Opener:1.00
+pbks,Punjab Kings,2016,14,14,4,0.286,1.0,0.119,0.49,
+rps,Rising Pune Supergiant,2016,14,14,5,0.357,0.964,0.17,1.19,
+rcb,Royal Challengers Bengaluru,2016,16,16,9,0.562,0.929,0.389,1.358,Death bowler:0.44;Finisher:0.25;Middle-overs bowler:0.25
+srh,Sunrisers Hyderabad,2016,17,17,11,0.647,0.803,-0.015,0.968,Finisher:1.00;Wicketkeeper:0.82;Spinner:0.59
+dc,Delhi Capitals,2017,14,14,6,0.429,0.98,0.206,0.802,
+gl,Gujarat Lions,2017,14,13,4,0.308,0.908,-0.068,0.709,Spinner:0.50;Middle-overs bowler:0.36;Death bowler:0.29
+kkr,Kolkata Knight Riders,2017,16,16,9,0.562,0.955,0.17,1.054,Finisher:0.38
+mi,Mumbai Indians,2017,17,16,11,0.688,0.937,0.161,0.657,Opener:0.47
+pbks,Punjab Kings,2017,14,14,7,0.5,0.985,0.15,0.776,
+rps,Rising Pune Supergiant,2017,16,16,10,0.625,0.987,0.324,0.805,
+rcb,Royal Challengers Bengaluru,2017,13,13,3,0.231,0.923,0.076,0.763,Opener:0.38;Death bowler:0.31
+srh,Sunrisers Hyderabad,2017,14,14,8,0.571,0.954,0.202,0.894,Middle-overs bowler:0.50
+csk,Chennai Super Kings,2018,16,16,11,0.688,0.929,0.313,1.064,Death bowler:0.75;Powerplay bowler:0.25
+dc,Delhi Capitals,2018,14,14,5,0.357,0.903,0.244,1.176,Opener:0.64;Death bowler:0.50
+kkr,Kolkata Knight Riders,2018,16,16,9,0.562,0.982,0.314,0.811,Death bowler:0.25
+mi,Mumbai Indians,2018,14,14,6,0.429,0.959,0.23,0.703,Death bowler:0.50
+pbks,Punjab Kings,2018,14,14,6,0.429,0.944,0.318,0.984,Death bowler:0.57
+rr,Rajasthan Royals,2018,15,15,7,0.467,0.867,0.147,0.811,Opener:1.00;Middle-overs bowler:0.87
+rcb,Royal Challengers Bengaluru,2018,14,14,6,0.429,0.918,0.169,1.092,Opener:0.43;Sixth bowler:0.36;Death bowler:0.29
+srh,Sunrisers Hyderabad,2018,17,17,10,0.588,0.971,0.102,0.709,Powerplay bowler:0.35
+csk,Chennai Super Kings,2019,17,17,10,0.588,0.845,0.122,1.02,Opener:1.29;Death bowler:0.71
+dc,Delhi Capitals,2019,16,15,9,0.6,0.969,0.26,0.94,
+kkr,Kolkata Knight Riders,2019,14,13,6,0.462,0.893,0.072,1.257,Death bowler:1.07
+mi,Mumbai Indians,2019,16,15,10,0.667,0.978,0.217,0.753,Death bowler:0.25
+pbks,Punjab Kings,2019,14,14,6,0.429,0.954,0.075,0.556,Sixth bowler:0.36
+rr,Rajasthan Royals,2019,14,13,5,0.385,0.949,0.131,0.7,Death bowler:0.43
+rcb,Royal Challengers Bengaluru,2019,14,13,5,0.385,0.98,0.275,0.923,
+srh,Sunrisers Hyderabad,2019,15,14,6,0.429,0.957,0.324,1.03,Sixth bowler:0.47
+csk,Chennai Super Kings,2020,14,14,6,0.429,0.98,0.011,0.408,
+dc,Delhi Capitals,2020,17,16,8,0.5,0.979,0.148,0.66,
+kkr,Kolkata Knight Riders,2020,14,13,6,0.462,0.867,-0.03,0.692,Opener:1.00;Death bowler:0.71
+mi,Mumbai Indians,2020,16,14,11,0.786,0.973,0.412,1.082,Opener:0.25
+pbks,Punjab Kings,2020,14,12,5,0.417,0.888,0.12,0.766,Finisher:0.50;Middle order:0.29
+rr,Rajasthan Royals,2020,14,14,6,0.429,0.985,0.214,0.845,
+rcb,Royal Challengers Bengaluru,2020,15,14,6,0.429,0.99,0.34,1.027,
+srh,Sunrisers Hyderabad,2020,16,15,8,0.533,0.951,0.247,1.278,Middle-overs bowler:0.31
+csk,Chennai Super Kings,2021,16,16,11,0.688,1.0,0.266,0.683,
+dc,Delhi Capitals,2021,16,15,9,0.6,0.982,0.299,0.985,
+kkr,Kolkata Knight Riders,2021,17,17,9,0.529,0.958,0.216,0.688,Opener:0.41
+mi,Mumbai Indians,2021,14,14,7,0.5,0.929,0.031,0.555,Middle-overs bowler:0.64;Opener:0.29
+pbks,Punjab Kings,2021,14,14,6,0.429,0.949,0.134,0.717,Middle-overs bowler:0.29
+rr,Rajasthan Royals,2021,14,14,5,0.357,0.832,-0.155,0.678,Middle-overs bowler:2.00
+rcb,Royal Challengers Bengaluru,2021,15,15,9,0.6,0.962,0.415,1.207,Powerplay bowler:0.40
+srh,Sunrisers Hyderabad,2021,14,13,3,0.231,0.847,-0.014,0.81,Middle-overs bowler:0.79;Opener:0.57;Death bowler:0.36;Wicketkeeper:0.36
+csk,Chennai Super Kings,2022,14,14,4,0.286,0.888,0.059,0.538,Death bowler:1.29
+dc,Delhi Capitals,2022,14,14,7,0.5,0.964,0.191,0.778,Opener:0.43
+gt,Gujarat Titans,2022,16,16,12,0.75,0.978,0.201,0.551,Powerplay bowler:0.25
+kkr,Kolkata Knight Riders,2022,14,14,6,0.429,0.913,-0.05,0.719,Finisher:0.50;Opener:0.29
+lsg,Lucknow Super Giants,2022,15,15,9,0.6,0.986,0.209,0.819,
+mi,Mumbai Indians,2022,14,14,4,0.286,0.908,-0.028,0.862,Middle-overs bowler:0.64
+pbks,Punjab Kings,2022,14,14,7,0.5,0.918,0.123,0.771,Finisher:0.57;Middle-overs bowler:0.43
+rr,Rajasthan Royals,2022,17,17,10,0.588,0.966,0.378,1.062,Opener:0.41
+rcb,Royal Challengers Bengaluru,2022,16,16,9,0.562,0.879,0.27,1.071,Powerplay bowler:1.00;Death bowler:0.31
+srh,Sunrisers Hyderabad,2022,14,14,6,0.429,0.862,-0.043,0.54,Opener:1.00;Sixth bowler:0.36
+csk,Chennai Super Kings,2023,16,15,10,0.667,0.982,0.316,0.806,Death bowler:0.25
+dc,Delhi Capitals,2023,14,14,5,0.357,0.939,0.079,0.429,Opener:0.36
+gt,Gujarat Titans,2023,17,17,11,0.647,0.996,0.303,1.174,
+kkr,Kolkata Knight Riders,2023,14,14,6,0.429,0.898,0.002,0.806,Opener:0.64;Death bowler:0.64
+lsg,Lucknow Super Giants,2023,15,14,8,0.571,0.862,0.006,0.524,Top order:0.67;Middle-overs bowler:0.53;Powerplay bowler:0.33;Opener:0.27
+mi,Mumbai Indians,2023,16,16,9,0.562,0.879,0.074,1.068,Death bowler:0.81;Middle-overs bowler:0.50;Powerplay bowler:0.38
+pbks,Punjab Kings,2023,14,14,6,0.429,0.964,-0.013,0.554,Middle-overs bowler:0.29
+rr,Rajasthan Royals,2023,14,14,7,0.5,0.929,0.244,1.129,Sixth bowler:1.00
+rcb,Royal Challengers Bengaluru,2023,14,14,7,0.5,0.918,0.088,1.306,Sixth bowler:1.00
+srh,Sunrisers Hyderabad,2023,14,14,4,0.286,0.929,0.075,0.794,Middle-overs bowler:0.36
+csk,Chennai Super Kings,2024,14,14,7,0.5,0.959,0.229,0.772,Opener:0.29
+dc,Delhi Capitals,2024,14,14,7,0.5,0.913,0.201,1.044,Death bowler:0.71;Opener:0.36
+gt,Gujarat Titans,2024,12,12,5,0.417,0.792,-0.202,0.492,Opener:1.00;Sixth bowler:1.00;Wicketkeeper:0.75
+kkr,Kolkata Knight Riders,2024,14,14,11,0.786,0.969,0.406,0.813,
+lsg,Lucknow Super Giants,2024,14,14,7,0.5,0.974,0.066,0.678,
+mi,Mumbai Indians,2024,14,14,4,0.286,0.898,0.092,0.748,Middle-overs bowler:1.00
+pbks,Punjab Kings,2024,14,14,5,0.357,0.974,0.063,0.59,
+rr,Rajasthan Royals,2024,15,15,9,0.6,0.962,0.16,0.873,Opener:0.27
+rcb,Royal Challengers Bengaluru,2024,15,15,7,0.467,0.962,0.243,0.955,Spinner:0.40
+srh,Sunrisers Hyderabad,2024,16,16,9,0.562,0.906,0.031,0.885,Middle-overs bowler:0.69;Spinner:0.38
+csk,Chennai Super Kings,2025,14,14,4,0.286,0.944,0.068,0.92,Top order:0.43
+dc,Delhi Capitals,2025,15,12,6,0.5,0.79,-0.039,0.647,Death bowler:1.53;Opener:1.33
+gt,Gujarat Titans,2025,15,15,9,0.6,0.952,0.342,0.907,Sixth bowler:0.60
+kkr,Kolkata Knight Riders,2025,13,12,5,0.417,0.989,0.146,0.616,
+lsg,Lucknow Super Giants,2025,14,14,6,0.429,0.867,0.103,0.94,Sixth bowler:1.00;Death bowler:0.36
+mi,Mumbai Indians,2025,16,16,9,0.562,0.978,0.313,1.041,
+pbks,Punjab Kings,2025,18,16,10,0.625,0.901,0.087,0.884,Death bowler:0.72;Middle-overs bowler:0.44
+rr,Rajasthan Royals,2025,14,13,4,0.308,0.985,0.119,0.737,
+rcb,Royal Challengers Bengaluru,2025,15,15,11,0.733,0.967,0.24,0.788,Death bowler:0.27
+srh,Sunrisers Hyderabad,2025,14,13,6,0.462,0.872,0.034,0.799,Sixth bowler:0.64;Middle-overs bowler:0.50;Finisher:0.43
+csk,Chennai Super Kings,2026,14,14,6,0.429,0.837,-0.02,0.684,Opener:1.00;Sixth bowler:1.00
+dc,Delhi Capitals,2026,14,14,7,0.5,0.98,0.098,0.537,
+gt,Gujarat Titans,2026,17,17,10,0.588,0.903,0.079,0.72,Death bowler:0.94;Sixth bowler:0.35
+kkr,Kolkata Knight Riders,2026,14,12,5,0.417,0.801,-0.091,0.719,Opener:1.21;Powerplay bowler:0.93;Middle-overs bowler:0.29
+lsg,Lucknow Super Giants,2026,14,13,4,0.308,0.791,-0.259,0.803,Sixth bowler:1.00;Opener:0.71;Death bowler:0.50;Spinner:0.36;Middle-overs bowler:0.29
+mi,Mumbai Indians,2026,14,14,4,0.286,0.842,-0.223,0.448,Death bowler:0.64;Powerplay bowler:0.50;Finisher:0.43;Middle-overs bowler:0.29;Opener:0.29
+pbks,Punjab Kings,2026,14,13,7,0.538,0.893,0.001,0.911,Sixth bowler:1.00;Middle-overs bowler:0.29
+rr,Rajasthan Royals,2026,16,16,9,0.562,0.964,0.205,0.899,
+rcb,Royal Challengers Bengaluru,2026,16,16,11,0.688,0.969,0.4,1.22,Opener:0.25
+srh,Sunrisers Hyderabad,2026,15,15,9,0.6,0.919,0.235,1.156,Spinner:0.47;Death bowler:0.27

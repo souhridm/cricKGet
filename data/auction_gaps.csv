@@ -1,0 +1,134 @@
+season,team,franchise,slot,short_before,short_after,mega,targeted_by,filled_by_buys,buy_fillers
+2009,csk,Chennai Super Kings,Death bowler,0.312,0.536,False,,0.0,
+2009,dc,Delhi Capitals,Finisher,0.286,0.333,False,,0.0,
+2009,dc,Delhi Capitals,Spinner,0.429,0.0,False,,0.0,
+2009,dc,Delhi Capitals,Sixth bowler,0.286,0.067,False,,0.0,
+2009,kkr,Kolkata Knight Riders,Opener,0.385,0.231,False,,0.0,
+2009,kkr,Kolkata Knight Riders,Middle-overs bowler,0.538,0.462,False,,0.0,
+2009,kkr,Kolkata Knight Riders,Death bowler,0.269,0.308,False,,0.0,
+2009,kkr,Kolkata Knight Riders,Spinner,0.538,0.077,False,,0.0,
+2009,mi,Mumbai Indians,Finisher,1.0,0.0,False,,0.0,
+2009,mi,Mumbai Indians,Spinner,0.786,0.0,False,,0.0,
+2009,rcb,Royal Challengers Bengaluru,Opener,0.679,0.219,False,,0.156,Jesse Ryder
+2009,rcb,Royal Challengers Bengaluru,Finisher,1.0,0.25,False,,0.0,
+2009,rcb,Royal Challengers Bengaluru,Death bowler,0.607,0.094,False,,0.0,
+2009,rcb,Royal Challengers Bengaluru,Spinner,0.286,0.0,False,,0.0,
+2010,csk,Chennai Super Kings,Powerplay bowler,0.286,0.031,False,,0.0,
+2010,csk,Chennai Super Kings,Death bowler,0.536,0.0,False,,0.0,
+2010,dec,Deccan Chargers,Middle-overs bowler,0.281,0.0,False,,0.0,
+2010,dc,Delhi Capitals,Finisher,0.333,0.571,False,,0.0,
+2010,kkr,Kolkata Knight Riders,Finisher,0.385,0.0,False,,0.0,
+2010,kkr,Kolkata Knight Riders,Middle-overs bowler,0.462,0.036,False,,0.0,
+2010,kkr,Kolkata Knight Riders,Death bowler,0.308,0.214,False,,0.179,Shane Bond
+2010,mi,Mumbai Indians,Middle-overs bowler,0.385,0.0,False,,0.438,Kieron Pollard
+2010,mi,Mumbai Indians,Death bowler,0.269,0.156,False,,0.0,
+2010,rr,Rajasthan Royals,Top order,0.615,0.0,False,,0.0,
+2010,rr,Rajasthan Royals,Finisher,0.308,0.571,False,,0.0,
+2010,rr,Rajasthan Royals,Middle-overs bowler,0.385,0.107,False,,0.0,
+2010,rcb,Royal Challengers Bengaluru,Finisher,0.25,0.0,False,,0.0,
+2010,rcb,Royal Challengers Bengaluru,Wicketkeeper,0.25,0.0,False,,0.0,
+2011,csk,Chennai Super Kings,Middle-overs bowler,0.281,0.094,True,Dwayne Bravo;Scott Styris;Joginder Sharma,0.438,Dwayne Bravo;Suraj Randiv
+2011,dec,Deccan Chargers,Finisher,1.0,0.0,True,,1.0,Dan Christian
+2011,dec,Deccan Chargers,Death bowler,0.281,0.071,True,Dale Steyn;Ishant Sharma;Rusty Theron,0.929,Dale Steyn;Amit Mishra
+2011,dc,Delhi Capitals,Finisher,0.571,0.0,True,Irfan Pathan;Venugopal Rao;Andrew McDonald,1.0,Irfan Pathan;Travis Birt
+2011,dc,Delhi Capitals,Death bowler,0.429,0.357,True,Irfan Pathan;Umesh Yadav;James Hopes;Roelof van der Merwe,0.643,Morné Morkel;Ajit Agarkar
+2011,dc,Delhi Capitals,Sixth bowler,0.357,0.0,True,Irfan Pathan;James Hopes;Andrew McDonald;Roelof van der Merwe,1.0,Irfan Pathan
+2011,pbks,Punjab Kings,Middle-overs bowler,0.25,0.036,True,David Hussey;Piyush Chawla,0.429,Piyush Chawla
+2011,pbks,Punjab Kings,Death bowler,0.25,0.536,True,Praveen Kumar;Ryan Harris,0.464,Ryan Harris
+2011,rr,Rajasthan Royals,Finisher,0.571,0.077,True,,0.846,Ross Taylor
+2012,dc,Delhi Capitals,Top order,1.0,0.0,False,Mahela Jayawardene,0.167,Mahela Jayawardene
+2012,dc,Delhi Capitals,Death bowler,0.357,0.083,False,,0.0,
+2012,dc,Delhi Capitals,Wicketkeeper,0.786,0.0,False,,0.0,
+2012,dc,Delhi Capitals,Spinner,0.429,0.0,False,,0.0,
+2012,kkr,Kolkata Knight Riders,Finisher,0.6,0.0,False,,0.0,
+2012,kkr,Kolkata Knight Riders,Wicketkeeper,0.333,0.0,False,Brendon McCullum,0.0,
+2012,mi,Mumbai Indians,Death bowler,0.5,0.235,False,,0.0,
+2012,pbks,Punjab Kings,Finisher,0.571,0.125,False,,0.0,
+2012,pbks,Punjab Kings,Death bowler,0.536,0.281,False,,0.344,Azhar Mahmood
+2013,csk,Chennai Super Kings,Death bowler,0.5,0.056,False,Dirk Nannes,0.444,Chris Morris
+2013,dc,Delhi Capitals,Opener,0.333,0.125,False,Jesse Ryder,0.0,
+2013,mi,Mumbai Indians,Opener,0.353,0.158,False,,0.0,
+2013,pwi,Pune Warriors,Opener,0.469,0.062,False,Michael Clarke,0.0,
+2013,pbks,Punjab Kings,Opener,0.281,0.0,False,,0.0,
+2013,pbks,Punjab Kings,Death bowler,0.281,0.406,False,,0.25,Manpreet Gony
+2013,pbks,Punjab Kings,Wicketkeeper,0.562,0.0,False,,0.0,
+2013,rr,Rajasthan Royals,Death bowler,0.312,0.167,False,Fidel Edwards,0.444,James Faulkner
+2013,rcb,Royal Challengers Bengaluru,Sixth bowler,1.0,0.375,False,Daniel Christian,0.625,Moisés Henriques
+2014,dc,Delhi Capitals,Middle-overs bowler,0.281,0.0,True,Rahul Sharma;Jaydev Unadkat;Shahbaz Nadeem,0.786,Jean-Paul Duminy;Shahbaz Nadeem
+2014,kkr,Kolkata Knight Riders,Powerplay bowler,0.25,0.0,True,Shakib Al Hasan;Morne Morkel;Umesh Yadav;Veer Pratap Singh,1.0,Shakib Al Hasan;Morne Morkel;Ranganath Vinay Kumar;Umesh Yadav
+2014,mi,Mumbai Indians,Death bowler,0.395,0.3,True,Zaheer Khan,0.367,Jasprit Bumrah
+2014,pbks,Punjab Kings,Finisher,0.438,0.0,True,Thisara Perera,1.0,George Bailey
+2014,pbks,Punjab Kings,Death bowler,0.406,0.059,True,Thisara Perera;Lakshmipathy Balaji,0.941,Mitchell Johnson;Lakshmipathy Balaji;Akshar Patel
+2014,pbks,Punjab Kings,Sixth bowler,0.312,0.0,True,Thisara Perera,1.0,Akshar Patel
+2014,rr,Rajasthan Royals,Spinner,0.444,0.0,True,Iqbal Abdullah;Pravin Tambe;Ankit Nagendra Sharma;Amit Mishra,1.0,Pravin Tambe;Ankit Nagendra Sharma
+2014,rcb,Royal Challengers Bengaluru,Finisher,0.375,0.0,True,,0.357,Mitchell Starc
+2014,rcb,Royal Challengers Bengaluru,Sixth bowler,0.375,0.0,True,Yuvraj Singh,1.0,Yuvraj Singh
+2015,dc,Delhi Capitals,Opener,0.464,0.036,False,CM Gautam,0.5,Shreyas Iyer
+2015,dc,Delhi Capitals,Death bowler,0.25,0.071,False,Jaydev Unadkat,0.179,Zaheer Khan
+2015,mi,Mumbai Indians,Death bowler,0.3,0.0,False,,0.375,Mitchell McClenaghan
+2016,kkr,Kolkata Knight Riders,Finisher,0.538,0.2,False,Rajagopal Sathish,0.0,
+2016,pbks,Punjab Kings,Finisher,1.0,0.0,False,,0.0,
+2016,rcb,Royal Challengers Bengaluru,Death bowler,0.594,0.219,False,Kane Richardson,0.5,Shane Watson
+2017,dc,Delhi Capitals,Opener,0.536,0.0,False,,0.0,
+2017,kkr,Kolkata Knight Riders,Death bowler,0.7,0.062,False,Trent Boult,0.562,Trent Boult;Chris Woakes;Nathan Coulter-Nile
+2017,mi,Mumbai Indians,Opener,0.5,0.235,False,,0.0,
+2017,rcb,Royal Challengers Bengaluru,Finisher,0.25,0.077,False,Pawan Negi,0.923,Pawan Negi
+2017,srh,Sunrisers Hyderabad,Finisher,1.0,0.0,False,,0.0,
+2017,srh,Sunrisers Hyderabad,Wicketkeeper,0.824,0.0,False,Eklavya Dwivedi,0.0,
+2017,srh,Sunrisers Hyderabad,Spinner,0.588,0.0,False,Pravin Tambe,1.0,Rashid Khan
+2018,kkr,Kolkata Knight Riders,Finisher,0.375,0.0,True,,0.0,
+2018,srh,Sunrisers Hyderabad,Middle-overs bowler,0.25,0.0,True,Shakib Al Hasan;Carlos Brathwaite;Rashid Khan;Bipul Sharma,1.0,Shakib Al Hasan;Rashid Khan;Billy Stanlake
+2019,csk,Chennai Super Kings,Death bowler,0.375,0.353,False,Mohit Sharma,0.0,
+2019,dc,Delhi Capitals,Opener,0.321,0.0,False,,0.0,
+2019,dc,Delhi Capitals,Death bowler,0.25,0.062,False,,0.156,Keemo Paul
+2019,mi,Mumbai Indians,Death bowler,0.25,0.125,False,Lasith Malinga;Barinder Sran,0.375,Lasith Malinga
+2019,pbks,Punjab Kings,Death bowler,0.286,0.071,False,Murugan Ashwin,0.857,Mohammad Shami;Sam Curran;Hardus Viljoen
+2019,rr,Rajasthan Royals,Opener,0.5,0.107,False,Manan Vohra,0.143,Liam Livingstone
+2019,rr,Rajasthan Royals,Middle-overs bowler,0.433,0.036,False,Varun Aaron,0.214,Riyan Parag
+2019,rcb,Royal Challengers Bengaluru,Sixth bowler,0.357,0.071,False,,0.0,
+2020,csk,Chennai Super Kings,Opener,0.647,0.0,False,,0.0,
+2020,csk,Chennai Super Kings,Death bowler,0.353,0.071,False,Sam Curran,0.286,Sam Curran
+2020,kkr,Kolkata Knight Riders,Death bowler,0.536,0.357,False,Pat Cummins,0.0,
+2020,pbks,Punjab Kings,Sixth bowler,0.357,0.071,False,Glenn Maxwell;James Neesham,0.929,Glenn Maxwell
+2020,srh,Sunrisers Hyderabad,Sixth bowler,0.467,0.188,False,Mitchell Marsh,0.0,
+2021,kkr,Kolkata Knight Riders,Opener,0.5,0.206,False,,0.294,Venkatesh Iyer
+2021,kkr,Kolkata Knight Riders,Death bowler,0.357,0.088,False,,0.0,
+2021,pbks,Punjab Kings,Middle order,0.286,0.0,False,Moises Henriques,0.143,Shahrukh Khan
+2021,pbks,Punjab Kings,Finisher,0.5,0.0,False,,0.643,Shahrukh Khan
+2022,mi,Mumbai Indians,Middle-overs bowler,0.321,0.321,True,Basil Thampi;Murugan Ashwin;Mayank Markande;Fabian Allen,0.536,Murugan Ashwin;Mayank Markande;Hrithik Shokeen
+2022,rr,Rajasthan Royals,Middle-overs bowler,1.0,0.0,True,Ravichandran Ashwin;Prasidh Krishna;Yuzvendra Chahal;K. C. Cariappa;James Neesham,1.0,Ravichandran Ashwin;Yuzvendra Chahal;Kuldeep Sen
+2022,srh,Sunrisers Hyderabad,Opener,0.286,0.5,True,,0.5,Abhishek Sharma
+2022,srh,Sunrisers Hyderabad,Middle-overs bowler,0.393,0.036,True,Washington Sundar;Shreyas Gopal;Jagadeesha Suchith,0.464,Washington Sundar;Jagadeesha Suchith
+2022,srh,Sunrisers Hyderabad,Wicketkeeper,0.357,0.0,True,Nicholas Pooran;Vishnu Vinod;Glenn Phillips,1.0,Nicholas Pooran
+2023,csk,Chennai Super Kings,Death bowler,0.643,0.125,False,,0.0,
+2023,kkr,Kolkata Knight Riders,Finisher,0.5,0.0,False,David Wiese;Shakib al Hasan,0.0,
+2023,mi,Mumbai Indians,Middle-overs bowler,0.321,0.25,False,Piyush Chawla,0.5,Piyush Chawla
+2023,pbks,Punjab Kings,Finisher,0.571,0.0,False,,0.0,
+2023,rcb,Royal Challengers Bengaluru,Powerplay bowler,0.5,0.036,False,,0.0,
+2023,srh,Sunrisers Hyderabad,Opener,0.5,0.107,False,Mayank Agarwal,0.5,Mayank Agarwal;Anmolpreet Singh
+2023,srh,Sunrisers Hyderabad,Sixth bowler,0.357,0.071,False,,0.0,
+2024,kkr,Kolkata Knight Riders,Opener,0.321,0.071,False,,0.0,
+2024,kkr,Kolkata Knight Riders,Death bowler,0.321,0.107,False,Chetan Sakariya;Mitchell Starc,0.464,Mitchell Starc
+2024,lsg,Lucknow Super Giants,Top order,0.667,0.0,False,,0.0,
+2024,lsg,Lucknow Super Giants,Middle-overs bowler,0.267,0.0,False,,0.0,
+2024,mi,Mumbai Indians,Middle-overs bowler,0.25,0.5,False,Shreyas Gopal,0.107,Shreyas Gopal
+2024,mi,Mumbai Indians,Death bowler,0.406,0.036,False,,0.5,Gerald Coetzee;Nuwan Thushara
+2024,rr,Rajasthan Royals,Sixth bowler,1.0,0.067,False,,0.0,
+2024,rcb,Royal Challengers Bengaluru,Sixth bowler,1.0,0.0,False,,0.0,
+2025,dc,Delhi Capitals,Death bowler,0.357,0.767,True,Mitchell Starc;T. Natarajan;Mohit Sharma;Mukesh Kumar;Dushmantha Chameera,0.233,Dushmantha Chameera
+2025,gt,Gujarat Titans,Opener,0.5,0.0,True,Jos Buttler,0.0,
+2025,gt,Gujarat Titans,Wicketkeeper,0.75,0.0,True,Jos Buttler;Kumar Kushagra;Anuj Rawat;Glenn Phillips,0.933,Jos Buttler
+2025,gt,Gujarat Titans,Sixth bowler,1.0,0.6,True,Washington Sundar,0.4,Washington Sundar
+2025,mi,Mumbai Indians,Middle-overs bowler,0.5,0.0,True,Karn Sharma,0.656,Karn Sharma;Mitchell Santner;Vignesh Puthur
+2025,rcb,Royal Challengers Bengaluru,Spinner,0.4,0.0,True,Suyash Sharma;Krunal Pandya;Swapnil Singh,1.0,Krunal Pandya
+2025,srh,Sunrisers Hyderabad,Middle-overs bowler,0.344,0.25,True,Harshal Patel;Rahul Chahar;Adam Zampa;Simarjeet Singh;Jaydev Unadkat,0.643,Adam Zampa;Zeeshan Ansari;Eshan Malinga
+2025,srh,Sunrisers Hyderabad,Spinner,0.375,0.0,True,Rahul Chahar;Adam Zampa,0.786,Adam Zampa;Zeeshan Ansari
+2026,csk,Chennai Super Kings,Top order,0.429,0.0,False,Sarfaraz Khan;Matthew Short,0.071,Sarfaraz Khan
+2026,dc,Delhi Capitals,Opener,0.667,0.0,False,Prithvi Shaw,0.357,Pathum Nissanka
+2026,dc,Delhi Capitals,Death bowler,0.767,0.036,False,Lungi Ngidi,0.429,Lungi Ngidi
+2026,gt,Gujarat Titans,Sixth bowler,0.6,0.353,False,,0.647,Jason Holder
+2026,lsg,Lucknow Super Giants,Sixth bowler,1.0,1.0,False,,0.0,
+2026,pbks,Punjab Kings,Death bowler,0.361,0.036,False,,0.0,
+2026,srh,Sunrisers Hyderabad,Finisher,0.429,0.067,False,,0.0,
+2026,srh,Sunrisers Hyderabad,Middle-overs bowler,0.25,0.1,False,,0.8,Shivang Kumar;Sakib Hussain
+2026,srh,Sunrisers Hyderabad,Sixth bowler,0.643,0.067,False,,0.0,

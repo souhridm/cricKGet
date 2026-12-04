@@ -1,0 +1,1557 @@
+season,franchise,player,wiki_title,player_id,amount_lakh,base_lakh,currency,price_pct
+2009,Rajasthan Royals,Shaun Tait,Shaun Tait,SW Tait,181.5,121.0,USD,0.647
+2009,Mumbai Indians,JP Duminy,JP Duminy,JP Duminy,459.8,145.2,USD,0.882
+2009,Chennai Super Kings,Andrew Flintoff,Andrew Flintoff,A Flintoff,750.2,459.8,USD,1.0
+2009,Royal Challengers Bengaluru,Kevin Pietersen,Kevin Pietersen,KP Pietersen,750.2,653.4,USD,1.0
+2009,Deccan Chargers,Fidel Edwards,Fidel Edwards,FH Edwards,72.6,72.6,USD,0.412
+2009,Delhi Capitals,Owais Shah,Owais Shah,OA Shah,133.1,72.6,USD,0.588
+2009,Delhi Capitals,Paul Collingwood,Paul Collingwood,PD Collingwood,133.1,121.0,USD,0.588
+2009,Rajasthan Royals,Tyron Henderson,Tyron Henderson,T Henderson,314.6,48.4,USD,0.824
+2009,Punjab Kings,Ravi Bopara,Ravi Bopara,RS Bopara,217.8,72.6,USD,0.706
+2009,Chennai Super Kings,Thilan Thushara,Thilan Thushara,T Thushara,67.8,48.4,USD,0.235
+2009,Royal Challengers Bengaluru,Jesse Ryder,Jesse Ryder,JD Ryder,77.4,48.4,USD,0.471
+2009,Mumbai Indians,Kyle Mills,Kyle Mills,,72.6,72.6,USD,0.412
+2009,Deccan Chargers,Dwayne Smith,Dwayne Smith,DR Smith,48.4,48.4,USD,0.176
+2009,Punjab Kings,Jerome Taylor,Jerome Taylor,JE Taylor,72.6,72.6,USD,0.412
+2009,Mumbai Indians,Mohammad Ashraful,Mohammad Ashraful,Mohammad Ashraful,36.3,36.3,USD,0.118
+2009,Kolkata Knight Riders,Mashrafe Mortaza,Mashrafe Mortaza,Mashrafe Mortaza,290.4,24.2,USD,0.765
+2009,Chennai Super Kings,George Bailey,"George Bailey (cricketer, born 1982)",GJ Bailey,24.2,24.2,USD,0.059
+2010,Kolkata Knight Riders,Shane Bond,Shane Bond,SE Bond,342.8,45.7,USD,1.0
+2010,Mumbai Indians,Kieron Pollard,Kieron Pollard,KA Pollard,342.8,91.4,USD,1.0
+2010,Deccan Chargers,Kemar Roach,Kemar Roach,KAJ Roach,329.0,45.7,USD,0.818
+2010,Delhi Capitals,Wayne Parnell,Wayne Parnell,WD Parnell,278.8,91.4,USD,0.727
+2010,Punjab Kings,Mohammad Kaif,Mohammad Kaif,M Kaif,114.2,45.7,USD,0.636
+2010,Royal Challengers Bengaluru,Eoin Morgan,Eoin Morgan,EJG Morgan,100.5,91.4,USD,0.545
+2010,Rajasthan Royals,Damien Martyn,Damien Martyn,DR Martyn,45.7,45.7,USD,0.455
+2010,Chennai Super Kings,Justin Kemp,Justin Kemp,JM Kemp,45.7,45.7,USD,0.455
+2010,Chennai Super Kings,Thissara Perera,Thisara Perera,NLTC Perera,22.9,22.9,USD,0.273
+2010,Rajasthan Royals,Adam Voges,Adam Voges,AC Voges,22.9,22.9,USD,0.273
+2010,Punjab Kings,Yusuf Abdulla,Yusuf Abdulla,YA Abdulla,22.9,22.9,USD,0.273
+2011,Kolkata Knight Riders,Gautam Gambhir,Gautam Gambhir,G Gambhir,1120.8,93.4,USD,1.0
+2011,Kolkata Knight Riders,Yusuf Pathan,Yusuf Pathan,YK Pathan,980.7,140.1,USD,0.992
+2011,Pune Warriors,Robin Uthappa,Robin Uthappa,RV Uthappa,980.7,93.4,USD,0.992
+2011,Mumbai Indians,Rohit Sharma,Rohit Sharma,RG Sharma,934.0,93.4,USD,0.976
+2011,Delhi Capitals,Irfan Pathan,Irfan Pathan,IK Pathan,887.3,93.4,USD,0.969
+2011,Pune Warriors,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,840.6,186.8,USD,0.961
+2011,Royal Challengers Bengaluru,Saurabh Tiwary,Saurabh Tiwary,SS Tiwary,747.2,46.7,USD,0.953
+2011,Kochi Tuskers Kerala,Mahela Jayawardene,Mahela Jayawardene,DPMD Jayawardene,700.5,186.8,USD,0.945
+2011,Punjab Kings,David Hussey,David Hussey,DJ Hussey,653.8,93.4,USD,0.937
+2011,Deccan Chargers,Dale Steyn,Dale Steyn,DW Steyn,560.4,93.4,USD,0.929
+2011,Kochi Tuskers Kerala,Muttiah Muralitharan,Muttiah Muralitharan,M Muralitharan,513.7,140.1,USD,0.921
+2011,Deccan Chargers,Cameron White,Cameron White,CL White,513.7,140.1,USD,0.921
+2011,Kolkata Knight Riders,Jacques Kallis,Jacques Kallis,JH Kallis,513.7,140.1,USD,0.921
+2011,Royal Challengers Bengaluru,AB de Villiers,AB de Villiers,AB de Villiers,513.7,186.8,USD,0.921
+2011,Rajasthan Royals,Ross Taylor,Ross Taylor,LRPL Taylor,467.0,186.8,USD,0.89
+2011,Pune Warriors,Angelo Mathews,Angelo Mathews,AD Mathews,443.7,93.4,USD,0.882
+2011,Kochi Tuskers Kerala,Ravindra Jadeja,Ravindra Jadeja,RA Jadeja,443.7,46.7,USD,0.882
+2011,Rajasthan Royals,Johan Botha,Johan Botha (cricketer),J Botha,443.7,93.4,USD,0.882
+2011,Punjab Kings,Dinesh Karthik,Dinesh Karthik,KD Karthik,420.3,93.4,USD,0.858
+2011,Punjab Kings,Piyush Chawla,Piyush Chawla,PP Chawla,420.3,46.7,USD,0.858
+2011,Kochi Tuskers Kerala,Sreesanth,S. Sreesanth,S Sreesanth,420.3,93.4,USD,0.858
+2011,Punjab Kings,Adam Gilchrist,Adam Gilchrist,AC Gilchrist,420.3,186.8,USD,0.858
+2011,Royal Challengers Bengaluru,Zaheer Khan,Zaheer Khan,Z Khan,420.3,140.1,USD,0.858
+2011,Deccan Chargers,Dan Christian,Dan Christian,DT Christian,420.3,23.4,USD,0.858
+2011,Chennai Super Kings,Ravichandran Ashwin,Ravichandran Ashwin,R Ashwin,397.0,46.7,USD,0.811
+2011,Pune Warriors,Ashish Nehra,Ashish Nehra,A Nehra,397.0,93.4,USD,0.811
+2011,Mumbai Indians,Andrew Symonds,Andrew Symonds,A Symonds,397.0,140.1,USD,0.811
+2011,Chennai Super Kings,Subramaniam Badrinath,Subramaniam Badrinath,S Badrinath,373.6,46.7,USD,0.787
+2011,Punjab Kings,Praveen Kumar,Praveen Kumar (cricketer),P Kumar,373.6,93.4,USD,0.787
+2011,Punjab Kings,Abhishek Nayar,Abhishek Nayar,AM Nayar,373.6,23.4,USD,0.787
+2011,Delhi Capitals,David Warner,David Warner (cricketer),DA Warner,350.2,93.4,USD,0.764
+2011,Delhi Capitals,Umesh Yadav,Umesh Yadav,UT Yadav,350.2,23.4,USD,0.764
+2011,Mumbai Indians,Munaf Patel,Munaf Patel,MM Patel,326.9,46.7,USD,0.748
+2011,Delhi Capitals,Venugopal Rao,Venugopal Rao (cricketer),Y Venugopal Rao,326.9,46.7,USD,0.748
+2011,Deccan Chargers,Kumar Sangakkara,Kumar Sangakkara,KC Sangakkara,326.9,140.1,USD,0.748
+2011,Royal Challengers Bengaluru,Cheteshwar Pujara,Cheteshwar Pujara,CA Pujara,326.9,46.7,USD,0.748
+2011,Chennai Super Kings,Doug Bollinger,Doug Bollinger,DE Bollinger,326.9,93.4,USD,0.748
+2011,Royal Challengers Bengaluru,Dirk Nannes,Dirk Nannes,DP Nannes,303.6,93.4,USD,0.709
+2011,Royal Challengers Bengaluru,Tillakaratne Dilshan,Tillakaratne Dilshan,TM Dilshan,303.6,186.8,USD,0.709
+2011,Deccan Chargers,Kevin Pietersen,Kevin Pietersen,KP Pietersen,303.6,186.8,USD,0.709
+2011,Royal Challengers Bengaluru,Daniel Vettori,Daniel Vettori,DL Vettori,256.9,186.8,USD,0.685
+2011,Deccan Chargers,Pragyan Ojha,Pragyan Ojha,PP Ojha,233.5,93.4,USD,0.677
+2011,Rajasthan Royals,Rahul Dravid,Rahul Dravid,R Dravid,233.5,186.8,USD,0.677
+2011,Pune Warriors,Graeme Smith,Graeme Smith,GC Smith,233.5,186.8,USD,0.677
+2011,Kochi Tuskers Kerala,RP Singh,R. P. Singh,RP Singh,233.5,93.4,USD,0.677
+2011,Kolkata Knight Riders,Lakshmipathy Balaji,Lakshmipathy Balaji,L Balaji,233.5,46.7,USD,0.677
+2011,Kolkata Knight Riders,Manoj Tiwari,Manoj Tiwary (cricketer),MK Tiwary,221.8,46.7,USD,0.638
+2011,Delhi Capitals,Morné Morkel,Morné Morkel,M Morkel,221.8,46.7,USD,0.638
+2011,Kochi Tuskers Kerala,Brendon McCullum,Brendon McCullum,BB McCullum,221.8,186.8,USD,0.638
+2011,Kochi Tuskers Kerala,Vinay Kumar,Vinay Kumar,R Vinay Kumar,221.8,46.7,USD,0.638
+2011,Deccan Chargers,Ishant Sharma,Ishant Sharma,I Sharma,210.2,93.4,USD,0.606
+2011,Kochi Tuskers Kerala,Brad Hodge,Brad Hodge,BJ Hodge,198.5,93.4,USD,0.598
+2011,Kolkata Knight Riders,Shakib Al Hasan,Shakib Al Hasan,Shakib Al Hasan,198.5,93.4,USD,0.598
+2011,Chennai Super Kings,Michael Hussey,Michael Hussey,MEK Hussey,198.5,93.4,USD,0.598
+2011,Kolkata Knight Riders,Brett Lee,Brett Lee,B Lee,186.8,186.8,USD,0.575
+2011,Punjab Kings,Shaun Marsh,Shaun Marsh,SE Marsh,186.8,186.8,USD,0.575
+2011,Punjab Kings,Stuart Broad,Stuart Broad,,186.8,186.8,USD,0.575
+2011,Kochi Tuskers Kerala,VVS Laxman,VVS Laxman,VVS Laxman,186.8,140.1,USD,0.575
+2011,Pune Warriors,Murali Kartik,Murali Kartik,M Kartik,186.8,93.4,USD,0.575
+2011,Delhi Capitals,Ashok Dinda,Ashok Dinda,AB Dinda,175.1,46.7,USD,0.535
+2011,Kolkata Knight Riders,Eoin Morgan,Eoin Morgan,EJG Morgan,163.5,93.4,USD,0.528
+2011,Delhi Capitals,James Hopes,James Hopes,JR Hopes,163.5,93.4,USD,0.528
+2011,Punjab Kings,Ryan Harris,Ryan Harris (cricketer),RJ Harris,151.8,93.4,USD,0.512
+2011,Kolkata Knight Riders,Brad Haddin,Brad Haddin,BJ Haddin,151.8,93.4,USD,0.512
+2011,Pune Warriors,Callum Ferguson,Callum Ferguson,CJ Ferguson,140.1,93.4,USD,0.496
+2011,Delhi Capitals,Aaron Finch,Aaron Finch,AJ Finch,140.1,46.7,USD,0.496
+2011,Deccan Chargers,Amit Mishra,Amit Mishra,A Mishra,140.1,46.7,USD,0.496
+2011,Deccan Chargers,Shikhar Dhawan,Shikhar Dhawan,S Dhawan,140.1,46.7,USD,0.496
+2011,Deccan Chargers,JP Duminy,JP Duminy,JP Duminy,140.1,93.4,USD,0.496
+2011,Rajasthan Royals,Shaun Tait,Shaun Tait,SW Tait,140.1,140.1,USD,0.496
+2011,Kochi Tuskers Kerala,Parthiv Patel,Parthiv Patel,PA Patel,135.4,46.7,USD,0.449
+2011,Pune Warriors,Mitchell Marsh,Mitchell Marsh,MR Marsh,135.4,46.7,USD,0.449
+2011,Deccan Chargers,Manpreet Gony,Manpreet Gony,MS Gony,135.4,23.4,USD,0.449
+2011,Delhi Capitals,Naman Ojha,Naman Ojha,NV Ojha,126.1,46.7,USD,0.425
+2011,Pune Warriors,Tim Paine,Tim Paine,TD Paine,126.1,46.7,USD,0.425
+2011,Royal Challengers Bengaluru,Abhimanyu Mithun,Abhimanyu Mithun,A Mithun,121.4,46.7,USD,0.409
+2011,Kolkata Knight Riders,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,116.8,23.4,USD,0.402
+2011,Rajasthan Royals,Paul Collingwood,Paul Collingwood,PD Collingwood,116.8,93.4,USD,0.402
+2011,Chennai Super Kings,Sudeep Tyagi,Sudeep Tyagi,S Tyagi,112.1,23.4,USD,0.386
+2011,Delhi Capitals,Ajit Agarkar,Ajit Agarkar,AB Agarkar,98.1,46.7,USD,0.378
+2011,Pune Warriors,Steve Smith,Steve Smith (cricketer),SPD Smith,93.4,93.4,USD,0.37
+2011,Chennai Super Kings,Dwayne Bravo,Dwayne Bravo,DJ Bravo,93.4,93.4,USD,0.37
+2011,Kochi Tuskers Kerala,Owais Shah,Owais Shah,OA Shah,93.4,93.4,USD,0.37
+2011,Chennai Super Kings,Scott Styris,Scott Styris,SB Styris,93.4,46.7,USD,0.37
+2011,Mumbai Indians,Davy Jacobs,Davy Jacobs,DJ Jacobs,88.7,9.3,USD,0.339
+2011,Kochi Tuskers Kerala,Ramesh Powar,Ramesh Powar,RR Powar,84.1,46.7,USD,0.331
+2011,Pune Warriors,Wayne Parnell,Wayne Parnell,WD Parnell,74.7,46.7,USD,0.323
+2011,Kolkata Knight Riders,Ryan ten Doeschate,Ryan ten Doeschate,RN ten Doeschate,70.1,23.4,USD,0.315
+2011,Pune Warriors,Jesse Ryder,Jesse Ryder,JD Ryder,70.1,46.7,USD,0.315
+2011,Chennai Super Kings,Joginder Sharma,Joginder Sharma,Joginder Sharma,70.1,46.7,USD,0.315
+2011,Royal Challengers Bengaluru,Charl Langeveldt,Charl Langeveldt,CK Langeveldt,65.4,46.7,USD,0.291
+2011,Royal Challengers Bengaluru,Mohammad Kaif,Mohammad Kaif,M Kaif,60.7,46.7,USD,0.283
+2011,Chennai Super Kings,Francois du Plessis,Faf du Plessis,F du Plessis,56.0,9.3,USD,0.276
+2011,Mumbai Indians,Clint McKay,Clint McKay,CJ McKay,51.4,46.7,USD,0.268
+2011,Pune Warriors,Nathan McCullum,Nathan McCullum,NL McCullum,46.7,46.7,USD,0.26
+2011,Mumbai Indians,James Franklin,James Franklin (cricketer),JEC Franklin,46.7,46.7,USD,0.26
+2011,Chennai Super Kings,Wriddhiman Saha,Wriddhiman Saha,WP Saha,46.7,46.7,USD,0.26
+2011,Pune Warriors,Jerome Taylor,Jerome Taylor,JE Taylor,46.7,46.7,USD,0.26
+2011,Kolkata Knight Riders,James Pattinson,James Pattinson,JL Pattinson,46.7,46.7,USD,0.26
+2011,Pune Warriors,Alfonso Thomas,Alfonso Thomas,AC Thomas,46.7,23.4,USD,0.26
+2011,Chennai Super Kings,Nuwan Kulasekara,Nuwan Kulasekara,KMDN Kulasekara,46.7,46.7,USD,0.26
+2011,Delhi Capitals,Matthew Wade,Matthew Wade,MS Wade,46.7,46.7,USD,0.26
+2011,Punjab Kings,Dimitri Mascarenhas,Dimitri Mascarenhas,AD Mascarenhas,46.7,46.7,USD,0.26
+2011,Delhi Capitals,Colin Ingram,Colin Ingram,CA Ingram,46.7,46.7,USD,0.26
+2011,Chennai Super Kings,Ben Hilfenhaus,Ben Hilfenhaus,BW Hilfenhaus,46.7,46.7,USD,0.26
+2011,Rajasthan Royals,Pankaj Singh,Pankaj Singh (cricketer),Pankaj Singh,44.4,23.4,USD,0.173
+2011,Deccan Chargers,Rusty Theron,Rusty Theron,J Theron,39.7,23.4,USD,0.165
+2011,Chennai Super Kings,Suraj Randiv,Suraj Randiv,S Randiv,37.4,23.4,USD,0.157
+2011,Kochi Tuskers Kerala,John Hastings,John Hastings (cricketer),JW Hastings,9.3,9.3,USD,0.079
+2011,Delhi Capitals,Andrew McDonald,Andrew McDonald (cricketer),AB McDonald,37.4,23.4,USD,0.157
+2011,Kochi Tuskers Kerala,Thissara Perera,Thisara Perera,NLTC Perera,37.4,23.4,USD,0.157
+2011,Deccan Chargers,Michael Lumb,Michael Lumb (cricketer),MJ Lumb,37.4,23.4,USD,0.157
+2011,Kochi Tuskers Kerala,Michael Klinger,Michael Klinger,M Klinger,35.0,9.3,USD,0.126
+2011,Royal Challengers Bengaluru,Johan van der Wath,Johan van der Wath,JJ van der Wath,23.4,23.4,USD,0.118
+2011,Mumbai Indians,Moises Henriques,Moises Henriques,MC Henriques,23.4,23.4,USD,0.118
+2011,Chennai Super Kings,George Bailey,"George Bailey (cricketer, born 1982)",GJ Bailey,23.4,23.4,USD,0.118
+2011,Delhi Capitals,Roelof van der Merwe,Roelof van der Merwe,RE van der Merwe,23.4,23.4,USD,0.118
+2011,Royal Challengers Bengaluru,Luke Pomersbach,Luke Pomersbach,LA Pomersbach,23.4,9.3,USD,0.118
+2011,Royal Challengers Bengaluru,Rilee Rossouw,Rilee Rossouw,RR Rossouw,9.3,9.3,USD,0.079
+2011,Royal Challengers Bengaluru,Nuwan Pradeep,Nuwan Pradeep,,9.3,9.3,USD,0.079
+2011,Deccan Chargers,Chris Lynn,Chris Lynn,CA Lynn,9.3,9.3,USD,0.079
+2011,Delhi Capitals,Travis Birt,Travis Birt,TR Birt,9.3,9.3,USD,0.079
+2011,Punjab Kings,Nathan Rimmington,Nathan Rimmington,NJ Rimmington,9.3,9.3,USD,0.079
+2011,Royal Challengers Bengaluru,Jonathan Vandiar,Jonathan Vandiar,,9.3,9.3,USD,0.079
+2011,Mumbai Indians,Aiden Blizzard,Aiden Blizzard,AC Blizzard,9.3,9.3,USD,0.079
+2011,Delhi Capitals,Robert Frylinck,Robert Frylinck,,9.3,9.3,USD,0.079
+2011,Kochi Tuskers Kerala,Stephen O'Keefe,Steve O'Keefe,,9.3,9.3,USD,0.079
+2012,Kolkata Knight Riders,Brendon McCullum,Brendon McCullum,BB McCullum,480.6,213.6,USD,0.88
+2012,Chennai Super Kings,Ravindra Jadeja,Ravindra Jadeja,RA Jadeja,1068.0,53.4,USD,1.0
+2012,Royal Challengers Bengaluru,Muttiah Muralitharan,Muttiah Muralitharan,M Muralitharan,117.5,106.8,USD,0.52
+2012,Delhi Capitals,Mahela Jayawardene,Mahela Jayawardene,DPMD Jayawardene,747.6,160.2,USD,0.96
+2012,Mumbai Indians,Herschelle Gibbs,Herschelle Gibbs,HH Gibbs,26.7,26.7,USD,0.2
+2012,Rajasthan Royals,Brad Hodge,Brad Hodge,BJ Hodge,253.7,106.8,USD,0.68
+2012,Deccan Chargers,Parthiv Patel,Parthiv Patel,PA Patel,347.1,106.8,USD,0.8
+2012,Rajasthan Royals,Dinesh Chandimal,Dinesh Chandimal,,26.7,26.7,USD,0.2
+2012,Delhi Capitals,Andre Russell,Andre Russell,AD Russell,240.3,26.7,USD,0.64
+2012,Mumbai Indians,Mitchell Johnson,Mitchell Johnson,MG Johnson,160.2,160.2,USD,0.56
+2012,Mumbai Indians,R. P. Singh,R. P. Singh,RP Singh,320.4,106.8,USD,0.72
+2012,Royal Challengers Bengaluru,Vinay Kumar,Vinay Kumar,R Vinay Kumar,534.0,53.4,USD,0.92
+2012,Rajasthan Royals,Sreesanth,S. Sreesanth,S Sreesanth,213.6,213.6,USD,0.6
+2012,Punjab Kings,Ramesh Powar,Ramesh Powar,RR Powar,85.4,53.4,USD,0.36
+2012,Rajasthan Royals,Brad Hogg,Brad Hogg,GB Hogg,96.1,53.4,USD,0.4
+2012,Kolkata Knight Riders,Sunil Narine,Sunil Narine,SP Narine,373.8,26.7,USD,0.84
+2012,Mumbai Indians,Robin Peterson,Robin Peterson,RJ Peterson,53.4,53.4,USD,0.32
+2012,Deccan Chargers,Daniel Harris,Daniel Harris (cricketer),DJ Harris,37.4,26.7,USD,0.24
+2012,Rajasthan Royals,Kevon Cooper,Kevon Cooper,KK Cooper,26.7,26.7,USD,0.2
+2012,Punjab Kings,James Faulkner,James Faulkner (cricketer),JP Faulkner,101.5,53.4,USD,0.44
+2012,Punjab Kings,Azhar Mahmood,Azhar Mahmood,Azhar Mahmood,106.8,53.4,USD,0.48
+2012,Mumbai Indians,Thisara Perera,Thisara Perera,NLTC Perera,347.1,26.7,USD,0.8
+2012,Kolkata Knight Riders,Marchant de Lange,Marchant de Lange,M de Lange,26.7,26.7,USD,0.2
+2012,Deccan Chargers,Darren Bravo,Darren Bravo,DM Bravo,53.4,53.4,USD,0.32
+2012,Delhi Capitals,Doug Bracewell,Doug Bracewell,DAJ Bracewell,26.7,26.7,USD,0.2
+2013,Royal Challengers Bengaluru,Christopher Barnwell,Christopher Barnwell,,29.3,29.3,USD,0.243
+2013,Delhi Capitals,Johan Botha,Johan Botha (cricketer),J Botha,263.7,175.8,USD,0.73
+2013,Royal Challengers Bengaluru,Daniel Christian,Dan Christian,DT Christian,58.6,58.6,USD,0.378
+2013,Pune Warriors,Michael Clarke,Michael Clarke (cricketer),MJ Clarke,234.4,234.4,USD,0.649
+2013,Mumbai Indians,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,263.7,58.6,USD,0.73
+2013,Chennai Super Kings,Akila Dananjaya,Akila Dananjaya,A Dananjaya,11.7,11.7,USD,0.135
+2013,Sunrisers Hyderabad,Quinton de Kock,Quinton de Kock,Q de Kock,11.7,11.7,USD,0.135
+2013,Rajasthan Royals,Fidel Edwards,Fidel Edwards,FH Edwards,123.1,58.6,USD,0.432
+2013,Rajasthan Royals,James Faulkner,James Faulkner (cricketer),JP Faulkner,234.4,58.6,USD,0.649
+2013,Punjab Kings,Manpreet Gony,Manpreet Gony,MS Gony,293.0,117.2,USD,0.757
+2013,Royal Challengers Bengaluru,Moisés Henriques,Moises Henriques,MC Henriques,175.8,58.6,USD,0.541
+2013,Chennai Super Kings,Jason Holder,Jason Holder,JO Holder,11.7,11.7,USD,0.135
+2013,Mumbai Indians,Phillip Hughes,Phillip Hughes,,58.6,58.6,USD,0.378
+2013,Chennai Super Kings,Ben Laughlin,Ben Laughlin (cricketer),B Laughlin,11.7,11.7,USD,0.135
+2013,Mumbai Indians,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,586.0,117.2,USD,1.0
+2013,Sunrisers Hyderabad,Nathan McCullum,Nathan McCullum,NL McCullum,58.6,58.6,USD,0.378
+2013,Sunrisers Hyderabad,Clint McKay,Clint McKay,CJ McKay,58.6,58.6,USD,0.378
+2013,Kolkata Knight Riders,Ryan McLaren,Ryan McLaren,R McLaren,29.3,29.3,USD,0.243
+2013,Pune Warriors,Ajantha Mendis,Ajantha Mendis,BAW Mendis,424.9,29.3,USD,0.973
+2013,Delhi Capitals,Jeevan Mendis,Jeevan Mendis,BMAJ Mendis,29.3,29.3,USD,0.243
+2013,Chennai Super Kings,Chris Morris,Chris Morris (cricketer),CH Morris,366.2,11.7,USD,0.865
+2013,Chennai Super Kings,Dirk Nannes,Dirk Nannes,DP Nannes,351.6,117.2,USD,0.811
+2013,Pune Warriors,Abhishek Nayar,Abhishek Nayar,AM Nayar,395.6,58.6,USD,0.919
+2013,Mumbai Indians,Jacob Oram,Jacob Oram,JDP Oram,29.3,29.3,USD,0.243
+2013,Rajasthan Royals,Kusal Perera,Kusal Perera,MDKJ Perera,11.7,11.7,USD,0.135
+2013,Sunrisers Hyderabad,Thisara Perera,Thisara Perera,NLTC Perera,395.6,29.3,USD,0.919
+2013,Punjab Kings,Luke Pomersbach,Luke Pomersbach,LA Pomersbach,175.8,29.3,USD,0.541
+2013,Mumbai Indians,Ricky Ponting,Ricky Ponting,RT Ponting,234.4,234.4,USD,0.649
+2013,Royal Challengers Bengaluru,Ravi Rampaul,Ravi Rampaul,R Rampaul,169.9,29.3,USD,0.486
+2013,Pune Warriors,Kane Richardson,Kane Richardson,KW Richardson,410.2,58.6,USD,0.946
+2013,Delhi Capitals,Jesse Ryder,Jesse Ryder,JD Ryder,152.4,58.6,USD,0.459
+2013,Sunrisers Hyderabad,Darren Sammy,Daren Sammy,DJG Sammy,249.1,58.6,USD,0.676
+2013,Kolkata Knight Riders,Sachithra Senanayake,Sachithra Senanayake,SMSM Senanayake,366.2,29.3,USD,0.865
+2013,Royal Challengers Bengaluru,Pankaj Singh,Pankaj Singh (cricketer),Pankaj Singh,87.9,29.3,USD,0.405
+2013,Royal Challengers Bengaluru,R. P. Singh,R. P. Singh,RP Singh,234.4,58.6,USD,0.649
+2013,Sunrisers Hyderabad,Sudeep Tyagi,Sudeep Tyagi,S Tyagi,58.6,58.6,USD,0.378
+2013,Royal Challengers Bengaluru,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,307.7,58.6,USD,0.784
+2014,Punjab Kings,Mitchell Johnson,Mitchell Johnson,MG Johnson,650.0,200.0,INR,0.98
+2014,Kolkata Knight Riders,Jacques Kallis,Jacques Kallis,JH Kallis,550.0,200.0,INR,0.967
+2014,Delhi Capitals,Kevin Pietersen,Kevin Pietersen,KP Pietersen,900.0,200.0,INR,0.987
+2014,Punjab Kings,Virender Sehwag,Virender Sehwag,V Sehwag,320.0,200.0,INR,0.822
+2014,Royal Challengers Bengaluru,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,1400.0,200.0,INR,1.0
+2014,Delhi Capitals,Murali Vijay,Murali Vijay,M Vijay,500.0,200.0,INR,0.954
+2014,Sunrisers Hyderabad,David Warner,David Warner (cricketer),DA Warner,550.0,150.0,INR,0.967
+2014,Punjab Kings,George Bailey,"George Bailey (cricketer, born 1982)",GJ Bailey,325.0,200.0,INR,0.849
+2014,Chennai Super Kings,Faf du Plessis,Faf du Plessis,F du Plessis,475.0,150.0,INR,0.928
+2014,Mumbai Indians,Michael Hussey,Michael Hussey,MEK Hussey,500.0,200.0,INR,0.954
+2014,Delhi Capitals,Dinesh Karthik,Dinesh Karthik,KD Karthik,1250.0,200.0,INR,0.993
+2014,Mumbai Indians,Zaheer Khan,Zaheer Khan,Z Khan,260.0,100.0,INR,0.77
+2014,Chennai Super Kings,Brendon McCullum,Brendon McCullum,BB McCullum,325.0,200.0,INR,0.849
+2014,Sunrisers Hyderabad,Amit Mishra,Amit Mishra,A Mishra,475.0,200.0,INR,0.928
+2014,Sunrisers Hyderabad,Darren Sammy,Daren Sammy,DJG Sammy,350.0,100.0,INR,0.855
+2014,Delhi Capitals,Jean-Paul Duminy,JP Duminy,JP Duminy,220.0,100.0,INR,0.737
+2014,Sunrisers Hyderabad,Aaron Finch,Aaron Finch,AJ Finch,400.0,100.0,INR,0.875
+2014,Rajasthan Royals,Brad Hodge,Brad Hodge,BJ Hodge,240.0,200.0,INR,0.757
+2014,Punjab Kings,Shaun Marsh,Shaun Marsh,SE Marsh,220.0,200.0,INR,0.737
+2014,Punjab Kings,Cheteshwar Pujara,Cheteshwar Pujara,CA Pujara,190.0,150.0,INR,0.684
+2014,Chennai Super Kings,Dwayne Smith,Dwayne Smith,DR Smith,450.0,150.0,INR,0.914
+2014,Delhi Capitals,Ross Taylor,Ross Taylor,LRPL Taylor,200.0,200.0,INR,0.717
+2014,Delhi Capitals,Manoj Tiwary,Manoj Tiwary (cricketer),MK Tiwary,280.0,200.0,INR,0.809
+2014,Kolkata Knight Riders,Robin Uthappa,Robin Uthappa,RV Uthappa,500.0,200.0,INR,0.954
+2014,Sunrisers Hyderabad,Naman Ojha,Naman Ojha,NV Ojha,50.0,50.0,INR,0.382
+2014,Royal Challengers Bengaluru,Parthiv Patel,Parthiv Patel,PA Patel,275.0,100.0,INR,0.776
+2014,Punjab Kings,Wriddhiman Saha,Wriddhiman Saha,WP Saha,220.0,100.0,INR,0.737
+2014,Kolkata Knight Riders,Shakib Al Hasan,Shakib Al Hasan,Shakib Al Hasan,280.0,100.0,INR,0.809
+2014,Royal Challengers Bengaluru,Albie Morkel,Albie Morkel,JA Morkel,240.0,150.0,INR,0.757
+2014,Sunrisers Hyderabad,Irfan Pathan,Irfan Pathan,IK Pathan,240.0,150.0,INR,0.757
+2014,Kolkata Knight Riders,Yusuf Pathan,Yusuf Pathan,YK Pathan,325.0,200.0,INR,0.849
+2014,Punjab Kings,Thisara Perera,Thisara Perera,NLTC Perera,160.0,50.0,INR,0.645
+2014,Rajasthan Royals,Steve Smith,Steve Smith (cricketer),SPD Smith,400.0,200.0,INR,0.875
+2014,Royal Challengers Bengaluru,Ashok Dinda,Ashok Dinda,AB Dinda,150.0,100.0,INR,0.625
+2014,Sunrisers Hyderabad,Bhuvneshwar Kumar,Bhuvneshwar Kumar,B Kumar,425.0,150.0,INR,0.901
+2014,Kolkata Knight Riders,Morne Morkel,Morné Morkel,M Morkel,280.0,150.0,INR,0.809
+2014,Royal Challengers Bengaluru,Ravi Rampaul,Ravi Rampaul,R Rampaul,90.0,50.0,INR,0.493
+2014,Sunrisers Hyderabad,Ishant Sharma,Ishant Sharma,I Sharma,425.0,150.0,INR,0.901
+2014,Royal Challengers Bengaluru,Mitchell Starc,Mitchell Starc,MA Starc,500.0,200.0,INR,0.954
+2014,Kolkata Knight Riders,Ranganath Vinay Kumar,Vinay Kumar,R Vinay Kumar,280.0,150.0,INR,0.809
+2014,Kolkata Knight Riders,Umesh Yadav,Umesh Yadav,UT Yadav,260.0,100.0,INR,0.77
+2014,Kolkata Knight Riders,Piyush Chawla,Piyush Chawla,PP Chawla,425.0,50.0,INR,0.901
+2014,Punjab Kings,Murali Kartik,Murali Kartik,M Kartik,100.0,100.0,INR,0.572
+2014,Royal Challengers Bengaluru,Muttiah Muralitharan,Muttiah Muralitharan,M Muralitharan,100.0,100.0,INR,0.572
+2014,Mumbai Indians,Pragyan Ojha,Pragyan Ojha,PP Ojha,325.0,200.0,INR,0.849
+2014,Delhi Capitals,Rahul Sharma,"Rahul Sharma (cricketer, born 1986)",R Sharma,190.0,50.0,INR,0.684
+2014,Royal Challengers Bengaluru,Nic Maddinson,Nic Maddinson,NJ Maddinson,50.0,50.0,INR,0.382
+2014,Delhi Capitals,Saurabh Tiwary,Saurabh Tiwary,SS Tiwary,70.0,50.0,INR,0.434
+2014,Sunrisers Hyderabad,Brendan Taylor,Brendan Taylor,,30.0,30.0,INR,0.316
+2014,Mumbai Indians,Corey Anderson,Corey Anderson (cricketer),CJ Anderson,450.0,100.0,INR,0.914
+2014,Sunrisers Hyderabad,Moises Henriques,Moises Henriques,MC Henriques,100.0,100.0,INR,0.572
+2014,Punjab Kings,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,600.0,100.0,INR,0.974
+2014,Rajasthan Royals,Abhishek Nayar,Abhishek Nayar,AM Nayar,100.0,30.0,INR,0.572
+2014,Delhi Capitals,Laxmi Ratan Shukla,Laxmi Ratan Shukla,LR Shukla,150.0,50.0,INR,0.625
+2014,Kolkata Knight Riders,Andre Russell,Andre Russell,AD Russell,60.0,50.0,INR,0.401
+2014,Royal Challengers Bengaluru,Varun Aaron,Varun Aaron,VR Aaron,200.0,150.0,INR,0.717
+2014,Punjab Kings,Parvinder Awana,Parvinder Awana,P Awana,65.0,50.0,INR,0.421
+2014,Punjab Kings,Lakshmipathy Balaji,Lakshmipathy Balaji,L Balaji,180.0,50.0,INR,0.671
+2014,Delhi Capitals,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,425.0,100.0,INR,0.901
+2014,Chennai Super Kings,Ashish Nehra,Ashish Nehra,A Nehra,200.0,200.0,INR,0.717
+2014,Chennai Super Kings,Mohit Sharma,Mohit Sharma,MM Sharma,200.0,100.0,INR,0.717
+2014,Delhi Capitals,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,280.0,100.0,INR,0.809
+2014,Chennai Super Kings,Samuel Badree,Samuel Badree,S Badree,30.0,30.0,INR,0.316
+2014,Kolkata Knight Riders,Chris Lynn,Chris Lynn,CA Lynn,130.0,50.0,INR,0.605
+2014,Sunrisers Hyderabad,Yalaka Venugopal Rao,Venugopal Rao (cricketer),Y Venugopal Rao,55.0,30.0,INR,0.388
+2014,Chennai Super Kings,John Hastings,John Hastings (cricketer),JW Hastings,50.0,50.0,INR,0.382
+2014,Delhi Capitals,James Neesham,James Neesham,JDS Neesham,100.0,30.0,INR,0.572
+2014,Rajasthan Royals,Ben Cutting,Ben Cutting,BCJ Cutting,80.0,50.0,INR,0.467
+2014,Mumbai Indians,Josh Hazlewood,Josh Hazlewood,JR Hazlewood,50.0,50.0,INR,0.382
+2014,Chennai Super Kings,Ben Hilfenhaus,Ben Hilfenhaus,BW Hilfenhaus,100.0,100.0,INR,0.572
+2014,Sunrisers Hyderabad,Jason Holder,Jason Holder,JO Holder,75.0,50.0,INR,0.454
+2014,Rajasthan Royals,Kane Richardson,Kane Richardson,KW Richardson,100.0,100.0,INR,0.572
+2014,Rajasthan Royals,Tim Southee,Tim Southee,TG Southee,120.0,50.0,INR,0.592
+2014,Kolkata Knight Riders,Patrick Cummins,Pat Cummins,PJ Cummins,100.0,100.0,INR,0.572
+2014,Delhi Capitals,Wayne Parnell,Wayne Parnell,WD Parnell,100.0,100.0,INR,0.572
+2014,Mumbai Indians,Marchant de Lange,Marchant de Lange,M de Lange,30.0,30.0,INR,0.316
+2014,Mumbai Indians,Krishmar Santokie,Krishmar Santokie,,30.0,30.0,INR,0.316
+2014,Chennai Super Kings,Matt Henry,Matt Henry (cricketer),MJ Henry,30.0,30.0,INR,0.316
+2014,Delhi Capitals,Mayank Agarwal,Mayank Agarwal,MA Agarwal,160.0,10.0,INR,0.645
+2014,Sunrisers Hyderabad,Srikkanth Anirudha,Anirudha Srikkanth,S Anirudha,20.0,20.0,INR,0.243
+2014,Chennai Super Kings,Baba Aparajith,Baba Aparajith,,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Unmukt Chand,Unmukt Chand,UBT Chand,65.0,30.0,INR,0.421
+2014,Delhi Capitals,Kedar Jadhav,Kedar Jadhav,KM Jadhav,200.0,30.0,INR,0.717
+2014,Sunrisers Hyderabad,Manprit Juneja,Manpreet Juneja,MC Juneja,10.0,10.0,INR,0.171
+2014,Punjab Kings,Gurkeerat Singh,Gurkeerat Singh,Gurkeerat Singh,130.0,20.0,INR,0.605
+2014,Kolkata Knight Riders,Manish Pandey,Manish Pandey,MK Pandey,170.0,20.0,INR,0.658
+2014,Sunrisers Hyderabad,KL Rahul,KL Rahul,KL Rahul,100.0,10.0,INR,0.572
+2014,Kolkata Knight Riders,Suryakumar Yadav,Suryakumar Yadav,SA Yadav,70.0,20.0,INR,0.434
+2014,Royal Challengers Bengaluru,Vijay Zol,Vijay Zol,VH Zol,30.0,30.0,INR,0.316
+2014,Rajasthan Royals,Ankush Bains,Ankush Bains,,10.0,10.0,INR,0.171
+2014,Kolkata Knight Riders,Manvinder Bisla,Manvinder Bisla,MS Bisla,60.0,30.0,INR,0.401
+2014,Kolkata Knight Riders,Debabrata Das,Debabrata Das,DB Das,20.0,20.0,INR,0.243
+2014,Mumbai Indians,Ben Dunk,Ben Dunk,BR Dunk,20.0,20.0,INR,0.243
+2014,Mumbai Indians,CM Gautam,C. M. Gautam,CM Gautam,20.0,20.0,INR,0.243
+2014,Mumbai Indians,Sushant Marathe,Sushant Marathe,,10.0,10.0,INR,0.171
+2014,Royal Challengers Bengaluru,Yogesh Takawale,Yogesh Takawale,YV Takawale,10.0,10.0,INR,0.171
+2014,Mumbai Indians,Aditya Tare,Aditya Tare,AP Tare,160.0,20.0,INR,0.645
+2014,Rajasthan Royals,Iqbal Abdullah,Iqbal Abdulla,Iqbal Abdulla,65.0,30.0,INR,0.421
+2014,Rajasthan Royals,Rajat Bhatia,Rajat Bhatia,R Bhatia,170.0,30.0,INR,0.658
+2014,Rajasthan Royals,Kevon Cooper,Kevon Cooper,KK Cooper,30.0,30.0,INR,0.316
+2014,Punjab Kings,Rishi Dhawan,Rishi Dhawan,R Dhawan,300.0,20.0,INR,0.816
+2014,Chennai Super Kings,Mithun Manhas,Mithun Manhas,M Manhas,30.0,30.0,INR,0.316
+2014,Sunrisers Hyderabad,Parvez Rasool,Parvez Rasool,Parvez Rasool,95.0,20.0,INR,0.5
+2014,Punjab Kings,Mandeep Singh,Mandeep Singh,Mandeep Singh,80.0,30.0,INR,0.467
+2014,Kolkata Knight Riders,Ryan Ten Doeschate,Ryan ten Doeschate,RN ten Doeschate,100.0,100.0,INR,0.572
+2014,Royal Challengers Bengaluru,Abu Nechim Ahmed,Abu Nechim,AN Ahmed,30.0,30.0,INR,0.316
+2014,Mumbai Indians,Jasprit Bumrah,Jasprit Bumrah,JJ Bumrah,120.0,20.0,INR,0.592
+2014,Delhi Capitals,Siddarth Kaul,Siddarth Kaul,S Kaul,45.0,20.0,INR,0.355
+2014,Rajasthan Royals,Dhawal Kulkarni,Dhawal Kulkarni,DS Kulkarni,110.0,30.0,INR,0.579
+2014,Chennai Super Kings,Ishwar Pandey,Ishwar Pandey,IC Pandey,150.0,10.0,INR,0.625
+2014,Sunrisers Hyderabad,Prasanth Parameswaran,Prasanth Parameswaran,P Parameswaran,30.0,30.0,INR,0.316
+2014,Punjab Kings,Sandeep Sharma,Sandeep Sharma,Sandeep Sharma,85.0,30.0,INR,0.48
+2014,Delhi Capitals,Rahul Shukla,Rahul Shukla,R Shukla,40.0,20.0,INR,0.349
+2014,Punjab Kings,Anureet Singh,Anureet Singh,Anureet Singh,20.0,20.0,INR,0.243
+2014,Mumbai Indians,Shreyas Gopal,Shreyas Gopal,S Gopal,10.0,10.0,INR,0.171
+2014,Royal Challengers Bengaluru,Shadab Jakati,Shadab Jakati,SB Jakati,20.0,20.0,INR,0.243
+2014,Delhi Capitals,Shahbaz Nadeem,Shahbaz Nadeem,S Nadeem,85.0,30.0,INR,0.48
+2014,Chennai Super Kings,Pawan Negi,Pawan Negi,P Negi,10.0,10.0,INR,0.171
+2014,Sunrisers Hyderabad,Karn Sharma,Karn Sharma,KV Sharma,375.0,30.0,INR,0.862
+2014,Royal Challengers Bengaluru,Yuzvendra Chahal,Yuzvendra Chahal,YS Chahal,10.0,10.0,INR,0.171
+2014,Kolkata Knight Riders,Kuldeep Yadav,Kuldeep Yadav,Kuldeep Yadav,40.0,10.0,INR,0.349
+2014,Rajasthan Royals,Pravin Tambe,Pravin Tambe,PV Tambe,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Karun Nair,Karun Nair,KK Nair,75.0,10.0,INR,0.454
+2014,Mumbai Indians,Apoorv Vijay Wankhade,Apoorv Vijay Wankhade (page does not exist),,10.0,10.0,INR,0.171
+2014,Sunrisers Hyderabad,Amit Paunikar,Amit Paunikar,AG Paunikar,20.0,20.0,INR,0.243
+2014,Rajasthan Royals,Dishant Yagnik,Dishant Yagnik,DH Yagnik,30.0,30.0,INR,0.316
+2014,Punjab Kings,Akshar Patel,Axar Patel,AR Patel,75.0,20.0,INR,0.454
+2014,Mumbai Indians,Jalaj Saxena,Jalaj Saxena,Jalaj S Saxena,90.0,20.0,INR,0.493
+2014,Chennai Super Kings,Vijay Shankar,Vijay Shankar,V Shankar,10.0,10.0,INR,0.171
+2014,Punjab Kings,Beuran Hendricks,Beuran Hendricks,BE Hendricks,180.0,30.0,INR,0.671
+2014,Rajasthan Royals,Vikramjeet Malik,Vikramjeet Malik,VS Malik,20.0,20.0,INR,0.243
+2014,Chennai Super Kings,Ronit More,Ronit More,RG More,10.0,10.0,INR,0.171
+2014,Royal Challengers Bengaluru,Harshal Patel,Harshal Patel,HV Patel,40.0,30.0,INR,0.349
+2014,Kolkata Knight Riders,Veer Pratap Singh,Veer Pratap Singh,V Pratap Singh,40.0,20.0,INR,0.349
+2014,Sunrisers Hyderabad,Ashish Reddy,Ashish Reddy,A Ashish Reddy,20.0,20.0,INR,0.243
+2014,Mumbai Indians,Pawan Suyal,Pawan Suyal,P Suyal,10.0,10.0,INR,0.171
+2014,Royal Challengers Bengaluru,Sandeep Warrier,Sandeep Warrier,S Sandeep Warrier,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Ankit Nagendra Sharma,Ankit Sharma (cricketer),Ankit Sharma,10.0,10.0,INR,0.171
+2014,Sunrisers Hyderabad,Ricky Bhui,Ricky Bhui,RK Bhui,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Rahul Tewatia,Rahul Tewatia,R Tewatia,10.0,10.0,INR,0.171
+2014,Delhi Capitals,Jayant Yadav,Jayant Yadav,J Yadav,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Amit Mishra,"Amit Mishra (cricketer, born 1991)",A Mishra,10.0,10.0,INR,0.171
+2014,Royal Challengers Bengaluru,Sachin Rana,Sachin Rana,,20.0,20.0,INR,0.243
+2014,Delhi Capitals,HS Sharath,H. S. Sharath,,10.0,10.0,INR,0.171
+2014,Punjab Kings,Shivam Sharma,Shivam Sharma,Shivam Sharma,10.0,10.0,INR,0.171
+2014,Rajasthan Royals,Deepak Hooda,Deepak Hooda,DJ Hooda,40.0,10.0,INR,0.349
+2014,Sunrisers Hyderabad,Chama Milind,Chama Milind,,10.0,10.0,INR,0.171
+2014,Punjab Kings,Shardul Thakur,Shardul Thakur,SN Thakur,20.0,10.0,INR,0.243
+2014,Royal Challengers Bengaluru,Tanmay Mishra,Tanmay Mishra,T Mishra,10.0,10.0,INR,0.171
+2014,Kolkata Knight Riders,Sayan Sekhar Mondal,Sayan Mondal,,10.0,10.0,INR,0.171
+2014,Punjab Kings,Karanveer Singh,Karanveer Singh,Karanveer Singh,10.0,10.0,INR,0.171
+2014,Delhi Capitals,Milind Kumar,Milind Kumar,,10.0,10.0,INR,0.171
+2015,Chennai Super Kings,Michael Hussey,Michael Hussey,MEK Hussey,150.0,150.0,INR,0.773
+2015,Chennai Super Kings,Irfan Pathan,Irfan Pathan,IK Pathan,150.0,150.0,INR,0.773
+2015,Chennai Super Kings,Rahul Sharma,"Rahul Sharma (cricketer, born 1986)",R Sharma,30.0,30.0,INR,0.561
+2015,Chennai Super Kings,Kyle Abbott,Kyle Abbott (cricketer),KJ Abbott,30.0,30.0,INR,0.561
+2015,Chennai Super Kings,Andrew Tye,Andrew Tye,AJ Tye,20.0,20.0,INR,0.379
+2015,Chennai Super Kings,Pratyush Singh,Pratyush Singh,,10.0,10.0,INR,0.333
+2015,Chennai Super Kings,Ankush Bains,Ankush Bains,,10.0,10.0,INR,0.333
+2015,Chennai Super Kings,Eklavya Dwivedi,Eklavya Dwivedi,ER Dwivedi,10.0,10.0,INR,0.333
+2015,Delhi Capitals,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,1600.0,200.0,INR,1.0
+2015,Delhi Capitals,Angelo Mathews,Angelo Mathews,AD Mathews,750.0,150.0,INR,0.97
+2015,Delhi Capitals,Zaheer Khan,Zaheer Khan,Z Khan,400.0,100.0,INR,0.955
+2015,Delhi Capitals,Amit Mishra,Amit Mishra,A Mishra,350.0,10.0,INR,0.924
+2015,Delhi Capitals,Shreyas Iyer,Shreyas Iyer,SS Iyer,260.0,10.0,INR,0.848
+2015,Delhi Capitals,Gurinder Sandhu,Gurinder Sandhu,GS Sandhu,170.0,30.0,INR,0.788
+2015,Delhi Capitals,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,110.0,50.0,INR,0.712
+2015,Delhi Capitals,Domnic Joseph,Domnic Joseph,DJ Muthuswami,75.0,10.0,INR,0.667
+2015,Delhi Capitals,Albie Morkel,Albie Morkel,JA Morkel,30.0,30.0,INR,0.561
+2015,Delhi Capitals,Marcus Stoinis,Marcus Stoinis,MP Stoinis,25.0,20.0,INR,0.409
+2015,Delhi Capitals,CM Gautam,C. M. Gautam,CM Gautam,20.0,20.0,INR,0.379
+2015,Delhi Capitals,Srikar Bharat,K. S. Bharat,KS Bharat,10.0,10.0,INR,0.333
+2015,Delhi Capitals,KK Jiyas,KK Jiyas (page does not exist),,10.0,10.0,INR,0.333
+2015,Punjab Kings,Murali Vijay,Murali Vijay,M Vijay,300.0,50.0,INR,0.894
+2015,Punjab Kings,Nikhil Naik,Nikhil Naik,NS Naik,30.0,10.0,INR,0.561
+2015,Punjab Kings,Yogesh Golwalkar,Yogesh Golwalkar,,10.0,10.0,INR,0.333
+2015,Kolkata Knight Riders,KC Cariappa,K. C. Cariappa (cricketer),KC Cariappa,240.0,10.0,INR,0.833
+2015,Kolkata Knight Riders,James Neesham,James Neesham,JDS Neesham,50.0,30.0,INR,0.621
+2015,Kolkata Knight Riders,Brad Hogg,Brad Hogg,GB Hogg,50.0,50.0,INR,0.621
+2015,Kolkata Knight Riders,Aditya Garhwal,Aditya Garhwal,,25.0,10.0,INR,0.409
+2015,Kolkata Knight Riders,Sheldon Jackson,Sheldon Jackson (cricketer),SP Jackson,15.0,10.0,INR,0.348
+2015,Kolkata Knight Riders,Sumit Narwal,Sumit Narwal,S Narwal,10.0,10.0,INR,0.333
+2015,Kolkata Knight Riders,Vaibhav Rawal,Vaibhav Rawal,,10.0,10.0,INR,0.333
+2015,Mumbai Indians,Aaron Finch,Aaron Finch,AJ Finch,320.0,100.0,INR,0.909
+2015,Mumbai Indians,Pragyan Ojha,Pragyan Ojha,PP Ojha,50.0,50.0,INR,0.621
+2015,Mumbai Indians,Abhimanyu Mithun,Abhimanyu Mithun,A Mithun,30.0,30.0,INR,0.561
+2015,Mumbai Indians,Mitchell McClenaghan,Mitchell McClenaghan,MJ McClenaghan,30.0,30.0,INR,0.561
+2015,Mumbai Indians,Aiden Blizzard,Aiden Blizzard,AC Blizzard,30.0,30.0,INR,0.561
+2015,Mumbai Indians,Hardik Pandya,Hardik Pandya,HH Pandya,10.0,10.0,INR,0.333
+2015,Mumbai Indians,Akshay Wakhare,Akshay Wakhare,,10.0,10.0,INR,0.333
+2015,Mumbai Indians,Nitish Rana,Nitish Rana,N Rana,10.0,10.0,INR,0.333
+2015,Mumbai Indians,Siddhesh Lad,Siddhesh Lad,SD Lad,10.0,10.0,INR,0.333
+2015,Mumbai Indians,Jagadeesha Suchith,Jagadeesha Suchith,J Suchith,10.0,10.0,INR,0.333
+2015,Rajasthan Royals,Chris Morris,Chris Morris (cricketer),CH Morris,140.0,50.0,INR,0.727
+2015,Rajasthan Royals,Rusty Theron,Rusty Theron,J Theron,30.0,30.0,INR,0.561
+2015,Rajasthan Royals,Barinder Sran,Barinder Sran,BB Sran,10.0,10.0,INR,0.333
+2015,Rajasthan Royals,Dinesh Salunkhe,Dinesh Salunkhe,D Salunkhe,10.0,10.0,INR,0.333
+2015,Rajasthan Royals,Sagar Trivedi,Sagar Trivedi,,10.0,10.0,INR,0.333
+2015,Rajasthan Royals,Pardeep Sahu,Pardeep Sahu,P Sahu,10.0,10.0,INR,0.333
+2015,Royal Challengers Bengaluru,Dinesh Karthik,Dinesh Karthik,KD Karthik,1050.0,200.0,INR,0.985
+2015,Royal Challengers Bengaluru,Darren Sammy,Daren Sammy,DJG Sammy,280.0,100.0,INR,0.879
+2015,Royal Challengers Bengaluru,David Wiese,David Wiese,D Wiese,280.0,30.0,INR,0.879
+2015,Royal Challengers Bengaluru,Sean Abbott,Sean Abbott,SA Abbott,100.0,50.0,INR,0.697
+2015,Royal Challengers Bengaluru,Adam Milne,Adam Milne,AF Milne,70.0,30.0,INR,0.652
+2015,Royal Challengers Bengaluru,Sarfaraz Khan,Sarfaraz Khan (cricketer),SN Khan,50.0,10.0,INR,0.621
+2015,Royal Challengers Bengaluru,Subramaniam Badrinath,Subramaniam Badrinath,S Badrinath,30.0,30.0,INR,0.561
+2015,Royal Challengers Bengaluru,Jalaj Saxena,Jalaj Saxena,Jalaj S Saxena,10.0,10.0,INR,0.333
+2015,Royal Challengers Bengaluru,Shishir Bhavane,Shishir Bhavane,,10.0,10.0,INR,0.333
+2015,Sunrisers Hyderabad,Trent Boult,Trent Boult,TA Boult,380.0,50.0,INR,0.939
+2015,Sunrisers Hyderabad,Praveen Kumar,Praveen Kumar (cricketer),P Kumar,220.0,50.0,INR,0.818
+2015,Sunrisers Hyderabad,Kevin Pietersen,Kevin Pietersen,KP Pietersen,200.0,200.0,INR,0.803
+2015,Sunrisers Hyderabad,Eoin Morgan,Eoin Morgan,EJG Morgan,150.0,150.0,INR,0.773
+2015,Sunrisers Hyderabad,Ravi Bopara,Ravi Bopara,RS Bopara,100.0,100.0,INR,0.697
+2015,Sunrisers Hyderabad,Kane Williamson,Kane Williamson,KS Williamson,60.0,50.0,INR,0.636
+2015,Sunrisers Hyderabad,Laxmi Ratan Shukla,Laxmi Ratan Shukla,LR Shukla,30.0,30.0,INR,0.561
+2015,Sunrisers Hyderabad,Padmanabhan Prasanth,Padmanabhan Prasanth,P Prasanth,10.0,10.0,INR,0.333
+2015,Sunrisers Hyderabad,Hanuma Vihari,Hanuma Vihari,GH Vihari,10.0,10.0,INR,0.333
+2015,Sunrisers Hyderabad,Siddarth Kaul,Siddarth Kaul,S Kaul,10.0,10.0,INR,0.333
+2016,Rising Pune Supergiant,Kevin Pietersen,Kevin Pietersen,KP Pietersen,300.0,200.0,INR,0.819
+2016,Gujarat Lions,Dwayne Smith,Dwayne Smith,DR Smith,230.0,50.0,INR,0.798
+2016,Rising Pune Supergiant,Ishant Sharma,Ishant Sharma,I Sharma,380.0,200.0,INR,0.862
+2016,Royal Challengers Bengaluru,Shane Watson,Shane Watson,SR Watson,950.0,200.0,INR,1.0
+2016,Sunrisers Hyderabad,Ashish Nehra,Ashish Nehra,A Nehra,550.0,200.0,INR,0.947
+2016,Sunrisers Hyderabad,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,700.0,200.0,INR,0.979
+2016,Gujarat Lions,Dale Steyn,Dale Steyn,DW Steyn,230.0,150.0,INR,0.798
+2016,Delhi Capitals,Sanju Samson,Sanju Samson,SV Samson,420.0,200.0,INR,0.915
+2016,Mumbai Indians,Jos Buttler,Jos Buttler,JC Buttler,380.0,150.0,INR,0.862
+2016,Gujarat Lions,Dinesh Karthik,Dinesh Karthik,KD Karthik,230.0,200.0,INR,0.798
+2016,Rising Pune Supergiant,Irfan Pathan,Irfan Pathan,IK Pathan,100.0,100.0,INR,0.628
+2016,Delhi Capitals,Chris Morris,Chris Morris (cricketer),CH Morris,700.0,50.0,INR,0.979
+2016,Kolkata Knight Riders,Colin Munro,Colin Munro,C Munro,30.0,30.0,INR,0.447
+2016,Royal Challengers Bengaluru,Stuart Binny,Stuart Binny,STR Binny,200.0,200.0,INR,0.745
+2016,Rising Pune Supergiant,Mitchell Marsh,Mitchell Marsh,MR Marsh,480.0,200.0,INR,0.936
+2016,Gujarat Lions,Dhawal Kulkarni,Dhawal Kulkarni,DS Kulkarni,230.0,200.0,INR,0.798
+2016,Kolkata Knight Riders,John Hastings,John Hastings (cricketer),JW Hastings,130.0,100.0,INR,0.66
+2016,Gujarat Lions,Praveen Kumar,Praveen Kumar (cricketer),P Kumar,350.0,50.0,INR,0.84
+2016,Mumbai Indians,Tim Southee,Tim Southee,TG Southee,250.0,100.0,INR,0.809
+2016,Punjab Kings,Mohit Sharma,Mohit Sharma,MM Sharma,650.0,150.0,INR,0.957
+2016,Delhi Capitals,Carlos Brathwaite,Carlos Brathwaite,CR Brathwaite,420.0,30.0,INR,0.915
+2016,Punjab Kings,Marcus Stoinis,Marcus Stoinis,MP Stoinis,55.0,30.0,INR,0.553
+2016,Sunrisers Hyderabad,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,140.0,50.0,INR,0.681
+2016,Kolkata Knight Riders,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,160.0,30.0,INR,0.702
+2016,Punjab Kings,Kyle Abbott,Kyle Abbott (cricketer),KJ Abbott,210.0,30.0,INR,0.755
+2016,Sunrisers Hyderabad,Barinder Sran,Barinder Sran,BB Sran,120.0,50.0,INR,0.649
+2016,Sunrisers Hyderabad,Abhimanyu Mithun,Abhimanyu Mithun,A Mithun,30.0,30.0,INR,0.447
+2016,Rising Pune Supergiant,R. P. Singh,R. P. Singh,RP Singh,30.0,30.0,INR,0.447
+2016,Royal Challengers Bengaluru,Travis Head,Travis Head,TM Head,50.0,30.0,INR,0.543
+2016,Royal Challengers Bengaluru,Sachin Baby,Sachin Baby,Sachin Baby,10.0,10.0,INR,0.287
+2016,Delhi Capitals,Karun Nair,Karun Nair,KK Nair,400.0,10.0,INR,0.883
+2016,Gujarat Lions,Paras Dogra,Paras Dogra,P Dogra,400.0,10.0,INR,0.883
+2016,Gujarat Lions,Ishan Kishan,Ishan Kishan,Ishan Kishan,35.0,10.0,INR,0.479
+2016,Delhi Capitals,Rishabh Pant,Rishabh Pant,RR Pant,190.0,10.0,INR,0.713
+2016,Gujarat Lions,Eklavya Dwivedi,Eklavya Dwivedi,ER Dwivedi,100.0,20.0,INR,0.628
+2016,Sunrisers Hyderabad,Aditya Tare,Aditya Tare,AP Tare,120.0,20.0,INR,0.649
+2016,Royal Challengers Bengaluru,Iqbal Abdulla,Iqbal Abdulla,Iqbal Abdulla,10.0,10.0,INR,0.287
+2016,Sunrisers Hyderabad,Deepak Hooda,Deepak Hooda,DJ Hooda,420.0,10.0,INR,0.915
+2016,Rising Pune Supergiant,Ankit Sharma,Ankit Sharma (cricketer),Ankit Sharma,10.0,10.0,INR,0.287
+2016,Delhi Capitals,Pawan Negi,Pawan Negi,P Negi,850.0,30.0,INR,0.989
+2016,Rising Pune Supergiant,Rajat Bhatia,Rajat Bhatia,R Bhatia,60.0,30.0,INR,0.564
+2016,Gujarat Lions,Pradeep Sangwan,Pradeep Sangwan,PJ Sangwan,20.0,20.0,INR,0.362
+2016,Mumbai Indians,Nathu Singh,Nathu Singh (cricketer),NB Singh,320.0,10.0,INR,0.83
+2016,Rising Pune Supergiant,Ishwar Pandey,Ishwar Pandey,IC Pandey,20.0,20.0,INR,0.362
+2016,Kolkata Knight Riders,Ankit Rajpoot,Ankit Rajpoot,AS Rajpoot,150.0,10.0,INR,0.691
+2016,Gujarat Lions,Pravin Tambe,Pravin Tambe,PV Tambe,20.0,10.0,INR,0.362
+2016,Gujarat Lions,Shivil Kaushik,Shivil Kaushik,S Kaushik,10.0,10.0,INR,0.287
+2016,Gujarat Lions,Sarabjit Ladda,Sarabjit Ladda,S Ladda,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Murugan Ashwin,Murugan Ashwin,M Ashwin,450.0,10.0,INR,0.926
+2016,Punjab Kings,KC Cariappa,K. C. Cariappa (cricketer),KC Cariappa,80.0,10.0,INR,0.585
+2016,Gujarat Lions,Aaron Finch,Aaron Finch,AJ Finch,100.0,100.0,INR,0.628
+2016,Delhi Capitals,Sam Billings,Sam Billings,SW Billings,30.0,30.0,INR,0.447
+2016,Sunrisers Hyderabad,Tirumalasetti Suman,Tirumalasetti Suman,TL Suman,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Ankush Bains,Ankush Bains,,10.0,10.0,INR,0.287
+2016,Gujarat Lions,Umang Sharma,Umang Sharma,,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Peter Handscomb,Peter Handscomb,PSP Handscomb,30.0,30.0,INR,0.447
+2016,Mumbai Indians,Jitesh Sharma,Jitesh Sharma,JM Sharma,10.0,10.0,INR,0.287
+2016,Punjab Kings,Armaan Jaffer,Armaan Jaffer,,10.0,10.0,INR,0.287
+2016,Kolkata Knight Riders,Jason Holder,Jason Holder,JO Holder,70.0,50.0,INR,0.574
+2016,Rising Pune Supergiant,Thisara Perera,Thisara Perera,NLTC Perera,100.0,100.0,INR,0.628
+2016,Sunrisers Hyderabad,Ben Cutting,Ben Cutting,BCJ Cutting,50.0,50.0,INR,0.543
+2016,Gujarat Lions,Andrew Tye,Andrew Tye,AJ Tye,50.0,30.0,INR,0.543
+2016,Royal Challengers Bengaluru,Praveen Dubey,Praveen Dubey,P Dubey,35.0,10.0,INR,0.479
+2016,Kolkata Knight Riders,Rajagopal Sathish,Rajagopal Sathish,R Sathish,20.0,20.0,INR,0.362
+2016,Sunrisers Hyderabad,Vijay Shankar,Vijay Shankar,V Shankar,35.0,10.0,INR,0.479
+2016,Gujarat Lions,Shadab Jakati,Shadab Jakati,SB Jakati,20.0,20.0,INR,0.362
+2016,Royal Challengers Bengaluru,Akshay Karnewar,Akshay Karnewar,,10.0,10.0,INR,0.287
+2016,Gujarat Lions,Akshdeep Nath,Akshdeep Nath,AD Nath,10.0,10.0,INR,0.287
+2016,Kolkata Knight Riders,Manan Sharma,Manan Sharma,,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Baba Aparajith,Baba Aparajith,,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Deepak Chahar,Deepak Chahar,DL Chahar,10.0,10.0,INR,0.287
+2016,Mumbai Indians,Kishore Kamath,Kishore Kamath (page does not exist),,140.0,10.0,INR,0.681
+2016,Punjab Kings,Pardeep Sahu,Pardeep Sahu,P Sahu,10.0,10.0,INR,0.287
+2016,Mumbai Indians,Krunal Pandya,Krunal Pandya,KH Pandya,200.0,10.0,INR,0.745
+2016,Mumbai Indians,Deepak Punia,Deepak Punia (cricketer),,10.0,10.0,INR,0.287
+2016,Punjab Kings,Swapnil Singh,Swapnil Singh,Swapnil Singh,10.0,10.0,INR,0.287
+2016,Delhi Capitals,Khaleel Ahmed,Khaleel Ahmed,KK Ahmed,10.0,10.0,INR,0.287
+2016,Gujarat Lions,Jaydev Shah,Jaydev Shah,,20.0,20.0,INR,0.362
+2016,Delhi Capitals,Pratyush Singh,Pratyush Singh,,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Ashok Dinda,Ashok Dinda,AB Dinda,50.0,50.0,INR,0.543
+2016,Royal Challengers Bengaluru,Kane Richardson,Kane Richardson,KW Richardson,200.0,200.0,INR,0.745
+2016,Royal Challengers Bengaluru,Samuel Badree,Samuel Badree,S Badree,50.0,50.0,INR,0.543
+2016,Delhi Capitals,Joel Paris,Joel Paris,,30.0,30.0,INR,0.447
+2016,Rising Pune Supergiant,Scott Boland,Scott Boland,SM Boland,50.0,50.0,INR,0.543
+2016,Royal Challengers Bengaluru,Vikramjeet Malik,Vikramjeet Malik,VS Malik,20.0,20.0,INR,0.362
+2016,Delhi Capitals,Pawan Suyal,Pawan Suyal,P Suyal,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Adam Zampa,Adam Zampa,A Zampa,30.0,30.0,INR,0.447
+2016,Gujarat Lions,Amit Mishra,"Amit Mishra (cricketer, born 1991)",A Mishra,10.0,10.0,INR,0.287
+2016,Rising Pune Supergiant,Jaskaran Singh,Jaskaran Singh (Jharkhand cricketer),Jaskaran Singh,10.0,10.0,INR,0.287
+2016,Delhi Capitals,Chama Milind,Chama Milind,,10.0,10.0,INR,0.287
+2016,Royal Challengers Bengaluru,Vikas Tokas,Vikas Tokas,,10.0,10.0,INR,0.287
+2016,Punjab Kings,Farhaan Behardien,Farhaan Behardien,F Behardien,30.0,30.0,INR,0.447
+2016,Delhi Capitals,Akhil Herwadkar,Akhil Herwadkar,,10.0,10.0,INR,0.287
+2016,Delhi Capitals,Mahipal Lomror,Mahipal Lomror,MK Lomror,10.0,10.0,INR,0.287
+2017,Punjab Kings,Eoin Morgan,Eoin Morgan,EJG Morgan,200.0,200.0,INR,0.818
+2017,Royal Challengers Bengaluru,Pawan Negi,Pawan Negi,P Negi,100.0,30.0,INR,0.742
+2017,Delhi Capitals,Angelo Mathews,Angelo Mathews,AD Mathews,200.0,200.0,INR,0.818
+2017,Rising Pune Supergiant,Ben Stokes,Ben Stokes,BA Stokes,1450.0,200.0,INR,1.0
+2017,Delhi Capitals,Corey Anderson,Corey Anderson (cricketer),CJ Anderson,100.0,100.0,INR,0.742
+2017,Mumbai Indians,Nicholas Pooran,Nicholas Pooran,N Pooran,30.0,30.0,INR,0.5
+2017,Delhi Capitals,Kagiso Rabada,Kagiso Rabada,K Rabada,500.0,100.0,INR,0.97
+2017,Kolkata Knight Riders,Trent Boult,Trent Boult,TA Boult,500.0,150.0,INR,0.97
+2017,Royal Challengers Bengaluru,Tymal Mills,Tymal Mills,TS Mills,1200.0,50.0,INR,0.985
+2017,Delhi Capitals,Pat Cummins,Pat Cummins,PJ Cummins,450.0,200.0,INR,0.939
+2017,Mumbai Indians,Mitchell Johnson,Mitchell Johnson,MG Johnson,200.0,200.0,INR,0.818
+2017,Delhi Capitals,Ankit Bawne,Ankit Bawne,AR Bawne,10.0,10.0,INR,0.318
+2017,Sunrisers Hyderabad,Tanmay Agarwal,Tanmay Agarwal,,10.0,10.0,INR,0.318
+2017,Sunrisers Hyderabad,Mohammad Nabi,Mohammad Nabi,Mohammad Nabi,30.0,30.0,INR,0.5
+2017,Mumbai Indians,K Gowtham,Krishnappa Gowtham,K Gowtham,200.0,10.0,INR,0.818
+2017,Punjab Kings,Rahul Tewatia,Rahul Tewatia,R Tewatia,25.0,10.0,INR,0.348
+2017,Delhi Capitals,Aditya Tare,Aditya Tare,AP Tare,25.0,20.0,INR,0.348
+2017,Sunrisers Hyderabad,Eklavya Dwivedi,Eklavya Dwivedi,ER Dwivedi,75.0,30.0,INR,0.652
+2017,Royal Challengers Bengaluru,Aniket Choudhary,Aniket Choudhary,A Choudhary,200.0,10.0,INR,0.818
+2017,Punjab Kings,T Natarajan,T. Natarajan,T Natarajan,300.0,10.0,INR,0.864
+2017,Gujarat Lions,Nathu Singh,Nathu Singh (cricketer),NB Singh,50.0,30.0,INR,0.606
+2017,Gujarat Lions,Basil Thampi,Basil Thampi,Basil Thampi,85.0,10.0,INR,0.667
+2017,Delhi Capitals,M Ashwin,Murugan Ashwin,M Ashwin,100.0,10.0,INR,0.742
+2017,Gujarat Lions,Tejas Baroka,Tejas Baroka,Tejas Baroka,10.0,10.0,INR,0.318
+2017,Sunrisers Hyderabad,Rashid Khan,Rashid Khan,Rashid Khan,400.0,50.0,INR,0.909
+2017,Sunrisers Hyderabad,Pravin Tambe,Pravin Tambe,PV Tambe,10.0,10.0,INR,0.318
+2017,Kolkata Knight Riders,Chris Woakes,Chris Woakes,CR Woakes,420.0,200.0,INR,0.924
+2017,Mumbai Indians,Karn Sharma,Karn Sharma,KV Sharma,320.0,30.0,INR,0.879
+2017,Kolkata Knight Riders,Rishi Dhawan,Rishi Dhawan,R Dhawan,55.0,30.0,INR,0.621
+2017,Punjab Kings,Matt Henry,Matt Henry (cricketer),MJ Henry,50.0,50.0,INR,0.606
+2017,Rising Pune Supergiant,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,30.0,30.0,INR,0.5
+2017,Punjab Kings,Varun Aaron,Varun Aaron,VR Aaron,280.0,30.0,INR,0.848
+2017,Gujarat Lions,Manpreet Gony,Manpreet Gony,MS Gony,60.0,30.0,INR,0.636
+2017,Punjab Kings,Martin Guptill,Martin Guptill,MJ Guptill,50.0,50.0,INR,0.606
+2017,Gujarat Lions,Jason Roy,Jason Roy,JJ Roy,100.0,100.0,INR,0.742
+2017,Mumbai Indians,Saurabh Tiwary,Saurabh Tiwary,SS Tiwary,30.0,30.0,INR,0.5
+2017,Sunrisers Hyderabad,Chris Jordan,Chris Jordan (cricketer),CJ Jordan,50.0,50.0,INR,0.606
+2017,Kolkata Knight Riders,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,350.0,100.0,INR,0.894
+2017,Royal Challengers Bengaluru,Praveen Dubey,Praveen Dubey,P Dubey,10.0,10.0,INR,0.318
+2017,Delhi Capitals,Navdeep Saini,Navdeep Saini,Navdeep Saini,10.0,10.0,INR,0.318
+2017,Sunrisers Hyderabad,Ben Laughlin,Ben Laughlin (cricketer),B Laughlin,30.0,30.0,INR,0.5
+2017,Royal Challengers Bengaluru,Billy Stanlake,Billy Stanlake,B Stanlake,30.0,30.0,INR,0.5
+2017,Sunrisers Hyderabad,Mohammed Siraj,Mohammed Siraj,Mohammed Siraj,260.0,20.0,INR,0.833
+2017,Rising Pune Supergiant,Rahul Chahar,Rahul Chahar,RD Chahar,10.0,10.0,INR,0.318
+2017,Rising Pune Supergiant,Saurabh Kumar,Saurabh Kumar (cricketer),,10.0,10.0,INR,0.318
+2017,Mumbai Indians,Asela Gunaratne,Asela Gunaratne,,30.0,30.0,INR,0.5
+2017,Rising Pune Supergiant,Daniel Christian,Dan Christian,DT Christian,100.0,100.0,INR,0.742
+2017,Kolkata Knight Riders,Rovman Powell,Rovman Powell,R Powell,30.0,30.0,INR,0.5
+2017,Punjab Kings,Darren Sammy,Daren Sammy,DJG Sammy,30.0,30.0,INR,0.5
+2017,Gujarat Lions,Munaf Patel,Munaf Patel,MM Patel,30.0,30.0,INR,0.5
+2017,Punjab Kings,Rinku Singh,Rinku Singh (cricketer),RK Singh,10.0,10.0,INR,0.318
+2017,Delhi Capitals,Shashank Singh,Shashank Singh,Shashank Singh,10.0,10.0,INR,0.318
+2017,Rising Pune Supergiant,Milind Tandon,Milind Tandon (page does not exist),,10.0,10.0,INR,0.318
+2017,Mumbai Indians,Kulwant Khejroliya,Kulwant Khejroliya,K Khejroliya,10.0,10.0,INR,0.318
+2017,Gujarat Lions,Chirag Suri,Chirag Suri,,10.0,10.0,INR,0.318
+2017,Kolkata Knight Riders,R Sanjay Yadav,Sanjay Yadav (cricketer),R Sanjay Yadav,10.0,10.0,INR,0.318
+2017,Gujarat Lions,Shelley Shaurya,Shelly Shaurya,,10.0,10.0,INR,0.318
+2017,Gujarat Lions,Shubham Agarwal,Shubham Agarwal,SS Agarwal,10.0,10.0,INR,0.318
+2017,Kolkata Knight Riders,Ishank Jaggi,Ishank Jaggi,IR Jaggi,10.0,10.0,INR,0.318
+2017,Rising Pune Supergiant,Rahul Tripathi,Rahul Tripathi,RA Tripathi,10.0,10.0,INR,0.318
+2017,Gujarat Lions,Pratham Singh,Pratham Singh,,10.0,10.0,INR,0.318
+2017,Gujarat Lions,Akshdeep Nath,Akshdeep Nath,AD Nath,10.0,10.0,INR,0.318
+2017,Rising Pune Supergiant,Lockie Ferguson,Lockie Ferguson,LH Ferguson,50.0,50.0,INR,0.606
+2017,Rising Pune Supergiant,Manoj Tiwary,Manoj Tiwary (cricketer),MK Tiwary,50.0,50.0,INR,0.606
+2017,Kolkata Knight Riders,Darren Bravo,Darren Bravo,DM Bravo,50.0,50.0,INR,0.606
+2017,Kolkata Knight Riders,Sayan Ghosh,Sayan Ghosh,,10.0,10.0,INR,0.318
+2018,Sunrisers Hyderabad,Shikhar Dhawan,Shikhar Dhawan,S Dhawan,520.0,200.0,INR,0.84
+2018,Punjab Kings,Ravichandran Ashwin,Ravichandran Ashwin,R Ashwin,760.0,200.0,INR,0.935
+2018,Mumbai Indians,Kieron Pollard,Kieron Pollard,KA Pollard,540.0,200.0,INR,0.852
+2018,Rajasthan Royals,Ben Stokes,Ben Stokes,BA Stokes,1250.0,200.0,INR,1.0
+2018,Chennai Super Kings,Faf du Plessis,Faf du Plessis,F du Plessis,160.0,150.0,INR,0.497
+2018,Rajasthan Royals,Ajinkya Rahane,Ajinkya Rahane,AM Rahane,400.0,200.0,INR,0.799
+2018,Kolkata Knight Riders,Mitchell Starc,Mitchell Starc,MA Starc,940.0,200.0,INR,0.97
+2018,Chennai Super Kings,Harbhajan Singh,Harbhajan Singh,Harbhajan Singh,200.0,200.0,INR,0.574
+2018,Sunrisers Hyderabad,Shakib Al Hasan,Shakib Al Hasan,Shakib Al Hasan,200.0,100.0,INR,0.574
+2018,Delhi Capitals,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,900.0,200.0,INR,0.964
+2018,Delhi Capitals,Gautam Gambhir,Gautam Gambhir,G Gambhir,280.0,200.0,INR,0.651
+2018,Chennai Super Kings,Dwayne Bravo,Dwayne Bravo,DJ Bravo,640.0,200.0,INR,0.905
+2018,Sunrisers Hyderabad,Kane Williamson,Kane Williamson,KS Williamson,300.0,150.0,INR,0.704
+2018,Punjab Kings,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,200.0,200.0,INR,0.574
+2018,Punjab Kings,Karun Nair,Karun Nair,KK Nair,560.0,50.0,INR,0.858
+2018,Punjab Kings,KL Rahul,KL Rahul,KL Rahul,1100.0,200.0,INR,0.988
+2018,Punjab Kings,David Miller,David Miller (South African cricketer),DA Miller,300.0,150.0,INR,0.704
+2018,Punjab Kings,Aaron Finch,Aaron Finch,AJ Finch,620.0,150.0,INR,0.893
+2018,Royal Challengers Bengaluru,Brendon McCullum,Brendon McCullum,BB McCullum,360.0,200.0,INR,0.757
+2018,Delhi Capitals,Jason Roy,Jason Roy,JJ Roy,150.0,150.0,INR,0.491
+2018,Kolkata Knight Riders,Chris Lynn,Chris Lynn,CA Lynn,960.0,200.0,INR,0.976
+2018,Sunrisers Hyderabad,Manish Pandey,Manish Pandey,MK Pandey,1100.0,100.0,INR,0.988
+2018,Royal Challengers Bengaluru,Chris Woakes,Chris Woakes,CR Woakes,740.0,200.0,INR,0.929
+2018,Sunrisers Hyderabad,Carlos Brathwaite,Carlos Brathwaite,CR Brathwaite,200.0,100.0,INR,0.574
+2018,Chennai Super Kings,Shane Watson,Shane Watson,SR Watson,400.0,100.0,INR,0.799
+2018,Chennai Super Kings,Kedar Jadhav,Kedar Jadhav,KM Jadhav,780.0,200.0,INR,0.941
+2018,Royal Challengers Bengaluru,Colin de Grandhomme,Colin de Grandhomme,C de Grandhomme,220.0,75.0,INR,0.621
+2018,Sunrisers Hyderabad,Yusuf Pathan,Yusuf Pathan,YK Pathan,190.0,75.0,INR,0.533
+2018,Delhi Capitals,Colin Munro,Colin Munro,C Munro,190.0,50.0,INR,0.533
+2018,Rajasthan Royals,Stuart Binny,Stuart Binny,STR Binny,50.0,50.0,INR,0.296
+2018,Punjab Kings,Marcus Stoinis,Marcus Stoinis,MP Stoinis,620.0,200.0,INR,0.893
+2018,Royal Challengers Bengaluru,Moeen Ali,Moeen Ali,MM Ali,170.0,150.0,INR,0.509
+2018,Royal Challengers Bengaluru,Quinton de Kock,Quinton de Kock,Q de Kock,280.0,200.0,INR,0.651
+2018,Sunrisers Hyderabad,Wriddhiman Saha,Wriddhiman Saha,WP Saha,500.0,100.0,INR,0.834
+2018,Kolkata Knight Riders,Dinesh Karthik,Dinesh Karthik,KD Karthik,740.0,200.0,INR,0.929
+2018,Kolkata Knight Riders,Robin Uthappa,Robin Uthappa,RV Uthappa,640.0,200.0,INR,0.905
+2018,Rajasthan Royals,Sanju Samson,Sanju Samson,SV Samson,800.0,100.0,INR,0.947
+2018,Chennai Super Kings,Ambati Rayudu,Ambati Rayudu,AT Rayudu,220.0,50.0,INR,0.621
+2018,Rajasthan Royals,Jos Buttler,Jos Buttler,JC Buttler,440.0,150.0,INR,0.822
+2018,Mumbai Indians,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,220.0,100.0,INR,0.621
+2018,Mumbai Indians,Pat Cummins,Pat Cummins,PJ Cummins,540.0,200.0,INR,0.852
+2018,Royal Challengers Bengaluru,Umesh Yadav,Umesh Yadav,UT Yadav,420.0,100.0,INR,0.817
+2018,Delhi Capitals,Mohammed Shami,Mohammed Shami,Mohammed Shami,300.0,100.0,INR,0.704
+2018,Delhi Capitals,Kagiso Rabada,Kagiso Rabada,K Rabada,420.0,150.0,INR,0.817
+2018,Kolkata Knight Riders,Piyush Chawla,Piyush Chawla,PP Chawla,420.0,100.0,INR,0.817
+2018,Chennai Super Kings,Imran Tahir,Imran Tahir,Imran Tahir,100.0,100.0,INR,0.432
+2018,Chennai Super Kings,Karn Sharma,Karn Sharma,KV Sharma,500.0,200.0,INR,0.834
+2018,Sunrisers Hyderabad,Rashid Khan,Rashid Khan,Rashid Khan,900.0,200.0,INR,0.964
+2018,Delhi Capitals,Amit Mishra,Amit Mishra,A Mishra,400.0,150.0,INR,0.799
+2018,Royal Challengers Bengaluru,Yuzvendra Chahal,Yuzvendra Chahal,YS Chahal,600.0,200.0,INR,0.87
+2018,Kolkata Knight Riders,Kuldeep Yadav,Kuldeep Yadav,Kuldeep Yadav,580.0,150.0,INR,0.864
+2018,Mumbai Indians,Suryakumar Yadav,Suryakumar Yadav,SA Yadav,320.0,30.0,INR,0.734
+2018,Kolkata Knight Riders,Shubman Gill,Shubman Gill,Shubman Gill,180.0,20.0,INR,0.515
+2018,Kolkata Knight Riders,Ishank Jaggi,Ishank Jaggi,IR Jaggi,20.0,20.0,INR,0.207
+2018,Sunrisers Hyderabad,Ricky Bhui,Ricky Bhui,RK Bhui,20.0,20.0,INR,0.207
+2018,Punjab Kings,Mayank Agarwal,Mayank Agarwal,MA Agarwal,100.0,20.0,INR,0.432
+2018,Rajasthan Royals,Rahul Tripathi,Rahul Tripathi,RA Tripathi,340.0,20.0,INR,0.746
+2018,Royal Challengers Bengaluru,Manan Vohra,Manan Vohra,M Vohra,110.0,20.0,INR,0.438
+2018,Delhi Capitals,Prithvi Shaw,Prithvi Shaw,PP Shaw,120.0,20.0,INR,0.444
+2018,Delhi Capitals,Rahul Tewatia,Rahul Tewatia,R Tewatia,300.0,20.0,INR,0.704
+2018,Sunrisers Hyderabad,Deepak Hooda,Deepak Hooda,DJ Hooda,360.0,40.0,INR,0.757
+2018,Delhi Capitals,Vijay Shankar,Vijay Shankar,V Shankar,320.0,40.0,INR,0.734
+2018,Delhi Capitals,Harshal Patel,Harshal Patel,HV Patel,20.0,20.0,INR,0.207
+2018,Kolkata Knight Riders,Kamlesh Nagarkoti,Kamlesh Nagarkoti,KL Nagarkoti,320.0,20.0,INR,0.734
+2018,Mumbai Indians,Krunal Pandya,Krunal Pandya,KH Pandya,880.0,40.0,INR,0.953
+2018,Kolkata Knight Riders,Nitish Rana,Nitish Rana,N Rana,340.0,20.0,INR,0.746
+2018,Rajasthan Royals,D'Arcy Short,D'Arcy Short,DJM Short,400.0,20.0,INR,0.799
+2018,Rajasthan Royals,Jofra Archer,Jofra Archer,JC Archer,720.0,40.0,INR,0.917
+2018,Mumbai Indians,Ishan Kishan,Ishan Kishan,Ishan Kishan,620.0,40.0,INR,0.893
+2018,Royal Challengers Bengaluru,Kulwant Khejroliya,Kulwant Khejroliya,K Khejroliya,85.0,20.0,INR,0.355
+2018,Sunrisers Hyderabad,Siddharth Kaul,Siddarth Kaul,S Kaul,380.0,30.0,INR,0.769
+2018,Sunrisers Hyderabad,T Natarajan,T. Natarajan,T Natarajan,40.0,40.0,INR,0.249
+2018,Sunrisers Hyderabad,Basil Thampi,Basil Thampi,Basil Thampi,95.0,30.0,INR,0.361
+2018,Royal Challengers Bengaluru,Aniket Choudhary,Aniket Choudhary,A Choudhary,30.0,30.0,INR,0.237
+2018,Sunrisers Hyderabad,Khaleel Ahmed,Khaleel Ahmed,KK Ahmed,300.0,20.0,INR,0.704
+2018,Royal Challengers Bengaluru,Navdeep Saini,Navdeep Saini,Navdeep Saini,300.0,20.0,INR,0.704
+2018,Delhi Capitals,Avesh Khan,Avesh Khan,Avesh Khan,70.0,20.0,INR,0.32
+2018,Punjab Kings,Ankit Rajpoot,Ankit Rajpoot,AS Rajpoot,300.0,30.0,INR,0.704
+2018,Mumbai Indians,Rahul Chahar,Rahul Chahar,RD Chahar,190.0,20.0,INR,0.533
+2018,Delhi Capitals,Shahbaz Nadeem,Shahbaz Nadeem,S Nadeem,320.0,40.0,INR,0.734
+2018,Rajasthan Royals,Krishnappa Gowtham,Krishnappa Gowtham,K Gowtham,620.0,20.0,INR,0.893
+2018,Royal Challengers Bengaluru,Murugan Ashwin,Murugan Ashwin,M Ashwin,220.0,20.0,INR,0.621
+2018,Mumbai Indians,Evin Lewis,Evin Lewis,E Lewis,380.0,150.0,INR,0.769
+2018,Mumbai Indians,Saurabh Tiwary,Saurabh Tiwary,SS Tiwary,80.0,50.0,INR,0.349
+2018,Royal Challengers Bengaluru,Mandeep Singh,Mandeep Singh,Mandeep Singh,140.0,50.0,INR,0.462
+2018,Punjab Kings,Manoj Tiwary,Manoj Tiwary (cricketer),MK Tiwary,100.0,50.0,INR,0.432
+2018,Royal Challengers Bengaluru,Washington Sundar,Washington Sundar,Washington Sundar,320.0,150.0,INR,0.734
+2018,Royal Challengers Bengaluru,Pawan Negi,Pawan Negi,P Negi,100.0,50.0,INR,0.432
+2018,Delhi Capitals,Daniel Christian,Dan Christian,DT Christian,150.0,100.0,INR,0.491
+2018,Delhi Capitals,Jayant Yadav,Jayant Yadav,J Yadav,50.0,50.0,INR,0.296
+2018,Delhi Capitals,Gurkeerat Singh,Gurkeerat Singh,Gurkeerat Singh,75.0,50.0,INR,0.331
+2018,Mumbai Indians,Ben Cutting,Ben Cutting,BCJ Cutting,220.0,100.0,INR,0.621
+2018,Sunrisers Hyderabad,Mohammad Nabi,Mohammad Nabi,Mohammad Nabi,100.0,50.0,INR,0.432
+2018,Rajasthan Royals,Dhawal Kulkarni,Dhawal Kulkarni,DS Kulkarni,75.0,50.0,INR,0.331
+2018,Punjab Kings,Mohit Sharma,Mohit Sharma,MM Sharma,240.0,150.0,INR,0.627
+2018,Sunrisers Hyderabad,Sandeep Sharma,Sandeep Sharma,Sandeep Sharma,300.0,50.0,INR,0.704
+2018,Kolkata Knight Riders,Vinay Kumar,Vinay Kumar,R Vinay Kumar,100.0,100.0,INR,0.432
+2018,Royal Challengers Bengaluru,Mohammed Siraj,Mohammed Siraj,Mohammed Siraj,260.0,100.0,INR,0.639
+2018,Royal Challengers Bengaluru,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,220.0,150.0,INR,0.621
+2018,Rajasthan Royals,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,1150.0,150.0,INR,0.994
+2018,Delhi Capitals,Trent Boult,Trent Boult,TA Boult,220.0,150.0,INR,0.621
+2018,Chennai Super Kings,Shardul Thakur,Shardul Thakur,SN Thakur,260.0,75.0,INR,0.639
+2018,Punjab Kings,Mujeeb Zadran,Mujeeb Ur Rahman,Mujeeb Ur Rahman,400.0,50.0,INR,0.799
+2018,Kolkata Knight Riders,Apoorv Wankhade,Apoorv Wankhade,,20.0,20.0,INR,0.207
+2018,Kolkata Knight Riders,Rinku Singh,Rinku Singh (cricketer),RK Singh,80.0,20.0,INR,0.349
+2018,Sunrisers Hyderabad,Sachin Baby,Sachin Baby,Sachin Baby,20.0,20.0,INR,0.207
+2018,Delhi Capitals,Manjot Kalra,Manjot Kalra,,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Ankit Sharma,Ankit Sharma (cricketer),Ankit Sharma,20.0,20.0,INR,0.207
+2018,Kolkata Knight Riders,Shivam Mavi,Shivam Mavi,Shivam Mavi,300.0,20.0,INR,0.704
+2018,Delhi Capitals,Abhishek Sharma,Abhishek Sharma,Abhishek Sharma,55.0,20.0,INR,0.308
+2018,Mumbai Indians,Pradeep Sangwan,Pradeep Sangwan,PJ Sangwan,150.0,30.0,INR,0.491
+2018,Rajasthan Royals,Anureet Singh,Anureet Singh,Anureet Singh,30.0,30.0,INR,0.237
+2018,Chennai Super Kings,Narayan Jagadeesan,Narayan Jagadeesan,N Jagadeesan,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Zahir Khan Pakteen,Zahir Khan (Afghan cricketer),,60.0,20.0,INR,0.314
+2018,Mumbai Indians,Jean-Paul Duminy,JP Duminy,JP Duminy,100.0,100.0,INR,0.432
+2018,Sunrisers Hyderabad,Chris Jordan,Chris Jordan (cricketer),CJ Jordan,100.0,100.0,INR,0.432
+2018,Chennai Super Kings,Mitchell Santner,Mitchell Santner,MJ Santner,50.0,50.0,INR,0.296
+2018,Mumbai Indians,Jason Behrendorff,Jason Behrendorff,JP Behrendorff,150.0,100.0,INR,0.491
+2018,Punjab Kings,Barinder Sran,Barinder Sran,BB Sran,220.0,50.0,INR,0.621
+2018,Sunrisers Hyderabad,Billy Stanlake,Billy Stanlake,B Stanlake,50.0,50.0,INR,0.296
+2018,Punjab Kings,Andrew Tye,Andrew Tye,AJ Tye,720.0,100.0,INR,0.917
+2018,Sunrisers Hyderabad,Tanmay Agarwal,Tanmay Agarwal,,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Deepak Chahar,Deepak Chahar,DL Chahar,80.0,20.0,INR,0.349
+2018,Kolkata Knight Riders,Cameron Delport,Cameron Delport,,30.0,30.0,INR,0.237
+2018,Mumbai Indians,Tajinder Singh,Tajinder Singh,,55.0,20.0,INR,0.308
+2018,Rajasthan Royals,Shreyas Gopal,Shreyas Gopal,S Gopal,20.0,20.0,INR,0.207
+2018,Punjab Kings,Akshdeep Nath,Akshdeep Nath,AD Nath,100.0,20.0,INR,0.432
+2018,Sunrisers Hyderabad,Shreevats Goswami,Shreevats Goswami,SP Goswami,100.0,20.0,INR,0.432
+2018,Punjab Kings,Ben Dwarshuis,Ben Dwarshuis,BJ Dwarshuis,140.0,20.0,INR,0.462
+2018,Chennai Super Kings,KM Asif,KM Asif,KM Asif,40.0,20.0,INR,0.249
+2018,Delhi Capitals,Sandeep Lamichhane,Sandeep Lamichhane,S Lamichhane,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Lungisani Ngidi,Lungi Ngidi,L Ngidi,50.0,50.0,INR,0.296
+2018,Mumbai Indians,Sharad Lumba,Sharad Lumba,,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Kanishk Seth,Kanishk Seth (cricketer),,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Dhruv Shorey,Dhruv Shorey,DR Shorey,20.0,20.0,INR,0.207
+2018,Royal Challengers Bengaluru,Aniruddha Joshi,Aniruddha Joshi,,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Sudhesan Midhun,Sudhesan Midhun,S Midhun,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Murali Vijay,Murali Vijay,M Vijay,200.0,200.0,INR,0.574
+2018,Chennai Super Kings,Sam Billings,Sam Billings,SW Billings,100.0,100.0,INR,0.432
+2018,Delhi Capitals,Naman Ojha,Naman Ojha,NV Ojha,140.0,75.0,INR,0.462
+2018,Royal Challengers Bengaluru,Parthiv Patel,Parthiv Patel,PA Patel,170.0,100.0,INR,0.509
+2018,Kolkata Knight Riders,Mitchell Johnson,Mitchell Johnson,MG Johnson,200.0,200.0,INR,0.574
+2018,Royal Challengers Bengaluru,Tim Southee,Tim Southee,TG Southee,100.0,100.0,INR,0.432
+2018,Mumbai Indians,Siddhesh Lad,Siddhesh Lad,SD Lad,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Prashant Chopra,Prashant Chopra,P Chopra,20.0,20.0,INR,0.207
+2018,Mumbai Indians,Aditya Tare,Aditya Tare,AP Tare,20.0,20.0,INR,0.207
+2018,Sunrisers Hyderabad,Bipul Sharma,Bipul Sharma,Bipul Sharma,20.0,20.0,INR,0.207
+2018,Delhi Capitals,Sayan Ghosh,Sayan Ghosh,,20.0,20.0,INR,0.207
+2018,Mumbai Indians,Mayank Markande,Mayank Markande,M Markande,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Ben Laughlin,Ben Laughlin (cricketer),B Laughlin,50.0,50.0,INR,0.296
+2018,Mumbai Indians,Akila Dananjaya,Akila Dananjaya,A Dananjaya,50.0,50.0,INR,0.296
+2018,Punjab Kings,Pardeep Sahu,Pardeep Sahu,P Sahu,20.0,20.0,INR,0.207
+2018,Punjab Kings,Mayank Dagar,Mayank Dagar,Mayank Dagar,20.0,20.0,INR,0.207
+2018,Mumbai Indians,Anukul Roy,Anukul Roy,AS Roy,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Mark Wood,Mark Wood (cricketer),MA Wood,150.0,150.0,INR,0.491
+2018,Rajasthan Royals,Mahipal Lomror,Mahipal Lomror,MK Lomror,20.0,20.0,INR,0.207
+2018,Mumbai Indians,Mohsin Khan,Mohsin Khan (Indian cricketer),Mohsin Khan,20.0,20.0,INR,0.207
+2018,Sunrisers Hyderabad,Mehdi Hasan,Mehdi Hasan (Indian cricketer),,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Kshitiz Sharma,Kshitiz Sharma,,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Monu Kumar,Monu Kumar,Monu Kumar,20.0,20.0,INR,0.207
+2018,Chennai Super Kings,Chaitanya Bishnoi,Chaitanya Bishnoi,,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Jatin Saxena,Jatin Saxena,,20.0,20.0,INR,0.207
+2018,Rajasthan Royals,Aryaman Birla,List of Madhya Pradesh cricketers,,30.0,20.0,INR,0.237
+2018,Royal Challengers Bengaluru,Pavan Deshpande,Pavan Deshpande,,20.0,20.0,INR,0.207
+2018,Punjab Kings,Chris Gayle,Chris Gayle,CH Gayle,200.0,200.0,INR,0.574
+2018,Rajasthan Royals,Dushmantha Chameera,Dushmantha Chameera,PVD Chameera,50.0,50.0,INR,0.296
+2018,Mumbai Indians,M. D. Nidheesh,M. D. Nidheesh,,20.0,20.0,INR,0.207
+2018,Punjab Kings,Manzoor Dar,Manzoor Dar,,20.0,20.0,INR,0.207
+2018,Kolkata Knight Riders,Javon Searles,Javon Searles,JPR Scantlebury-Searles,30.0,30.0,INR,0.237
+2019,Delhi Capitals,Hanuma Vihari,Hanuma Vihari,GH Vihari,200.0,50.0,INR,0.733
+2019,Royal Challengers Bengaluru,Shimron Hetmyer,Shimron Hetmyer,SO Hetmyer,420.0,50.0,INR,0.833
+2019,Kolkata Knight Riders,Carlos Brathwaite,Carlos Brathwaite,CR Brathwaite,500.0,75.0,INR,0.933
+2019,Royal Challengers Bengaluru,Gurkeerat Singh,Gurkeerat Singh,Gurkeerat Singh,50.0,50.0,INR,0.467
+2019,Punjab Kings,Moises Henriques,Moises Henriques,MC Henriques,100.0,100.0,INR,0.6
+2019,Delhi Capitals,Axar Patel,Axar Patel,AR Patel,500.0,100.0,INR,0.933
+2019,Sunrisers Hyderabad,Jonny Bairstow,Jonny Bairstow,JM Bairstow,220.0,150.0,INR,0.75
+2019,Punjab Kings,Nicholas Pooran,Nicholas Pooran,N Pooran,420.0,75.0,INR,0.833
+2019,Sunrisers Hyderabad,Wriddhiman Saha,Wriddhiman Saha,WP Saha,120.0,100.0,INR,0.65
+2019,Rajasthan Royals,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,840.0,150.0,INR,1.0
+2019,Delhi Capitals,Ishant Sharma,Ishant Sharma,I Sharma,110.0,75.0,INR,0.633
+2019,Mumbai Indians,Lasith Malinga,Lasith Malinga,SL Malinga,200.0,200.0,INR,0.733
+2019,Punjab Kings,Mohammad Shami,Mohammed Shami,Mohammed Shami,480.0,100.0,INR,0.867
+2019,Rajasthan Royals,Varun Aaron,Varun Aaron,VR Aaron,240.0,50.0,INR,0.767
+2019,Chennai Super Kings,Mohit Sharma,Mohit Sharma,MM Sharma,500.0,50.0,INR,0.933
+2019,Royal Challengers Bengaluru,Devdutt Padikkal,Devdutt Padikkal,D Padikkal,20.0,20.0,INR,0.333
+2019,Mumbai Indians,Anmolpreet Singh,Anmolpreet Singh,Anmolpreet Singh,80.0,20.0,INR,0.533
+2019,Punjab Kings,Sarfaraz Khan,Sarfaraz Khan (cricketer),SN Khan,25.0,20.0,INR,0.35
+2019,Royal Challengers Bengaluru,Shivam Dube,Shivam Dube,S Dube,500.0,20.0,INR,0.933
+2019,Punjab Kings,Varun Chakravarthy,Varun Chakravarthy,CV Varun,840.0,20.0,INR,1.0
+2019,Delhi Capitals,Ankush Bains,Ankush Bains,,20.0,20.0,INR,0.333
+2019,Delhi Capitals,Nathu Singh,Nathu Singh (cricketer),NB Singh,20.0,20.0,INR,0.333
+2019,Delhi Capitals,Colin Ingram,Colin Ingram,CA Ingram,640.0,200.0,INR,0.95
+2019,Punjab Kings,Sam Curran,Sam Curran,SM Curran,720.0,200.0,INR,0.967
+2019,Royal Challengers Bengaluru,Heinrich Klaasen,Heinrich Klaasen,H Klaasen,50.0,50.0,INR,0.467
+2019,Mumbai Indians,Barinder Sran,Barinder Sran,BB Sran,340.0,50.0,INR,0.783
+2019,Kolkata Knight Riders,Lockie Ferguson,Lockie Ferguson,LH Ferguson,160.0,100.0,INR,0.683
+2019,Delhi Capitals,Sherfane Rutherford,Sherfane Rutherford,SE Rutherford,200.0,40.0,INR,0.733
+2019,Kolkata Knight Riders,Anrich Nortje,Anrich Nortje,A Nortje,20.0,20.0,INR,0.333
+2019,Rajasthan Royals,Oshane Thomas,Oshane Thomas,O Thomas,110.0,50.0,INR,0.633
+2019,Punjab Kings,Hardus Viljoen,Hardus Viljoen,GC Viljoen,75.0,75.0,INR,0.517
+2019,Royal Challengers Bengaluru,Himmat Singh,Himmat Singh (cricketer),Himmat Singh,65.0,20.0,INR,0.483
+2019,Kolkata Knight Riders,Nikhil Naik,Nikhil Naik,NS Naik,20.0,20.0,INR,0.333
+2019,Punjab Kings,Arshdeep Singh,Arshdeep Singh,Arshdeep Singh,20.0,20.0,INR,0.333
+2019,Kolkata Knight Riders,Harry Gurney,Harry Gurney,HF Gurney,75.0,75.0,INR,0.517
+2019,Mumbai Indians,Pankaj Jaiswal,Pankaj Jaswal,,20.0,20.0,INR,0.333
+2019,Royal Challengers Bengaluru,Milind Kumar,Milind Kumar,,20.0,20.0,INR,0.333
+2019,Punjab Kings,Darshan Nalkande,Darshan Nalkande,DG Nalkande,30.0,20.0,INR,0.383
+2019,Rajasthan Royals,Shashank Singh,Shashank Singh,Shashank Singh,30.0,20.0,INR,0.383
+2019,Punjab Kings,Prab Simran Singh,Prabhsimran Singh,P Simran Singh,480.0,20.0,INR,0.867
+2019,Mumbai Indians,Rasikh Salam,Rasikh Salam,Rasikh Salam,20.0,20.0,INR,0.333
+2019,Kolkata Knight Riders,Prithvi Raj Yarra,Prithvi Raj (cricketer),Y Prithvi Raj,20.0,20.0,INR,0.333
+2019,Rajasthan Royals,Liam Livingstone,Liam Livingstone,LS Livingstone,50.0,50.0,INR,0.467
+2019,Delhi Capitals,Keemo Paul,Keemo Paul,KMA Paul,50.0,50.0,INR,0.467
+2019,Royal Challengers Bengaluru,Prayas Ray Barman,Prayas Ray Barman,P Ray Barman,150.0,20.0,INR,0.667
+2019,Punjab Kings,Agnivesh Ayachi,Agnivesh Ayachi,,20.0,20.0,INR,0.333
+2019,Punjab Kings,Harpreet Brar,Harpreet Brar,Harpreet Brar,20.0,20.0,INR,0.333
+2019,Sunrisers Hyderabad,Martin Guptill,Martin Guptill,MJ Guptill,100.0,100.0,INR,0.6
+2019,Mumbai Indians,Yuvraj Singh,Yuvraj Singh,Yuvraj Singh,100.0,100.0,INR,0.6
+2019,Royal Challengers Bengaluru,Akshdeep Nath,Akshdeep Nath,AD Nath,360.0,20.0,INR,0.8
+2019,Delhi Capitals,Jalaj Saxena,Jalaj Saxena,Jalaj S Saxena,20.0,20.0,INR,0.333
+2019,Punjab Kings,Murugan Ashwin,Murugan Ashwin,M Ashwin,20.0,20.0,INR,0.333
+2019,Chennai Super Kings,Ruturaj Gaikwad,Ruturaj Gaikwad,RD Gaikwad,20.0,20.0,INR,0.333
+2019,Rajasthan Royals,Shubham Ranjane,Shubham Ranjane,,20.0,20.0,INR,0.333
+2019,Kolkata Knight Riders,Joe Denly,Joe Denly,JL Denly,100.0,100.0,INR,0.6
+2019,Delhi Capitals,Bandaru Ayyappa,Bandaru Ayyappa,,20.0,20.0,INR,0.333
+2019,Kolkata Knight Riders,Shrikant Mundhe,Shrikant Mundhe,SS Mundhe,20.0,20.0,INR,0.333
+2019,Rajasthan Royals,Manan Vohra,Manan Vohra,M Vohra,20.0,20.0,INR,0.333
+2019,Rajasthan Royals,Ashton Turner,Ashton Turner,AJ Turner,50.0,50.0,INR,0.467
+2019,Rajasthan Royals,Riyan Parag,Riyan Parag,R Parag,20.0,20.0,INR,0.333
+2020,Mumbai Indians,Chris Lynn,Chris Lynn,CA Lynn,200.0,200.0,INR,0.71
+2020,Kolkata Knight Riders,Eoin Morgan,Eoin Morgan,EJG Morgan,525.0,200.0,INR,0.871
+2020,Rajasthan Royals,Robin Uthappa,Robin Uthappa,RV Uthappa,300.0,150.0,INR,0.79
+2020,Delhi Capitals,Jason Roy,Jason Roy,JJ Roy,150.0,150.0,INR,0.597
+2020,Royal Challengers Bengaluru,Aaron Finch,Aaron Finch,AJ Finch,440.0,100.0,INR,0.839
+2020,Punjab Kings,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,1075.0,200.0,INR,0.984
+2020,Delhi Capitals,Chris Woakes,Chris Woakes,CR Woakes,150.0,150.0,INR,0.597
+2020,Kolkata Knight Riders,Pat Cummins,Pat Cummins,PJ Cummins,1550.0,200.0,INR,1.0
+2020,Chennai Super Kings,Sam Curran,Sam Curran,SM Curran,550.0,100.0,INR,0.887
+2020,Royal Challengers Bengaluru,Chris Morris,Chris Morris (cricketer),CH Morris,1000.0,150.0,INR,0.968
+2020,Delhi Capitals,Alex Carey,Alex Carey,AT Carey,240.0,50.0,INR,0.742
+2020,Rajasthan Royals,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,300.0,100.0,INR,0.79
+2020,Mumbai Indians,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,800.0,100.0,INR,0.935
+2020,Punjab Kings,Sheldon Cottrell,Sheldon Cottrell,SS Cottrell,850.0,50.0,INR,0.952
+2020,Chennai Super Kings,Piyush Chawla,Piyush Chawla,PP Chawla,675.0,100.0,INR,0.903
+2020,Kolkata Knight Riders,Rahul Tripathi,Rahul Tripathi,RA Tripathi,60.0,20.0,INR,0.468
+2020,Sunrisers Hyderabad,Virat Singh,Virat Singh,Virat Singh,190.0,20.0,INR,0.629
+2020,Sunrisers Hyderabad,Priyam Garg,Priyam Garg,PK Garg,190.0,20.0,INR,0.629
+2020,Punjab Kings,Deepak Hooda,Deepak Hooda,DJ Hooda,50.0,40.0,INR,0.435
+2020,Kolkata Knight Riders,Varun Chakravarthy,Varun Chakravarthy,CV Varun,400.0,30.0,INR,0.823
+2020,Rajasthan Royals,Yashasvi Jaiswal,Yashasvi Jaiswal,YBK Jaiswal,240.0,20.0,INR,0.742
+2020,Rajasthan Royals,Anuj Rawat,Anuj Rawat,Anuj Rawat,80.0,20.0,INR,0.5
+2020,Rajasthan Royals,Akash Singh,"Akash Singh (cricketer, born 2002)",Akash Singh,20.0,20.0,INR,0.323
+2020,Rajasthan Royals,Kartik Tyagi,Kartik Tyagi,Kartik Tyagi,130.0,20.0,INR,0.565
+2020,Punjab Kings,Ishan Porel,Ishan Porel,IC Porel,20.0,20.0,INR,0.323
+2020,Kolkata Knight Riders,M Siddharth,Manimaran Siddharth,M Siddharth,20.0,20.0,INR,0.323
+2020,Punjab Kings,Ravi Bishnoi,Ravi Bishnoi,Ravi Bishnoi,200.0,20.0,INR,0.71
+2020,Delhi Capitals,Shimron Hetmyer,Shimron Hetmyer,SO Hetmyer,775.0,50.0,INR,0.919
+2020,Rajasthan Royals,David Miller,David Miller (South African cricketer),DA Miller,75.0,75.0,INR,0.484
+2020,Mumbai Indians,Saurabh Tiwary,Saurabh Tiwary,SS Tiwary,50.0,50.0,INR,0.435
+2020,Sunrisers Hyderabad,Mitchell Marsh,Mitchell Marsh,MR Marsh,200.0,200.0,INR,0.71
+2020,Punjab Kings,James Neesham,James Neesham,JDS Neesham,50.0,50.0,INR,0.435
+2020,Chennai Super Kings,Josh Hazlewood,Josh Hazlewood,JR Hazlewood,200.0,200.0,INR,0.71
+2020,Sunrisers Hyderabad,Bavanaka Sandeep,Bavanaka Sandeep,,20.0,20.0,INR,0.323
+2020,Kolkata Knight Riders,Chris Green,Chris Green (cricketer),CJ Green,20.0,20.0,INR,0.323
+2020,Royal Challengers Bengaluru,Josh Philippe,Josh Philippe,JR Philippe,20.0,20.0,INR,0.323
+2020,Mumbai Indians,Mohsin Khan,Mohsin Khan (Indian cricketer),Mohsin Khan,20.0,20.0,INR,0.323
+2020,Kolkata Knight Riders,Tom Banton,Tom Banton,T Banton,100.0,100.0,INR,0.548
+2020,Sunrisers Hyderabad,Fabian Allen,Fabian Allen,FA Allen,50.0,50.0,INR,0.435
+2020,Punjab Kings,Chris Jordan,Chris Jordan (cricketer),CJ Jordan,300.0,75.0,INR,0.79
+2020,Royal Challengers Bengaluru,Kane Richardson,Kane Richardson,KW Richardson,400.0,150.0,INR,0.823
+2020,Rajasthan Royals,Oshane Thomas,Oshane Thomas,O Thomas,50.0,50.0,INR,0.435
+2020,Kolkata Knight Riders,Pravin Tambe,Pravin Tambe,PV Tambe,20.0,20.0,INR,0.323
+2020,Punjab Kings,Tajinder Singh Dhillon,Tajinder Singh,,20.0,20.0,INR,0.323
+2020,Sunrisers Hyderabad,Abdul Samad,Abdul Samad (Indian cricketer),Abdul Samad,20.0,20.0,INR,0.323
+2020,Rajasthan Royals,Aniruddha Joshi,Aniruddha Joshi,,20.0,20.0,INR,0.323
+2020,Mumbai Indians,Digvijay Deshmukh,Digvijay Deshmukh,,20.0,20.0,INR,0.323
+2020,Mumbai Indians,Prince Balwant Rai,,,20.0,20.0,INR,0.323
+2020,Sunrisers Hyderabad,Sanjay Yadav,Sanjay Yadav (cricketer),R Sanjay Yadav,20.0,20.0,INR,0.323
+2020,Delhi Capitals,Mohit Sharma,Mohit Sharma,MM Sharma,50.0,50.0,INR,0.435
+2020,Royal Challengers Bengaluru,Pavan Deshpande,Pavan Deshpande,,20.0,20.0,INR,0.323
+2020,Punjab Kings,Prabhsimran Singh,Prabhsimran Singh,P Simran Singh,55.0,20.0,INR,0.452
+2020,Delhi Capitals,Tushar Deshpande,Tushar Deshpande,TU Deshpande,20.0,20.0,INR,0.323
+2020,Chennai Super Kings,R Sai Kishore,Sai Kishore,R Sai Kishore,20.0,20.0,INR,0.323
+2020,Delhi Capitals,Marcus Stoinis,Marcus Stoinis,MP Stoinis,480.0,100.0,INR,0.855
+2020,Royal Challengers Bengaluru,Dale Steyn,Dale Steyn,DW Steyn,200.0,200.0,INR,0.71
+2020,Rajasthan Royals,Andrew Tye,Andrew Tye,AJ Tye,100.0,100.0,INR,0.548
+2020,Delhi Capitals,Lalit Yadav,Lalit Yadav (Delhi cricketer),Lalit Yadav,20.0,20.0,INR,0.323
+2020,Royal Challengers Bengaluru,Shahbaz Ahmed,Shahbaz Ahmed (cricketer),Shahbaz Ahmed,20.0,20.0,INR,0.323
+2020,Kolkata Knight Riders,Nikhil Naik,Nikhil Naik,NS Naik,20.0,20.0,INR,0.323
+2020,Rajasthan Royals,Tom Curran,Tom Curran (cricketer),TK Curran,100.0,100.0,INR,0.548
+2020,Royal Challengers Bengaluru,Isuru Udana,Isuru Udana,I Udana,50.0,50.0,INR,0.435
+2021,Delhi Capitals,Steve Smith,Steve Smith (cricketer),SPD Smith,220.0,200.0,INR,0.719
+2021,Royal Challengers Bengaluru,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,1425.0,200.0,INR,0.965
+2021,Kolkata Knight Riders,Shakib Al Hasan,Shakib Al Hasan,Shakib Al Hasan,320.0,200.0,INR,0.772
+2021,Chennai Super Kings,Moeen Ali,Moeen Ali,MM Ali,700.0,200.0,INR,0.895
+2021,Rajasthan Royals,Shivam Dube,Shivam Dube,S Dube,440.0,50.0,INR,0.807
+2021,Rajasthan Royals,Chris Morris,Chris Morris (cricketer),CH Morris,1625.0,75.0,INR,1.0
+2021,Punjab Kings,Dawid Malan,Dawid Malan,DJ Malan,150.0,150.0,INR,0.649
+2021,Mumbai Indians,Adam Milne,Adam Milne,AF Milne,320.0,50.0,INR,0.772
+2021,Rajasthan Royals,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,100.0,100.0,INR,0.596
+2021,Punjab Kings,Jhye Richardson,Jhye Richardson,JA Richardson,1400.0,150.0,INR,0.947
+2021,Mumbai Indians,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,500.0,150.0,INR,0.842
+2021,Delhi Capitals,Umesh Yadav,Umesh Yadav,UT Yadav,100.0,100.0,INR,0.596
+2021,Mumbai Indians,Piyush Chawla,Piyush Chawla,PP Chawla,240.0,50.0,INR,0.737
+2021,Royal Challengers Bengaluru,Sachin Baby,Sachin Baby,Sachin Baby,20.0,20.0,INR,0.404
+2021,Royal Challengers Bengaluru,Rajat Patidar,Rajat Patidar,RM Patidar,20.0,20.0,INR,0.404
+2021,Delhi Capitals,Ripal Patel,Ripal Patel,RV Patel,20.0,20.0,INR,0.404
+2021,Punjab Kings,Shahrukh Khan,Shahrukh Khan (cricketer),M Shahrukh Khan,525.0,20.0,INR,0.877
+2021,Chennai Super Kings,Krishnappa Gowtham,Krishnappa Gowtham,K Gowtham,925.0,20.0,INR,0.93
+2021,Delhi Capitals,Vishnu Vinod,Vishnu Vinod,Vishnu Vinod,20.0,20.0,INR,0.404
+2021,Kolkata Knight Riders,Sheldon Jackson,Sheldon Jackson (cricketer),SP Jackson,20.0,20.0,INR,0.404
+2021,Royal Challengers Bengaluru,Mohammed Azharuddeen,Mohammed Azharuddeen,,20.0,20.0,INR,0.404
+2021,Delhi Capitals,Lukman Hussain Meriwala,Lukman Meriwala,LI Meriwala,20.0,20.0,INR,0.404
+2021,Rajasthan Royals,Chetan Sakariya,Chetan Sakariya,C Sakariya,120.0,20.0,INR,0.614
+2021,Punjab Kings,Riley Meredith,Riley Meredith,RP Meredith,800.0,40.0,INR,0.912
+2021,Delhi Capitals,Manimaran Siddharth,Manimaran Siddharth,M Siddharth,20.0,20.0,INR,0.404
+2021,Sunrisers Hyderabad,Jagadeesha Suchith,Jagadeesha Suchith,J Suchith,30.0,20.0,INR,0.439
+2021,Rajasthan Royals,K. C. Cariappa,K. C. Cariappa (cricketer),KC Cariappa,20.0,20.0,INR,0.404
+2021,Chennai Super Kings,Cheteshwar Pujara,Cheteshwar Pujara,CA Pujara,50.0,50.0,INR,0.509
+2021,Royal Challengers Bengaluru,Kyle Jamieson,Kyle Jamieson,KA Jamieson,1500.0,75.0,INR,0.982
+2021,Delhi Capitals,Tom Curran,Tom Curran (cricketer),TK Curran,525.0,150.0,INR,0.877
+2021,Punjab Kings,Moises Henriques,Moises Henriques,MC Henriques,420.0,100.0,INR,0.789
+2021,Punjab Kings,Jalaj Saxena,Jalaj Saxena,Jalaj S Saxena,30.0,20.0,INR,0.439
+2021,Punjab Kings,Utkarsh Singh,Utkarsh Singh,,20.0,20.0,INR,0.404
+2021,Kolkata Knight Riders,Vaibhav Arora,Vaibhav Arora,VG Arora,20.0,20.0,INR,0.404
+2021,Punjab Kings,Fabian Allen,Fabian Allen,FA Allen,75.0,75.0,INR,0.561
+2021,Royal Challengers Bengaluru,Dan Christian,Dan Christian,DT Christian,480.0,75.0,INR,0.825
+2021,Rajasthan Royals,Liam Livingstone,Liam Livingstone,LS Livingstone,75.0,75.0,INR,0.561
+2021,Royal Challengers Bengaluru,Suyash Prabhudessai,Suyash Prabhudessai,SS Prabhudessai,20.0,20.0,INR,0.404
+2021,Royal Challengers Bengaluru,Kona Srikar Bharat,K. S. Bharat,KS Bharat,20.0,20.0,INR,0.404
+2021,Chennai Super Kings,Harishankar Reddy,Harishankar Reddy,,20.0,20.0,INR,0.404
+2021,Rajasthan Royals,Kuldip Yadav,Kuldip Yadav,K Yadav,20.0,20.0,INR,0.404
+2021,Mumbai Indians,James Neesham,James Neesham,JDS Neesham,50.0,50.0,INR,0.509
+2021,Mumbai Indians,Yudhvir Charak,Yudhvir Singh (cricketer),Yudhvir Singh,20.0,20.0,INR,0.404
+2021,Chennai Super Kings,Bhagath Varma,Bhagath Varma,,20.0,20.0,INR,0.404
+2021,Mumbai Indians,Marco Jansen,Marco Jansen,M Jansen,20.0,20.0,INR,0.404
+2021,Punjab Kings,Saurabh Kumar,Saurabh Kumar (cricketer),,20.0,20.0,INR,0.404
+2021,Kolkata Knight Riders,Karun Nair,Karun Nair,KK Nair,50.0,50.0,INR,0.509
+2021,Sunrisers Hyderabad,Kedar Jadhav,Kedar Jadhav,KM Jadhav,200.0,200.0,INR,0.702
+2021,Delhi Capitals,Sam Billings,Sam Billings,SW Billings,200.0,200.0,INR,0.702
+2021,Sunrisers Hyderabad,Mujeeb Ur Rahman,Mujeeb Ur Rahman,Mujeeb Ur Rahman,150.0,150.0,INR,0.649
+2021,Kolkata Knight Riders,Harbhajan Singh,Harbhajan Singh,Harbhajan Singh,200.0,200.0,INR,0.702
+2021,Chennai Super Kings,Chezhian Harinishanth,Chezhian Harinishanth,,20.0,20.0,INR,0.404
+2021,Kolkata Knight Riders,Ben Cutting,Ben Cutting,BCJ Cutting,75.0,75.0,INR,0.561
+2021,Kolkata Knight Riders,Venkatesh Iyer,Venkatesh Iyer,VR Iyer,20.0,20.0,INR,0.404
+2021,Kolkata Knight Riders,Pawan Negi,Pawan Negi,P Negi,50.0,50.0,INR,0.509
+2021,Rajasthan Royals,Akash Singh,"Akash Singh (cricketer, born 2002)",Akash Singh,20.0,20.0,INR,0.404
+2021,Mumbai Indians,Arjun Tendulkar,Arjun Tendulkar,Arjun Tendulkar,20.0,20.0,INR,0.404
+2022,Punjab Kings,Shikhar Dhawan,Shikhar Dhawan,S Dhawan,825.0,200.0,INR,0.912
+2022,Rajasthan Royals,Ravichandran Ashwin,Ravichandran Ashwin,R Ashwin,500.0,200.0,INR,0.784
+2022,Kolkata Knight Riders,Pat Cummins,Pat Cummins,PJ Cummins,725.0,200.0,INR,0.863
+2022,Punjab Kings,Kagiso Rabada,Kagiso Rabada,K Rabada,925.0,200.0,INR,0.946
+2022,Rajasthan Royals,Trent Boult,Trent Boult,TA Boult,800.0,200.0,INR,0.897
+2022,Kolkata Knight Riders,Shreyas Iyer,Shreyas Iyer,SS Iyer,1225.0,200.0,INR,0.99
+2022,Gujarat Titans,Mohammed Shami,Mohammed Shami,Mohammed Shami,625.0,200.0,INR,0.819
+2022,Royal Challengers Bengaluru,Faf du Plessis,Faf du Plessis,F du Plessis,700.0,200.0,INR,0.853
+2022,Lucknow Super Giants,Quinton de Kock,Quinton de Kock,Q de Kock,675.0,200.0,INR,0.848
+2022,Delhi Capitals,David Warner,David Warner (cricketer),DA Warner,625.0,200.0,INR,0.819
+2022,Lucknow Super Giants,Manish Pandey,Manish Pandey,MK Pandey,460.0,150.0,INR,0.779
+2022,Rajasthan Royals,Shimron Hetmyer,Shimron Hetmyer,SO Hetmyer,850.0,150.0,INR,0.922
+2022,Chennai Super Kings,Robin Uthappa,Robin Uthappa,RV Uthappa,200.0,200.0,INR,0.657
+2022,Gujarat Titans,Jason Roy,Jason Roy,JJ Roy,200.0,200.0,INR,0.657
+2022,Rajasthan Royals,Devdutt Padikkal,Devdutt Padikkal,D Padikkal,775.0,150.0,INR,0.882
+2022,Chennai Super Kings,Dwayne Bravo,Dwayne Bravo,DJ Bravo,440.0,150.0,INR,0.775
+2022,Kolkata Knight Riders,Nitish Rana,Nitish Rana,N Rana,800.0,150.0,INR,0.897
+2022,Lucknow Super Giants,Jason Holder,Jason Holder,JO Holder,875.0,150.0,INR,0.931
+2022,Royal Challengers Bengaluru,Harshal Patel,Harshal Patel,HV Patel,1075.0,150.0,INR,0.98
+2022,Lucknow Super Giants,Deepak Hooda,Deepak Hooda,DJ Hooda,575.0,75.0,INR,0.804
+2022,Royal Challengers Bengaluru,Wanindu Hasaranga,Wanindu Hasaranga,PWH de Silva,1075.0,100.0,INR,0.98
+2022,Sunrisers Hyderabad,Washington Sundar,Washington Sundar,Washington Sundar,875.0,150.0,INR,0.931
+2022,Lucknow Super Giants,Krunal Pandya,Krunal Pandya,KH Pandya,825.0,200.0,INR,0.912
+2022,Delhi Capitals,Mitchell Marsh,Mitchell Marsh,MR Marsh,650.0,200.0,INR,0.833
+2022,Chennai Super Kings,Ambati Rayudu,Ambati Rayudu,AT Rayudu,675.0,200.0,INR,0.848
+2022,Mumbai Indians,Ishan Kishan,Ishan Kishan,Ishan Kishan,1525.0,150.0,INR,1.0
+2022,Punjab Kings,Jonny Bairstow,Jonny Bairstow,JM Bairstow,675.0,100.0,INR,0.848
+2022,Royal Challengers Bengaluru,Dinesh Karthik,Dinesh Karthik,KD Karthik,550.0,200.0,INR,0.799
+2022,Sunrisers Hyderabad,Nicholas Pooran,Nicholas Pooran,N Pooran,1075.0,150.0,INR,0.98
+2022,Sunrisers Hyderabad,T. Natarajan,T. Natarajan,T Natarajan,400.0,100.0,INR,0.755
+2022,Chennai Super Kings,Deepak Chahar,Deepak Chahar,DL Chahar,1400.0,200.0,INR,0.995
+2022,Rajasthan Royals,Prasidh Krishna,Prasidh Krishna,M Prasidh Krishna,1000.0,100.0,INR,0.961
+2022,Gujarat Titans,Lockie Ferguson,Lockie Ferguson,LH Ferguson,1000.0,200.0,INR,0.961
+2022,Royal Challengers Bengaluru,Josh Hazlewood,Josh Hazlewood,JR Hazlewood,775.0,150.0,INR,0.882
+2022,Lucknow Super Giants,Mark Wood,Mark Wood (cricketer),MA Wood,750.0,200.0,INR,0.868
+2022,Sunrisers Hyderabad,Bhuvneshwar Kumar,Bhuvneshwar Kumar,B Kumar,420.0,200.0,INR,0.77
+2022,Delhi Capitals,Shardul Thakur,Shardul Thakur,SN Thakur,1075.0,200.0,INR,0.98
+2022,Delhi Capitals,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,200.0,200.0,INR,0.657
+2022,Delhi Capitals,Kuldeep Yadav,Kuldeep Yadav,Kuldeep Yadav,200.0,100.0,INR,0.657
+2022,Punjab Kings,Rahul Chahar,Rahul Chahar,RD Chahar,525.0,75.0,INR,0.794
+2022,Rajasthan Royals,Yuzvendra Chahal,Yuzvendra Chahal,YS Chahal,650.0,200.0,INR,0.833
+2022,Sunrisers Hyderabad,Priyam Garg,Priyam Garg,PK Garg,20.0,20.0,INR,0.25
+2022,Gujarat Titans,Abhinav Manohar Sadarangani,Abhinav Manohar,A Manohar,260.0,20.0,INR,0.696
+2022,Mumbai Indians,Dewald Brevis,Dewald Brevis,D Brevis,300.0,20.0,INR,0.716
+2022,Delhi Capitals,Ashwin Hebbar,Ashwin Hebbar,,20.0,20.0,INR,0.25
+2022,Sunrisers Hyderabad,Rahul Tripathi,Rahul Tripathi,RA Tripathi,850.0,40.0,INR,0.922
+2022,Rajasthan Royals,Riyan Parag,Riyan Parag,R Parag,380.0,30.0,INR,0.74
+2022,Sunrisers Hyderabad,Abhishek Sharma,Abhishek Sharma,Abhishek Sharma,650.0,20.0,INR,0.833
+2022,Delhi Capitals,Sarfaraz Khan,Sarfaraz Khan (cricketer),SN Khan,20.0,20.0,INR,0.25
+2022,Punjab Kings,M. Shahrukh Khan,Shahrukh Khan (cricketer),M Shahrukh Khan,900.0,40.0,INR,0.941
+2022,Kolkata Knight Riders,Shivam Mavi,Shivam Mavi,Shivam Mavi,725.0,40.0,INR,0.863
+2022,Gujarat Titans,Rahul Tewatia,Rahul Tewatia,R Tewatia,900.0,40.0,INR,0.941
+2022,Delhi Capitals,Kamlesh Nagarkoti,Kamlesh Nagarkoti,KL Nagarkoti,110.0,40.0,INR,0.515
+2022,Punjab Kings,Harpreet Brar,Harpreet Brar,Harpreet Brar,380.0,20.0,INR,0.74
+2022,Royal Challengers Bengaluru,Shahbaz Ahmed,Shahbaz Ahmed (cricketer),Shahbaz Ahmed,240.0,30.0,INR,0.676
+2022,Delhi Capitals,K. S. Bharat,K. S. Bharat,KS Bharat,200.0,20.0,INR,0.657
+2022,Royal Challengers Bengaluru,Anuj Rawat,Anuj Rawat,Anuj Rawat,340.0,20.0,INR,0.725
+2022,Punjab Kings,Prabhsimran Singh,Prabhsimran Singh,P Simran Singh,60.0,20.0,INR,0.402
+2022,Kolkata Knight Riders,Sheldon Jackson,Sheldon Jackson (cricketer),SP Jackson,60.0,30.0,INR,0.402
+2022,Punjab Kings,Jitesh Sharma,Jitesh Sharma,JM Sharma,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Basil Thampi,Basil Thampi,Basil Thampi,30.0,30.0,INR,0.284
+2022,Sunrisers Hyderabad,Kartik Tyagi,Kartik Tyagi,Kartik Tyagi,400.0,20.0,INR,0.755
+2022,Royal Challengers Bengaluru,Akash Deep,Akash Deep,Akash Deep,20.0,20.0,INR,0.25
+2022,Chennai Super Kings,KM Asif,KM Asif,KM Asif,20.0,20.0,INR,0.25
+2022,Lucknow Super Giants,Avesh Khan,Avesh Khan,Avesh Khan,1000.0,20.0,INR,0.961
+2022,Punjab Kings,Ishan Porel,Ishan Porel,IC Porel,25.0,20.0,INR,0.26
+2022,Chennai Super Kings,Tushar Deshpande,Tushar Deshpande,TU Deshpande,20.0,20.0,INR,0.25
+2022,Lucknow Super Giants,Ankit Rajpoot,Ankit Rajpoot,AS Rajpoot,50.0,20.0,INR,0.382
+2022,Gujarat Titans,Noor Ahmad,Noor Ahmad,Noor Ahmad,30.0,30.0,INR,0.284
+2022,Mumbai Indians,Murugan Ashwin,Murugan Ashwin,M Ashwin,160.0,20.0,INR,0.569
+2022,Rajasthan Royals,K. C. Cariappa,K. C. Cariappa (cricketer),KC Cariappa,30.0,20.0,INR,0.284
+2022,Sunrisers Hyderabad,Shreyas Gopal,Shreyas Gopal,S Gopal,75.0,20.0,INR,0.451
+2022,Sunrisers Hyderabad,Jagadeesha Suchith,Jagadeesha Suchith,J Suchith,20.0,20.0,INR,0.25
+2022,Gujarat Titans,Ravisrinivasan Sai Kishore,Sai Kishore,R Sai Kishore,300.0,20.0,INR,0.716
+2022,Sunrisers Hyderabad,Aiden Markram,Aiden Markram,AK Markram,260.0,100.0,INR,0.696
+2022,Kolkata Knight Riders,Ajinkya Rahane,Ajinkya Rahane,AM Rahane,100.0,100.0,INR,0.5
+2022,Delhi Capitals,Mandeep Singh,Mandeep Singh,Mandeep Singh,110.0,50.0,INR,0.515
+2022,Punjab Kings,Liam Livingstone,Liam Livingstone,LS Livingstone,1150.0,100.0,INR,0.985
+2022,Gujarat Titans,Dominic Drakes,Dominic Drakes,,110.0,75.0,INR,0.515
+2022,Gujarat Titans,Jayant Yadav,Jayant Yadav,J Yadav,170.0,100.0,INR,0.578
+2022,Gujarat Titans,Vijay Shankar,Vijay Shankar,V Shankar,140.0,50.0,INR,0.534
+2022,Punjab Kings,Odean Smith,Odean Smith,OF Smith,600.0,100.0,INR,0.809
+2022,Sunrisers Hyderabad,Marco Jansen,Marco Jansen,M Jansen,420.0,50.0,INR,0.77
+2022,Chennai Super Kings,Shivam Dube,Shivam Dube,S Dube,400.0,50.0,INR,0.755
+2022,Lucknow Super Giants,Krishnappa Gowtham,Krishnappa Gowtham,K Gowtham,90.0,50.0,INR,0.461
+2022,Delhi Capitals,Khaleel Ahmed,Khaleel Ahmed,KK Ahmed,525.0,50.0,INR,0.794
+2022,Lucknow Super Giants,Dushmantha Chameera,Dushmantha Chameera,PVD Chameera,200.0,50.0,INR,0.657
+2022,Delhi Capitals,Chetan Sakariya,Chetan Sakariya,C Sakariya,420.0,50.0,INR,0.77
+2022,Punjab Kings,Sandeep Sharma,Sandeep Sharma,Sandeep Sharma,50.0,50.0,INR,0.382
+2022,Rajasthan Royals,Navdeep Saini,Navdeep Saini,Navdeep Saini,260.0,75.0,INR,0.696
+2022,Mumbai Indians,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,130.0,75.0,INR,0.525
+2022,Mumbai Indians,Mayank Markande,Mayank Markande,M Markande,65.0,50.0,INR,0.412
+2022,Lucknow Super Giants,Shahbaz Nadeem,Shahbaz Nadeem,S Nadeem,50.0,50.0,INR,0.382
+2022,Chennai Super Kings,Maheesh Theekshana,Maheesh Theekshana,M Theekshana,70.0,50.0,INR,0.417
+2022,Kolkata Knight Riders,Rinku Singh,Rinku Singh (cricketer),RK Singh,55.0,20.0,INR,0.392
+2022,Lucknow Super Giants,Manan Vohra,Manan Vohra,M Vohra,20.0,20.0,INR,0.25
+2022,Delhi Capitals,Lalit Yadav,Lalit Yadav (Delhi cricketer),Lalit Yadav,65.0,20.0,INR,0.412
+2022,Delhi Capitals,Ripal Patel,Ripal Patel,RV Patel,20.0,20.0,INR,0.25
+2022,Delhi Capitals,Yash Dhull,Yash Dhull,YV Dhull,50.0,20.0,INR,0.382
+2022,Mumbai Indians,Tilak Varma,Tilak Varma,Tilak Varma,170.0,20.0,INR,0.578
+2022,Royal Challengers Bengaluru,Mahipal Lomror,Mahipal Lomror,MK Lomror,95.0,40.0,INR,0.466
+2022,Kolkata Knight Riders,Anukul Roy,Anukul Roy,AS Roy,20.0,20.0,INR,0.25
+2022,Gujarat Titans,Darshan Nalkande,Darshan Nalkande,DG Nalkande,20.0,20.0,INR,0.25
+2022,Mumbai Indians,R. Sanjay Yadav,Sanjay Yadav (cricketer),R Sanjay Yadav,50.0,20.0,INR,0.382
+2022,Punjab Kings,Raj Bawa,Raj Angad Bawa,RA Bawa,200.0,20.0,INR,0.657
+2022,Chennai Super Kings,Rajvardhan Hangargekar,Rajvardhan Hangargekar,RS Hangargekar,150.0,30.0,INR,0.564
+2022,Gujarat Titans,Yash Dayal,Yash Dayal,Yash Dayal,320.0,20.0,INR,0.721
+2022,Chennai Super Kings,Simarjeet Singh,Simarjeet Singh,Simarjeet Singh,20.0,20.0,INR,0.25
+2022,Royal Challengers Bengaluru,Finn Allen,Finn Allen,FH Allen,80.0,50.0,INR,0.456
+2022,Chennai Super Kings,Devon Conway,Devon Conway,DP Conway,100.0,100.0,INR,0.5
+2022,Delhi Capitals,Rovman Powell,Rovman Powell,R Powell,280.0,75.0,INR,0.701
+2022,Mumbai Indians,Jofra Archer,Jofra Archer,JC Archer,800.0,200.0,INR,0.897
+2022,Punjab Kings,Rishi Dhawan,Rishi Dhawan,R Dhawan,55.0,50.0,INR,0.392
+2022,Chennai Super Kings,Dwaine Pretorius,Dwaine Pretorius,D Pretorius,50.0,50.0,INR,0.382
+2022,Royal Challengers Bengaluru,Sherfane Rutherford,Sherfane Rutherford,SE Rutherford,100.0,100.0,INR,0.5
+2022,Mumbai Indians,Daniel Sams,Daniel Sams,DR Sams,260.0,100.0,INR,0.696
+2022,Chennai Super Kings,Mitchell Santner,Mitchell Santner,MJ Santner,190.0,100.0,INR,0.593
+2022,Sunrisers Hyderabad,Romario Shepherd,Romario Shepherd,R Shepherd,775.0,75.0,INR,0.882
+2022,Royal Challengers Bengaluru,Jason Behrendorff,Jason Behrendorff,JP Behrendorff,75.0,75.0,INR,0.451
+2022,Rajasthan Royals,Obed McCoy,Obed McCoy,OC McCoy,75.0,75.0,INR,0.451
+2022,Mumbai Indians,Tymal Mills,Tymal Mills,TS Mills,150.0,100.0,INR,0.564
+2022,Chennai Super Kings,Adam Milne,Adam Milne,AF Milne,190.0,150.0,INR,0.593
+2022,Chennai Super Kings,Subhranshu Senapati,Subhranshu Senapati,,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Tim David,Tim David,TH David,825.0,40.0,INR,0.912
+2022,Delhi Capitals,Pravin Dubey,Praveen Dubey,P Dubey,50.0,20.0,INR,0.382
+2022,Punjab Kings,Prerak Mankad,Prerak Mankad,PN Mankad,20.0,20.0,INR,0.25
+2022,Royal Challengers Bengaluru,Suyash Prabhudessai,Suyash Prabhudessai,SS Prabhudessai,30.0,20.0,INR,0.284
+2022,Punjab Kings,Vaibhav Arora,Vaibhav Arora,VG Arora,200.0,20.0,INR,0.657
+2022,Chennai Super Kings,Mukesh Choudhary,Mukesh Choudhary,Mukesh Choudhary,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Rasikh Salam Dar,Rasikh Salam,Rasikh Salam,20.0,20.0,INR,0.25
+2022,Lucknow Super Giants,Mohsin Khan,Mohsin Khan (Indian cricketer),Mohsin Khan,20.0,20.0,INR,0.25
+2022,Royal Challengers Bengaluru,Chama Milind,Chama Milind,,25.0,20.0,INR,0.26
+2022,Chennai Super Kings,Prashant Solanki,Prashant Solanki,PH Solanki,120.0,20.0,INR,0.52
+2022,Sunrisers Hyderabad,Sean Abbott,Sean Abbott,SA Abbott,240.0,20.0,INR,0.676
+2022,Gujarat Titans,Alzarri Joseph,Alzarri Joseph,AS Joseph,240.0,75.0,INR,0.676
+2022,Mumbai Indians,Riley Meredith,Riley Meredith,RP Meredith,100.0,100.0,INR,0.5
+2022,Lucknow Super Giants,Ayush Badoni,Ayush Badoni,A Badoni,20.0,20.0,INR,0.25
+2022,Royal Challengers Bengaluru,Aneeshwar Gautam,,,100.0,100.0,INR,0.5
+2022,Kolkata Knight Riders,Baba Indrajith,Baba Indrajith,B Indrajith,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Chamika Karunaratne,Chamika Karunaratne,,50.0,50.0,INR,0.382
+2022,Sunrisers Hyderabad,Ravikumar Samarth,Ravikumar Samarth,,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Abhijeet Tomar,Abhijeet Tomar,A Tomar,40.0,20.0,INR,0.294
+2022,Gujarat Titans,Pradeep Sangwan,Pradeep Sangwan,PJ Sangwan,20.0,20.0,INR,0.25
+2022,Punjab Kings,Writtick Chatterjee,Writtick Chatterjee,,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Pratham Singh,Pratham Singh,,20.0,20.0,INR,0.25
+2022,Sunrisers Hyderabad,Shashank Singh,Shashank Singh,Shashank Singh,20.0,20.0,INR,0.25
+2022,Lucknow Super Giants,Kyle Mayers,Kyle Mayers,KR Mayers,50.0,50.0,INR,0.382
+2022,Lucknow Super Giants,Karan Sharma,"Karan Sharma (cricketer, born 1998)",KS Sharma,20.0,20.0,INR,0.25
+2022,Punjab Kings,Baltej Singh,Baltej Singh,,20.0,20.0,INR,0.25
+2022,Sunrisers Hyderabad,Saurabh Dubey,Saurabh Dubey (Maharashtra cricketer),SR Dubey,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Mohammed Arshad Khan,Arshad Khan (Indian cricketer),Arshad Khan (2),20.0,20.0,INR,0.25
+2022,Punjab Kings,Ansh Patel,,,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Ashok Sharma,,Ashok Sharma,50.0,20.0,INR,0.382
+2022,Rajasthan Royals,Anunay Singh,Anunay Singh,,20.0,20.0,INR,0.25
+2022,Gujarat Titans,David Miller,David Miller (South African cricketer),DA Miller,300.0,100.0,INR,0.716
+2022,Kolkata Knight Riders,Sam Billings,Sam Billings,SW Billings,200.0,200.0,INR,0.657
+2022,Gujarat Titans,Wriddhiman Saha,Wriddhiman Saha,WP Saha,190.0,100.0,INR,0.593
+2022,Gujarat Titans,Matthew Wade,Matthew Wade,MS Wade,240.0,200.0,INR,0.676
+2022,Chennai Super Kings,C. Hari Nishanth,Chezhian Harinishanth,,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Anmolpreet Singh,Anmolpreet Singh,Anmolpreet Singh,20.0,20.0,INR,0.25
+2022,Chennai Super Kings,Narayan Jagadeesan,Narayan Jagadeesan,N Jagadeesan,20.0,20.0,INR,0.25
+2022,Sunrisers Hyderabad,Vishnu Vinod,Vishnu Vinod,Vishnu Vinod,50.0,20.0,INR,0.382
+2022,Chennai Super Kings,Chris Jordan,Chris Jordan (cricketer),CJ Jordan,360.0,200.0,INR,0.73
+2022,Delhi Capitals,Lungi Ngidi,Lungi Ngidi,L Ngidi,50.0,50.0,INR,0.382
+2022,Royal Challengers Bengaluru,Karn Sharma,Karn Sharma,KV Sharma,50.0,50.0,INR,0.382
+2022,Rajasthan Royals,Kuldeep Sen,Kuldeep Sen,KR Sen,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Alex Hales,Alex Hales,AD Hales,150.0,150.0,INR,0.564
+2022,Lucknow Super Giants,Evin Lewis,Evin Lewis,E Lewis,200.0,200.0,INR,0.657
+2022,Rajasthan Royals,Karun Nair,Karun Nair,KK Nair,140.0,50.0,INR,0.534
+2022,Sunrisers Hyderabad,Glenn Phillips,Glenn Phillips (cricketer),GD Phillips,150.0,150.0,INR,0.564
+2022,Delhi Capitals,Tim Seifert,Tim Seifert,TL Seifert,50.0,50.0,INR,0.382
+2022,Punjab Kings,Nathan Ellis,Nathan Ellis,NT Ellis,75.0,75.0,INR,0.451
+2022,Sunrisers Hyderabad,Fazalhaq Farooqi,Fazalhaq Farooqi,Fazalhaq Farooqi,50.0,50.0,INR,0.382
+2022,Mumbai Indians,Ramandeep Singh,Ramandeep Singh (cricketer),Ramandeep Singh,20.0,20.0,INR,0.25
+2022,Punjab Kings,Atharva Taide,Atharva Taide,Atharva Taide,20.0,20.0,INR,0.25
+2022,Rajasthan Royals,Dhruv Jurel,Dhruv Jurel,Dhruv Jurel,20.0,20.0,INR,0.25
+2022,Lucknow Super Giants,Mayank Yadav,,MP Yadav,20.0,20.0,INR,0.25
+2022,Rajasthan Royals,Tejas Baroka,Tejas Baroka,Tejas Baroka,20.0,20.0,INR,0.25
+2022,Punjab Kings,Bhanuka Rajapaksa,Bhanuka Rajapaksa,PBB Rajapaksa,50.0,50.0,INR,0.382
+2022,Gujarat Titans,Gurkeerat Singh,Gurkeerat Singh,Gurkeerat Singh,50.0,50.0,INR,0.382
+2022,Kolkata Knight Riders,Tim Southee,Tim Southee,TG Southee,150.0,150.0,INR,0.564
+2022,Mumbai Indians,Rahul Buddhi,Rahul Buddhi,,20.0,20.0,INR,0.25
+2022,Punjab Kings,Benny Howell,Benny Howell,,40.0,40.0,INR,0.294
+2022,Rajasthan Royals,Kuldip Yadav,Kuldip Yadav,K Yadav,20.0,20.0,INR,0.25
+2022,Gujarat Titans,Varun Aaron,Varun Aaron,VR Aaron,50.0,50.0,INR,0.382
+2022,Kolkata Knight Riders,Ramesh Kumar,Ramesh Kumar (cricketer),,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Hrithik Shokeen,Hrithik Shokeen,HR Shokeen,20.0,20.0,INR,0.25
+2022,Chennai Super Kings,K. Bhagath Varma,Bhagath Varma,,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Arjun Tendulkar,Arjun Tendulkar,Arjun Tendulkar,30.0,20.0,INR,0.284
+2022,Rajasthan Royals,Shubham Garhwal,,,20.0,20.0,INR,0.25
+2022,Kolkata Knight Riders,Mohammad Nabi,Mohammad Nabi,Mohammad Nabi,100.0,100.0,INR,0.5
+2022,Kolkata Knight Riders,Umesh Yadav,Umesh Yadav,UT Yadav,200.0,200.0,INR,0.657
+2022,Rajasthan Royals,James Neesham,James Neesham,JDS Neesham,150.0,150.0,INR,0.564
+2022,Rajasthan Royals,Nathan Coulter-Nile,Nathan Coulter-Nile,NM Coulter-Nile,200.0,200.0,INR,0.657
+2022,Delhi Capitals,Vicky Ostwal,,,20.0,20.0,INR,0.25
+2022,Rajasthan Royals,Rassie van der Dussen,Rassie van der Dussen,HE van der Dussen,100.0,100.0,INR,0.5
+2022,Rajasthan Royals,Daryl Mitchell,Daryl Mitchell (New Zealand cricketer),DJ Mitchell,75.0,75.0,INR,0.451
+2022,Royal Challengers Bengaluru,Siddharth Kaul,Siddarth Kaul,S Kaul,75.0,75.0,INR,0.451
+2022,Gujarat Titans,B. Sai Sudharshan,Sai Sudharsan,B Sai Sudharsan,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Aryan Juyal,Aryan Juyal,,20.0,20.0,INR,0.25
+2022,Royal Challengers Bengaluru,Luvnith Sisodia,Luvnith Sisodia,,20.0,20.0,INR,0.25
+2022,Mumbai Indians,Fabian Allen,Fabian Allen,FA Allen,75.0,75.0,INR,0.451
+2022,Royal Challengers Bengaluru,David Willey,David Willey (cricketer),DJ Willey,200.0,200.0,INR,0.657
+2022,Kolkata Knight Riders,Aman Khan,Aman Hakim Khan,Aman Hakim Khan,20.0,20.0,INR,0.25
+2023,Gujarat Titans,Kane Williamson,Kane Williamson,KS Williamson,200.0,200.0,INR,0.812
+2023,Sunrisers Hyderabad,Harry Brook,Harry Brook,HC Brook,1325.0,150.0,INR,0.95
+2023,Sunrisers Hyderabad,Mayank Agarwal,Mayank Agarwal,MA Agarwal,825.0,100.0,INR,0.938
+2023,Chennai Super Kings,Ajinkya Rahane,Ajinkya Rahane,AM Rahane,50.0,50.0,INR,0.575
+2023,Punjab Kings,Sam Curran,Sam Curran,SM Curran,1850.0,200.0,INR,1.0
+2023,Gujarat Titans,Odean Smith,Odean Smith,OF Smith,50.0,50.0,INR,0.575
+2023,Punjab Kings,Sikandar Raza,Sikandar Raza,Sikandar Raza,50.0,50.0,INR,0.575
+2023,Rajasthan Royals,Jason Holder,Jason Holder,JO Holder,575.0,200.0,INR,0.912
+2023,Mumbai Indians,Cameron Green,Cameron Green,C Green,1750.0,200.0,INR,0.988
+2023,Chennai Super Kings,Ben Stokes,Ben Stokes,BA Stokes,1625.0,200.0,INR,0.975
+2023,Lucknow Super Giants,Nicholas Pooran,Nicholas Pooran,N Pooran,1600.0,200.0,INR,0.963
+2023,Sunrisers Hyderabad,Heinrich Klaasen,Heinrich Klaasen,H Klaasen,525.0,100.0,INR,0.887
+2023,Delhi Capitals,Phil Salt,Phil Salt,PD Salt,200.0,200.0,INR,0.812
+2023,Royal Challengers Bengaluru,Reece Topley,Reece Topley,RJW Topley,190.0,75.0,INR,0.775
+2023,Lucknow Super Giants,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,50.0,50.0,INR,0.575
+2023,Mumbai Indians,Jhye Richardson,Jhye Richardson,JA Richardson,150.0,150.0,INR,0.738
+2023,Delhi Capitals,Ishant Sharma,Ishant Sharma,I Sharma,50.0,50.0,INR,0.575
+2023,Sunrisers Hyderabad,Adil Rashid,Adil Rashid,AU Rashid,200.0,200.0,INR,0.812
+2023,Sunrisers Hyderabad,Mayank Markande,Mayank Markande,M Markande,50.0,50.0,INR,0.575
+2023,Chennai Super Kings,Shaik Rasheed,Shaik Rasheed,SK Rasheed,20.0,20.0,INR,0.362
+2023,Sunrisers Hyderabad,Vivrant Sharma,Vivrant Sharma,Vivrant Sharma,260.0,20.0,INR,0.838
+2023,Sunrisers Hyderabad,Samarth Vyas,Samarth Vyas,,20.0,20.0,INR,0.362
+2023,Sunrisers Hyderabad,Sanvir Singh,Sanvir Singh,Sanvir Singh,20.0,20.0,INR,0.362
+2023,Chennai Super Kings,Nishant Sindhu,Nishant Sindhu,N Sindhu,60.0,20.0,INR,0.613
+2023,Kolkata Knight Riders,N Jagadeesan,Narayan Jagadeesan,N Jagadeesan,90.0,20.0,INR,0.637
+2023,Gujarat Titans,K. S. Bharat,K. S. Bharat,KS Bharat,120.0,20.0,INR,0.7
+2023,Sunrisers Hyderabad,Upendra Yadav,Upendra Yadav (cricketer),,25.0,20.0,INR,0.375
+2023,Kolkata Knight Riders,Vaibhav Arora,Vaibhav Arora,VG Arora,60.0,20.0,INR,0.613
+2023,Lucknow Super Giants,Yash Thakur,Yash Thakur,Yash Thakur,45.0,20.0,INR,0.412
+2023,Gujarat Titans,Shivam Mavi,Shivam Mavi,Shivam Mavi,600.0,40.0,INR,0.925
+2023,Delhi Capitals,Mukesh Kumar,Mukesh Kumar (cricketer),Mukesh Kumar,550.0,20.0,INR,0.9
+2023,Royal Challengers Bengaluru,Himanshu Sharma,Himanshu Sharma (cricketer),H Sharma,20.0,20.0,INR,0.362
+2023,Delhi Capitals,Manish Pandey,Manish Pandey,MK Pandey,240.0,100.0,INR,0.825
+2023,Royal Challengers Bengaluru,Will Jacks,Will Jacks,WG Jacks,320.0,150.0,INR,0.85
+2023,Lucknow Super Giants,Romario Shepherd,Romario Shepherd,R Shepherd,50.0,50.0,INR,0.575
+2023,Lucknow Super Giants,Daniel Sams,Daniel Sams,DR Sams,75.0,75.0,INR,0.625
+2023,Chennai Super Kings,Kyle Jamieson,Kyle Jamieson,KA Jamieson,100.0,100.0,INR,0.688
+2023,Mumbai Indians,Piyush Chawla,Piyush Chawla,PP Chawla,50.0,50.0,INR,0.575
+2023,Lucknow Super Giants,Amit Mishra,Amit Mishra,A Mishra,50.0,50.0,INR,0.575
+2023,Punjab Kings,Harpreet Singh Bhatia,Harpreet Singh Bhatia,Harpreet Singh,40.0,20.0,INR,0.4
+2023,Royal Challengers Bengaluru,Manoj Bhandage,Manoj Bhandage,MS Bhandage,20.0,20.0,INR,0.362
+2023,Sunrisers Hyderabad,Mayank Dagar,Mayank Dagar,Mayank Dagar,180.0,20.0,INR,0.762
+2023,Mumbai Indians,Duan Jansen,Duan Jansen,D Jansen,20.0,20.0,INR,0.362
+2023,Lucknow Super Giants,Prerak Mankad,Prerak Mankad,PN Mankad,180.0,20.0,INR,0.762
+2023,Rajasthan Royals,Donavon Ferreira,Donovan Ferreira,D Ferreira,20.0,20.0,INR,0.362
+2023,Gujarat Titans,Urvil Patel,Urvil Patel,Urvil Patel,20.0,20.0,INR,0.362
+2023,Mumbai Indians,Vishnu Vinod,Vishnu Vinod,Vishnu Vinod,20.0,20.0,INR,0.362
+2023,Punjab Kings,Vidwath Kaverappa,,V Kaverappa,20.0,20.0,INR,0.362
+2023,Royal Challengers Bengaluru,Rajan Kumar,,,20.0,20.0,INR,0.362
+2023,Kolkata Knight Riders,Suyash Sharma,Suyash Sharma,Suyash Sharma,20.0,20.0,INR,0.362
+2023,Gujarat Titans,Josh Little,Josh Little,J Little,440.0,50.0,INR,0.863
+2023,Gujarat Titans,Mohit Sharma,Mohit Sharma,MM Sharma,50.0,50.0,INR,0.575
+2023,Mumbai Indians,Shams Mulani,Shams Mulani,SZ Mulani,20.0,20.0,INR,0.362
+2023,Lucknow Super Giants,Swapnil Singh,Swapnil Singh,Swapnil Singh,20.0,20.0,INR,0.362
+2023,Kolkata Knight Riders,David Wiese,David Wiese,D Wiese,100.0,100.0,INR,0.688
+2023,Sunrisers Hyderabad,Nitish Kumar Reddy,Nitish Kumar Reddy,Nithish Kumar Reddy,20.0,20.0,INR,0.362
+2023,Royal Challengers Bengaluru,Avinash Singh,,,60.0,20.0,INR,0.613
+2023,Rajasthan Royals,Kunal Rathore,Kunal Rathore (page does not exist),,20.0,20.0,INR,0.362
+2023,Royal Challengers Bengaluru,Sonu Yadav,Sonu Yadav,,20.0,20.0,INR,0.362
+2023,Kolkata Knight Riders,Kulwant Khejroliya,Kulwant Khejroliya,K Khejroliya,20.0,20.0,INR,0.362
+2023,Chennai Super Kings,Ajay Mandal,Ajay Mandal,,20.0,20.0,INR,0.362
+2023,Punjab Kings,Mohit Rathee,,Mohit Rathee,20.0,20.0,INR,0.362
+2023,Mumbai Indians,Nehal Wadhera,Nehal Wadhera,N Wadhera,20.0,20.0,INR,0.362
+2023,Chennai Super Kings,Bhagath Varma,Bhagath Varma,,20.0,20.0,INR,0.362
+2023,Punjab Kings,Shivam Singh,,Shivam Singh,20.0,20.0,INR,0.362
+2023,Delhi Capitals,Rilee Rossouw,Rilee Rossouw,RR Rossouw,460.0,200.0,INR,0.875
+2023,Kolkata Knight Riders,Litton Das,Litton Das,Liton Das,50.0,50.0,INR,0.575
+2023,Sunrisers Hyderabad,Akeal Hosein,Akeal Hosein,AJ Hosein,100.0,100.0,INR,0.688
+2023,Rajasthan Royals,Adam Zampa,Adam Zampa,A Zampa,150.0,150.0,INR,0.738
+2023,Sunrisers Hyderabad,Anmolpreet Singh,Anmolpreet Singh,Anmolpreet Singh,20.0,20.0,INR,0.362
+2023,Rajasthan Royals,KM Asif,KM Asif,KM Asif,30.0,20.0,INR,0.388
+2023,Rajasthan Royals,Murugan Ashwin,Murugan Ashwin,M Ashwin,20.0,20.0,INR,0.362
+2023,Kolkata Knight Riders,Mandeep Singh,Mandeep Singh,Mandeep Singh,50.0,50.0,INR,0.575
+2023,Rajasthan Royals,Akash Vasisht,Akash Vasisht,,20.0,20.0,INR,0.362
+2023,Lucknow Super Giants,Naveen-ul-Haq,Naveen-ul-Haq,Naveen-ul-Haq,50.0,50.0,INR,0.575
+2023,Lucknow Super Giants,Yudhvir Singh Charak,Yudhvir Singh (cricketer),Yudhvir Singh,20.0,20.0,INR,0.362
+2023,Mumbai Indians,Raghav Goyal,,R Goyal,20.0,20.0,INR,0.362
+2023,Rajasthan Royals,Abdul Basith,,Abdul Basith,20.0,20.0,INR,0.362
+2023,Rajasthan Royals,Joe Root,Joe Root,JE Root,100.0,100.0,INR,0.688
+2023,Kolkata Knight Riders,Shakib al Hasan,Shakib Al Hasan,Shakib Al Hasan,150.0,150.0,INR,0.738
+2024,Delhi Capitals,Harry Brook,Harry Brook,HC Brook,400.0,200.0,INR,0.694
+2024,Sunrisers Hyderabad,Travis Head,Travis Head,TM Head,680.0,200.0,INR,0.847
+2024,Rajasthan Royals,Rovman Powell,Rovman Powell,R Powell,740.0,100.0,INR,0.889
+2024,Sunrisers Hyderabad,Wanindu Hasaranga,Wanindu Hasaranga,PWH de Silva,150.0,150.0,INR,0.542
+2024,Chennai Super Kings,Rachin Ravindra,Rachin Ravindra,R Ravindra,180.0,50.0,INR,0.569
+2024,Chennai Super Kings,Shardul Thakur,Shardul Thakur,SN Thakur,400.0,200.0,INR,0.694
+2024,Gujarat Titans,Azmatullah Omarzai,Azmatullah Omarzai,Azmatullah Omarzai,50.0,50.0,INR,0.431
+2024,Sunrisers Hyderabad,Pat Cummins,Pat Cummins,PJ Cummins,2050.0,200.0,INR,0.986
+2024,Mumbai Indians,Gerald Coetzee,Gerald Coetzee,G Coetzee,500.0,200.0,INR,0.792
+2024,Punjab Kings,Harshal Patel,Harshal Patel,HV Patel,1175.0,200.0,INR,0.958
+2024,Chennai Super Kings,Daryl Mitchell,Daryl Mitchell (New Zealand cricketer),DJ Mitchell,1400.0,100.0,INR,0.972
+2024,Punjab Kings,Chris Woakes,Chris Woakes,CR Woakes,420.0,200.0,INR,0.708
+2024,Delhi Capitals,Tristan Stubbs,Tristan Stubbs,T Stubbs,50.0,50.0,INR,0.431
+2024,Kolkata Knight Riders,K. S. Bharat,K. S. Bharat,KS Bharat,50.0,50.0,INR,0.431
+2024,Kolkata Knight Riders,Chetan Sakariya,Chetan Sakariya,C Sakariya,50.0,50.0,INR,0.431
+2024,Royal Challengers Bengaluru,Alzarri Joseph,Alzarri Joseph,AS Joseph,1150.0,100.0,INR,0.944
+2024,Gujarat Titans,Umesh Yadav,Umesh Yadav,UT Yadav,580.0,200.0,INR,0.819
+2024,Lucknow Super Giants,Shivam Mavi,Shivam Mavi,Shivam Mavi,640.0,50.0,INR,0.833
+2024,Kolkata Knight Riders,Mitchell Starc,Mitchell Starc,MA Starc,2475.0,200.0,INR,1.0
+2024,Sunrisers Hyderabad,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,160.0,50.0,INR,0.556
+2024,Mumbai Indians,Dilshan Madushanka,Dilshan Madushanka,D Madushanka,460.0,50.0,INR,0.722
+2024,Rajasthan Royals,Shubham Dubey,Shubham Dubey,SB Dubey,580.0,20.0,INR,0.819
+2024,Chennai Super Kings,Sameer Rizvi,Sameer Rizvi,Sameer Rizvi,840.0,20.0,INR,0.917
+2024,Kolkata Knight Riders,Angkrish Raghuvanshi,Angkrish Raghuvanshi,A Raghuvanshi,20.0,20.0,INR,0.333
+2024,Lucknow Super Giants,Arshin Kulkarni,List of Maharashtra cricketers,,20.0,20.0,INR,0.333
+2024,Gujarat Titans,Shahrukh Khan,Shahrukh Khan (cricketer),M Shahrukh Khan,740.0,20.0,INR,0.889
+2024,Kolkata Knight Riders,Ramandeep Singh,Ramandeep Singh (cricketer),Ramandeep Singh,20.0,20.0,INR,0.333
+2024,Rajasthan Royals,Tom Kohler-Cadmore,Tom Kohler-Cadmore,T Kohler-Cadmore,40.0,40.0,INR,0.347
+2024,Delhi Capitals,Ricky Bhui,Ricky Bhui,RK Bhui,20.0,20.0,INR,0.333
+2024,Delhi Capitals,Kumar Kushagra,Kumar Kushagra,Kumar Kushagra,720.0,20.0,INR,0.861
+2024,Royal Challengers Bengaluru,Yash Dayal,Yash Dayal,Yash Dayal,500.0,20.0,INR,0.792
+2024,Gujarat Titans,Sushant Mishra,Sushant Mishra,SS Mishra,220.0,20.0,INR,0.639
+2024,Gujarat Titans,Kartik Tyagi,Kartik Tyagi,Kartik Tyagi,500.0,20.0,INR,0.792
+2024,Delhi Capitals,Rasikh Dar,Rasikh Salam,Rasikh Salam,20.0,20.0,INR,0.333
+2024,Sunrisers Hyderabad,Akash Singh,"Akash Singh (cricketer, born 2002)",Akash Singh,20.0,20.0,INR,0.333
+2024,Gujarat Titans,Manav Suthar,Manav Suthar,MJ Suthar,20.0,20.0,INR,0.333
+2024,Lucknow Super Giants,Manimaran Siddharth,Manimaran Siddharth,M Siddharth,240.0,20.0,INR,0.653
+2024,Mumbai Indians,Shreyas Gopal,Shreyas Gopal,S Gopal,20.0,20.0,INR,0.333
+2024,Kolkata Knight Riders,Sherfane Rutherford,Sherfane Rutherford,SE Rutherford,150.0,150.0,INR,0.542
+2024,Lucknow Super Giants,Ashton Turner,Ashton Turner,AJ Turner,100.0,100.0,INR,0.486
+2024,Royal Challengers Bengaluru,Tom Curran,Tom Curran (cricketer),TK Curran,150.0,150.0,INR,0.542
+2024,Lucknow Super Giants,David Willey,David Willey (cricketer),DJ Willey,200.0,200.0,INR,0.625
+2024,Gujarat Titans,Spencer Johnson,Spencer Johnson (cricketer),SH Johnson,1000.0,50.0,INR,0.931
+2024,Chennai Super Kings,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,200.0,200.0,INR,0.625
+2024,Delhi Capitals,Jhye Richardson,Jhye Richardson,JA Richardson,500.0,150.0,INR,0.792
+2024,Mumbai Indians,Nuwan Thushara,Nuwan Thushara,N Thushara,480.0,50.0,INR,0.736
+2024,Mumbai Indians,Naman Dhir,Naman Dhir,Naman Dhir,20.0,20.0,INR,0.333
+2024,Mumbai Indians,Anshul Kamboj,Anshul Kamboj,A Kamboj,20.0,20.0,INR,0.333
+2024,Delhi Capitals,Sumit Kumar,,Sumit Kumar,100.0,20.0,INR,0.486
+2024,Punjab Kings,Ashutosh Sharma,Ashutosh Sharma (cricketer),Ashutosh Sharma,20.0,20.0,INR,0.333
+2024,Punjab Kings,Vishwanath Singh,,,20.0,20.0,INR,0.333
+2024,Punjab Kings,Shashank Singh,Shashank Singh,Shashank Singh,20.0,20.0,INR,0.333
+2024,Punjab Kings,Tanay Thyagarajan,Tanay Thyagarajan,,20.0,20.0,INR,0.333
+2024,Gujarat Titans,Robin Minz,,R Minz,360.0,20.0,INR,0.667
+2024,Punjab Kings,Prince Choudary,,,20.0,20.0,INR,0.333
+2024,Sunrisers Hyderabad,Jhathavedh Subramanyan,Jhathavedh Subramanyan,,20.0,20.0,INR,0.333
+2024,Kolkata Knight Riders,Manish Pandey,Manish Pandey,MK Pandey,50.0,50.0,INR,0.431
+2024,Punjab Kings,Rilee Rossouw,Rilee Rossouw,RR Rossouw,800.0,200.0,INR,0.903
+2024,Royal Challengers Bengaluru,Lockie Ferguson,Lockie Ferguson,LH Ferguson,200.0,200.0,INR,0.625
+2024,Kolkata Knight Riders,Mujeeb Ur Rahman,Mujeeb Ur Rahman,Mujeeb Ur Rahman,200.0,200.0,INR,0.625
+2024,Lucknow Super Giants,Arshad Khan,Arshad Khan (Indian cricketer),Arshad Khan (2),20.0,20.0,INR,0.333
+2024,Mumbai Indians,Mohammad Nabi,Mohammad Nabi,Mohammad Nabi,150.0,150.0,INR,0.542
+2024,Delhi Capitals,Shai Hope,Shai Hope,SD Hope,75.0,75.0,INR,0.444
+2024,Kolkata Knight Riders,Gus Atkinson,Gus Atkinson,,100.0,100.0,INR,0.486
+2024,Delhi Capitals,Swastik Chhikara,,,20.0,20.0,INR,0.333
+2024,Rajasthan Royals,Abid Mushtaq,Abid Mushtaq,,20.0,20.0,INR,0.333
+2024,Mumbai Indians,Shivalik Sharma,Shivalik Sharma,,20.0,20.0,INR,0.333
+2024,Royal Challengers Bengaluru,Swapnil Singh,Swapnil Singh,Swapnil Singh,20.0,20.0,INR,0.333
+2024,Chennai Super Kings,Avanish Rao Aravelly,,,20.0,20.0,INR,0.333
+2024,Rajasthan Royals,Nandre Burger,Nandre Burger,N Burger,50.0,50.0,INR,0.431
+2024,Kolkata Knight Riders,Sakib Hussain,,Sakib Hussain,20.0,20.0,INR,0.333
+2024,Royal Challengers Bengaluru,Saurav Chauhan,,Saurav Chauhan,20.0,20.0,INR,0.333
+2025,Gujarat Titans,Jos Buttler,Jos Buttler,JC Buttler,1575.0,200.0,INR,0.972
+2025,Punjab Kings,Shreyas Iyer,Shreyas Iyer,SS Iyer,2675.0,200.0,INR,0.994
+2025,Lucknow Super Giants,Rishabh Pant,Rishabh Pant,RR Pant,2700.0,200.0,INR,1.0
+2025,Gujarat Titans,Kagiso Rabada,Kagiso Rabada,K Rabada,1075.0,200.0,INR,0.911
+2025,Punjab Kings,Arshdeep Singh,Arshdeep Singh,Arshdeep Singh,1800.0,200.0,INR,0.983
+2025,Delhi Capitals,Mitchell Starc,Mitchell Starc,MA Starc,1175.0,200.0,INR,0.939
+2025,Punjab Kings,Yuzvendra Chahal,Yuzvendra Chahal,YS Chahal,1800.0,200.0,INR,0.983
+2025,Royal Challengers Bengaluru,Liam Livingstone,Liam Livingstone,LS Livingstone,875.0,200.0,INR,0.856
+2025,Lucknow Super Giants,David Miller,David Miller (South African cricketer),DA Miller,750.0,150.0,INR,0.833
+2025,Delhi Capitals,KL Rahul,KL Rahul,KL Rahul,1400.0,200.0,INR,0.967
+2025,Sunrisers Hyderabad,Mohammed Shami,Mohammed Shami,Mohammed Shami,1000.0,200.0,INR,0.894
+2025,Gujarat Titans,Mohammed Siraj,Mohammed Siraj,Mohammed Siraj,1225.0,200.0,INR,0.944
+2025,Delhi Capitals,Harry Brook,Harry Brook,HC Brook,625.0,200.0,INR,0.811
+2025,Chennai Super Kings,Devon Conway,Devon Conway,DP Conway,625.0,200.0,INR,0.811
+2025,Delhi Capitals,Jake Fraser-McGurk,Jake Fraser-McGurk,J Fraser-McGurk,900.0,200.0,INR,0.861
+2025,Lucknow Super Giants,Aiden Markram,Aiden Markram,AK Markram,200.0,200.0,INR,0.6
+2025,Royal Challengers Bengaluru,Devdutt Padikkal,Devdutt Padikkal,D Padikkal,200.0,200.0,INR,0.6
+2025,Chennai Super Kings,Rahul Tripathi,Rahul Tripathi,RA Tripathi,340.0,75.0,INR,0.711
+2025,Chennai Super Kings,Ravichandran Ashwin,Ravichandran Ashwin,R Ashwin,975.0,200.0,INR,0.883
+2025,Kolkata Knight Riders,Venkatesh Iyer,Venkatesh Iyer,VR Iyer,2375.0,200.0,INR,0.989
+2025,Lucknow Super Giants,Mitchell Marsh,Mitchell Marsh,MR Marsh,340.0,200.0,INR,0.711
+2025,Punjab Kings,Glenn Maxwell,Glenn Maxwell,GJ Maxwell,420.0,200.0,INR,0.756
+2025,Sunrisers Hyderabad,Harshal Patel,Harshal Patel,HV Patel,800.0,200.0,INR,0.85
+2025,Chennai Super Kings,Rachin Ravindra,Rachin Ravindra,R Ravindra,400.0,150.0,INR,0.733
+2025,Punjab Kings,Marcus Stoinis,Marcus Stoinis,MP Stoinis,1100.0,200.0,INR,0.922
+2025,Kolkata Knight Riders,Quinton de Kock,Quinton de Kock,Q de Kock,360.0,200.0,INR,0.717
+2025,Kolkata Knight Riders,Rahmanullah Gurbaz,Rahmanullah Gurbaz,Rahmanullah Gurbaz,200.0,200.0,INR,0.6
+2025,Sunrisers Hyderabad,Ishan Kishan,Ishan Kishan,Ishan Kishan,1125.0,200.0,INR,0.928
+2025,Royal Challengers Bengaluru,Phil Salt,Phil Salt,PD Salt,1150.0,200.0,INR,0.933
+2025,Royal Challengers Bengaluru,Jitesh Sharma,Jitesh Sharma,JM Sharma,1100.0,100.0,INR,0.922
+2025,Chennai Super Kings,Khaleel Ahmed,Khaleel Ahmed,KK Ahmed,480.0,200.0,INR,0.772
+2025,Rajasthan Royals,Jofra Archer,Jofra Archer,JC Archer,1250.0,200.0,INR,0.961
+2025,Mumbai Indians,Trent Boult,Trent Boult,TA Boult,1250.0,200.0,INR,0.961
+2025,Royal Challengers Bengaluru,Josh Hazlewood,Josh Hazlewood,JR Hazlewood,1250.0,200.0,INR,0.961
+2025,Lucknow Super Giants,Avesh Khan,Avesh Khan,Avesh Khan,975.0,200.0,INR,0.883
+2025,Gujarat Titans,Prasidh Krishna,Prasidh Krishna,M Prasidh Krishna,950.0,200.0,INR,0.872
+2025,Delhi Capitals,T. Natarajan,T. Natarajan,T Natarajan,1075.0,200.0,INR,0.911
+2025,Kolkata Knight Riders,Anrich Nortje,Anrich Nortje,A Nortje,650.0,200.0,INR,0.822
+2025,Chennai Super Kings,Noor Ahmad,Noor Ahmad,Noor Ahmad,1000.0,200.0,INR,0.894
+2025,Sunrisers Hyderabad,Rahul Chahar,Rahul Chahar,RD Chahar,320.0,100.0,INR,0.694
+2025,Rajasthan Royals,Wanindu Hasaranga,Wanindu Hasaranga,PWH de Silva,525.0,200.0,INR,0.789
+2025,Rajasthan Royals,Maheesh Theekshana,Maheesh Theekshana,M Theekshana,440.0,200.0,INR,0.761
+2025,Sunrisers Hyderabad,Adam Zampa,Adam Zampa,A Zampa,240.0,200.0,INR,0.639
+2025,Sunrisers Hyderabad,Abhinav Manohar,Abhinav Manohar,A Manohar,320.0,30.0,INR,0.694
+2025,Delhi Capitals,Karun Nair,Karun Nair,KK Nair,50.0,30.0,INR,0.294
+2025,Kolkata Knight Riders,Angkrish Raghuvanshi,Angkrish Raghuvanshi,A Raghuvanshi,300.0,30.0,INR,0.678
+2025,Sunrisers Hyderabad,Atharva Taide,Atharva Taide,Atharva Taide,30.0,30.0,INR,0.25
+2025,Punjab Kings,Nehal Wadhera,Nehal Wadhera,N Wadhera,420.0,30.0,INR,0.756
+2025,Punjab Kings,Harpreet Brar,Harpreet Brar,Harpreet Brar,150.0,30.0,INR,0.511
+2025,Mumbai Indians,Naman Dhir,Naman Dhir,Naman Dhir,525.0,30.0,INR,0.789
+2025,Gujarat Titans,Mahipal Lomror,Mahipal Lomror,MK Lomror,170.0,30.0,INR,0.533
+2025,Delhi Capitals,Sameer Rizvi,Sameer Rizvi,Sameer Rizvi,95.0,30.0,INR,0.411
+2025,Lucknow Super Giants,Abdul Samad,Abdul Samad,Abdul Samad,420.0,30.0,INR,0.756
+2025,Chennai Super Kings,Vijay Shankar,Vijay Shankar,V Shankar,120.0,30.0,INR,0.456
+2025,Delhi Capitals,Ashutosh Sharma,Ashutosh Sharma (cricketer),Ashutosh Sharma,380.0,30.0,INR,0.728
+2025,Gujarat Titans,Nishant Sindhu,Nishant Sindhu,N Sindhu,30.0,30.0,INR,0.25
+2025,Lucknow Super Giants,Aryan Juyal,Aryan Juyal,,30.0,30.0,INR,0.25
+2025,Gujarat Titans,Kumar Kushagra,Kumar Kushagra,Kumar Kushagra,65.0,30.0,INR,0.311
+2025,Mumbai Indians,Robin Minz,Robin Minz,R Minz,65.0,30.0,INR,0.311
+2025,Gujarat Titans,Anuj Rawat,Anuj Rawat,Anuj Rawat,30.0,30.0,INR,0.25
+2025,Kolkata Knight Riders,Luvnith Sisodia,Luvnith Sisodia,,30.0,30.0,INR,0.25
+2025,Punjab Kings,Vishnu Vinod,Vishnu Vinod,Vishnu Vinod,95.0,30.0,INR,0.411
+2025,Kolkata Knight Riders,Vaibhav Arora,Vaibhav Arora,VG Arora,180.0,30.0,INR,0.544
+2025,Royal Challengers Bengaluru,Rasikh Salam Dar,Rasikh Salam,Rasikh Salam,600.0,30.0,INR,0.8
+2025,Rajasthan Royals,Akash Madhwal,Akash Madhwal,Akash Madhwal,120.0,30.0,INR,0.456
+2025,Delhi Capitals,Mohit Sharma,Mohit Sharma,MM Sharma,220.0,50.0,INR,0.611
+2025,Sunrisers Hyderabad,Simarjeet Singh,Simarjeet Singh,Simarjeet Singh,150.0,30.0,INR,0.511
+2025,Punjab Kings,Yash Thakur,Yash Thakur,Yash Thakur,160.0,30.0,INR,0.522
+2025,Punjab Kings,Vijaykumar Vyshak,Vijaykumar Vyshak,Vijaykumar Vyshak,180.0,30.0,INR,0.544
+2025,Chennai Super Kings,Shreyas Gopal,Shreyas Gopal,S Gopal,30.0,30.0,INR,0.25
+2025,Kolkata Knight Riders,Mayank Markande,Mayank Markande,M Markande,30.0,30.0,INR,0.25
+2025,Royal Challengers Bengaluru,Suyash Sharma,Suyash Sharma,Suyash Sharma,260.0,30.0,INR,0.661
+2025,Mumbai Indians,Karn Sharma,Karn Sharma,KV Sharma,50.0,50.0,INR,0.294
+2025,Rajasthan Royals,Kumar Kartikeya,Kumar Kartikeya,K Kartikeya,30.0,30.0,INR,0.25
+2025,Gujarat Titans,Manav Suthar,Manav Suthar,MJ Suthar,30.0,30.0,INR,0.25
+2025,Delhi Capitals,Faf du Plessis,Faf du Plessis,F du Plessis,200.0,200.0,INR,0.6
+2025,Gujarat Titans,Glenn Phillips,Glenn Phillips (cricketer),GD Phillips,200.0,200.0,INR,0.6
+2025,Kolkata Knight Riders,Rovman Powell,Rovman Powell,R Powell,150.0,150.0,INR,0.511
+2025,Kolkata Knight Riders,Ajinkya Rahane,Ajinkya Rahane,AM Rahane,150.0,150.0,INR,0.511
+2025,Chennai Super Kings,Sam Curran,Sam Curran,SM Curran,240.0,200.0,INR,0.639
+2025,Punjab Kings,Marco Jansen,Marco Jansen,M Jansen,700.0,125.0,INR,0.828
+2025,Royal Challengers Bengaluru,Krunal Pandya,Krunal Pandya,KH Pandya,575.0,200.0,INR,0.794
+2025,Rajasthan Royals,Nitish Rana,Nitish Rana,N Rana,420.0,150.0,INR,0.756
+2025,Gujarat Titans,Washington Sundar,Washington Sundar,Washington Sundar,320.0,200.0,INR,0.694
+2025,Delhi Capitals,Donovan Ferreira,Donovan Ferreira,D Ferreira,75.0,75.0,INR,0.383
+2025,Punjab Kings,Josh Inglis,Josh Inglis,JP Inglis,260.0,200.0,INR,0.661
+2025,Mumbai Indians,Ryan Rickelton,Ryan Rickelton,RD Rickelton,100.0,100.0,INR,0.433
+2025,Mumbai Indians,Deepak Chahar,Deepak Chahar,DL Chahar,925.0,200.0,INR,0.867
+2025,Gujarat Titans,Gerald Coetzee,Gerald Coetzee,G Coetzee,240.0,125.0,INR,0.639
+2025,Lucknow Super Giants,Akash Deep,Akash Deep,Akash Deep,800.0,100.0,INR,0.85
+2025,Rajasthan Royals,Tushar Deshpande,Tushar Deshpande,TU Deshpande,650.0,100.0,INR,0.822
+2025,Punjab Kings,Lockie Ferguson,Lockie Ferguson,LH Ferguson,200.0,200.0,INR,0.6
+2025,Royal Challengers Bengaluru,Bhuvneshwar Kumar,Bhuvneshwar Kumar,B Kumar,1075.0,200.0,INR,0.911
+2025,Delhi Capitals,Mukesh Kumar,Mukesh Kumar (cricketer),Mukesh Kumar,800.0,200.0,INR,0.85
+2025,Mumbai Indians,Allah Ghazanfar,Allah Ghazanfar,AM Ghazanfar,480.0,75.0,INR,0.772
+2025,Royal Challengers Bengaluru,Swastik Chikara,Royal Challengers Bengaluru,,30.0,30.0,INR,0.25
+2025,Rajasthan Royals,Shubham Dubey,Shubham Dubey,SB Dubey,80.0,30.0,INR,0.4
+2025,Chennai Super Kings,Shaik Rasheed,Shaik Rasheed,SK Rasheed,30.0,30.0,INR,0.25
+2025,Lucknow Super Giants,Himmat Singh,Himmat Singh (cricketer),Himmat Singh,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Anshul Kamboj,Anshul Kamboj,A Kamboj,340.0,30.0,INR,0.711
+2025,Gujarat Titans,Arshad Khan,Arshad Khan (Indian cricketer),Arshad Khan (2),130.0,30.0,INR,0.472
+2025,Delhi Capitals,Darshan Nalkande,Darshan Nalkande,DG Nalkande,30.0,30.0,INR,0.25
+2025,Kolkata Knight Riders,Anukul Roy,Anukul Roy,AS Roy,40.0,30.0,INR,0.272
+2025,Royal Challengers Bengaluru,Swapnil Singh,Swapnil Singh,Swapnil Singh,50.0,30.0,INR,0.294
+2025,Chennai Super Kings,Vansh Bedi,Vansh Bedi (page does not exist),,55.0,30.0,INR,0.3
+2025,Rajasthan Royals,Kunal Rathore,Kunal Rathore (page does not exist),,30.0,30.0,INR,0.25
+2025,Gujarat Titans,Gurnoor Brar,Gurnoor Brar,Gurnoor Brar,130.0,30.0,INR,0.472
+2025,Chennai Super Kings,Mukesh Choudhary,Mukesh Choudhary,Mukesh Choudhary,30.0,30.0,INR,0.25
+2025,Mumbai Indians,Arjun Tendulkar,Arjun Tendulkar,Arjun Tendulkar,30.0,30.0,INR,0.25
+2025,Sunrisers Hyderabad,Zeeshan Ansari,Zeeshan Ansari,Zeeshan Ansari,40.0,30.0,INR,0.272
+2025,Lucknow Super Giants,Manimaran Siddharth,Manimaran Siddharth,M Siddharth,75.0,30.0,INR,0.383
+2025,Lucknow Super Giants,Digvesh Singh,Digvesh Rathi,,30.0,30.0,INR,0.25
+2025,Kolkata Knight Riders,Manish Pandey,Manish Pandey,MK Pandey,75.0,75.0,INR,0.383
+2025,Gujarat Titans,Sherfane Rutherford,Sherfane Rutherford,SE Rutherford,260.0,150.0,INR,0.661
+2025,Lucknow Super Giants,Shahbaz Ahmed,Shahbaz Ahmed (cricketer),Shahbaz Ahmed,240.0,100.0,INR,0.639
+2025,Royal Challengers Bengaluru,Tim David,Tim David,TH David,300.0,200.0,INR,0.678
+2025,Chennai Super Kings,Deepak Hooda,Deepak Hooda,DJ Hooda,170.0,75.0,INR,0.533
+2025,Mumbai Indians,Will Jacks,Will Jacks,WG Jacks,525.0,200.0,INR,0.789
+2025,Punjab Kings,Azmatullah Omarzai,Azmatullah Omarzai,Azmatullah Omarzai,240.0,150.0,INR,0.639
+2025,Gujarat Titans,Sai Kishore,Sai Kishore,R Sai Kishore,200.0,75.0,INR,0.6
+2025,Royal Challengers Bengaluru,Romario Shepherd,Romario Shepherd,R Shepherd,150.0,150.0,INR,0.511
+2025,Kolkata Knight Riders,Spencer Johnson,Spencer Johnson (cricketer),SH Johnson,280.0,200.0,INR,0.667
+2025,Kolkata Knight Riders,Umran Malik,Umran Malik,Umran Malik,75.0,75.0,INR,0.383
+2025,Gujarat Titans,Ishant Sharma,Ishant Sharma,I Sharma,75.0,75.0,INR,0.383
+2025,Royal Challengers Bengaluru,Nuwan Thushara,Nuwan Thushara,N Thushara,160.0,75.0,INR,0.522
+2025,Sunrisers Hyderabad,Jaydev Unadkat,Jaydev Unadkat,JD Unadkat,100.0,100.0,INR,0.433
+2025,Sunrisers Hyderabad,Sachin Baby,Sachin Baby,Sachin Baby,30.0,30.0,INR,0.25
+2025,Punjab Kings,Harnoor Singh,India national under-19 cricket team,,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Andre Siddarth,Andre Siddarth (page does not exist),,30.0,30.0,INR,0.25
+2025,Rajasthan Royals,Yudhvir Singh,Yudhvir Singh (cricketer),Yudhvir Singh,35.0,30.0,INR,0.256
+2025,Lucknow Super Giants,Rajvardhan Hangargekar,Rajvardhan Hangargekar,RS Hangargekar,30.0,30.0,INR,0.25
+2025,Lucknow Super Giants,Arshin Kulkarni,List of Maharashtra cricketers,,30.0,30.0,INR,0.25
+2025,Mumbai Indians,Ashwani Kumar,Ashwani Kumar (cricketer),Ashwani Kumar,30.0,30.0,INR,0.25
+2025,Lucknow Super Giants,Akash Singh,"Akash Singh (cricketer, born 2002)",Akash Singh,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Gurjapneet Singh,Gurjapneet Singh,Gurjapneet Singh,220.0,30.0,INR,0.611
+2025,Lucknow Super Giants,Matthew Breetzke,Matthew Breetzke,MP Breetzke,75.0,,INR,0.383
+2025,Mumbai Indians,Mitchell Santner,Mitchell Santner,MJ Santner,200.0,200.0,INR,0.6
+2025,Gujarat Titans,Jayant Yadav,Jayant Yadav,J Yadav,75.0,75.0,INR,0.383
+2025,Rajasthan Royals,Fazalhaq Farooqi,Fazalhaq Farooqi,Fazalhaq Farooqi,200.0,200.0,INR,0.6
+2025,Rajasthan Royals,Kwena Maphaka,Kwena Maphaka,KT Maphaka,150.0,75.0,INR,0.511
+2025,Punjab Kings,Kuldeep Sen,Kuldeep Sen,KR Sen,80.0,75.0,INR,0.4
+2025,Mumbai Indians,Reece Topley,Reece Topley,RJW Topley,75.0,75.0,INR,0.383
+2025,Mumbai Indians,Lizaad Williams,Lizaad Williams,LB Williams,75.0,75.0,INR,0.383
+2025,Punjab Kings,Priyansh Arya,Priyansh Arya,Priyansh Arya,380.0,30.0,INR,0.728
+2025,Royal Challengers Bengaluru,Manoj Bhandage,Manoj Bhandage,MS Bhandage,30.0,30.0,INR,0.25
+2025,Punjab Kings,Praveen Dubey,Praveen Dubey,P Dubey,30.0,30.0,INR,0.25
+2025,Delhi Capitals,Ajay Mandal,Ajay Mandal,,30.0,30.0,INR,0.25
+2025,Delhi Capitals,Vipraj Nigam,Vipraj Nigam,,50.0,30.0,INR,0.294
+2025,Mumbai Indians,Krishnan Shrijith,Krishnan Shrijith,,30.0,30.0,INR,0.25
+2025,Royal Challengers Bengaluru,Mohit Rathee,Mohit Rathee,Mohit Rathee,30.0,30.0,INR,0.25
+2025,Royal Challengers Bengaluru,Jacob Bethell,Jacob Bethell,JG Bethell,260.0,125.0,INR,0.661
+2025,Sunrisers Hyderabad,Brydon Carse,Brydon Carse,,100.0,100.0,INR,0.433
+2025,Punjab Kings,Aaron Hardie,Aaron Hardie,,125.0,125.0,INR,0.461
+2025,Sunrisers Hyderabad,Kamindu Mendis,Kamindu Mendis,PHKD Mendis,75.0,75.0,INR,0.383
+2025,Delhi Capitals,Dushmantha Chameera,Dushmantha Chameera,PVD Chameera,75.0,75.0,INR,0.383
+2025,Chennai Super Kings,Nathan Ellis,Nathan Ellis,NT Ellis,200.0,100.0,INR,0.6
+2025,Lucknow Super Giants,Shamar Joseph,Shamar Joseph,S Joseph,75.0,75.0,INR,0.383
+2025,Sunrisers Hyderabad,Aniket Verma,Aniket Verma,Aniket Verma,30.0,30.0,INR,0.25
+2025,Mumbai Indians,Raj Angad Bawa,Raj Angad Bawa,RA Bawa,30.0,30.0,INR,0.25
+2025,Punjab Kings,Musheer Khan,Musheer Khan,Musheer Khan,30.0,30.0,INR,0.25
+2025,Delhi Capitals,Manvanth Kumar L,Manvanth Kumar L (page does not exist),,30.0,30.0,INR,0.25
+2025,Punjab Kings,Suryansh Shedge,Suryansh Shedge,Suryansh Shedge,30.0,30.0,INR,0.25
+2025,Gujarat Titans,Kulwant Khejroliya,Kulwant Khejroliya,K Khejroliya,30.0,30.0,INR,0.25
+2025,Lucknow Super Giants,Prince Yadav,Prince Yadav,Prince Yadav,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Jamie Overton,Jamie Overton,J Overton,150.0,150.0,INR,0.511
+2025,Punjab Kings,Xavier Bartlett,Xavier Bartlett,XC Bartlett,80.0,75.0,INR,0.4
+2025,Royal Challengers Bengaluru,Lungi Ngidi,Lungi Ngidi,L Ngidi,100.0,30.0,INR,0.433
+2025,Lucknow Super Giants,Yuvraj Chaudhary,Yuvraj Chaudhary,,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Kamlesh Nagarkoti,Kamlesh Nagarkoti,KL Nagarkoti,30.0,30.0,INR,0.25
+2025,Royal Challengers Bengaluru,Abhinandan Singh,Royal Challengers Bengaluru,Abhinandan Singh,30.0,30.0,INR,0.25
+2025,Gujarat Titans,Karim Janat,Karim Janat,Karim Janat,75.0,30.0,INR,0.383
+2025,Punjab Kings,Pyla Avinash,Pyla Avinash (page does not exist),,30.0,30.0,INR,0.25
+2025,Chennai Super Kings,Ramakrishna Ghosh,Ramakrishna Ghosh,,30.0,30.0,INR,0.25
+2025,Mumbai Indians,Bevon Jacobs,Bevon Jacobs,,30.0,30.0,INR,0.25
+2025,Rajasthan Royals,Ashok Sharma,List of India Twenty20 International cricketers,Ashok Sharma,30.0,30.0,INR,0.25
+2025,Rajasthan Royals,Vaibhav Sooryavanshi,Vaibhav Sooryavanshi,V Suryavanshi,110.0,30.0,INR,0.439
+2025,Sunrisers Hyderabad,Eshan Malinga,Eshan Malinga,E Malinga,120.0,30.0,INR,0.456
+2025,Delhi Capitals,Tripurana Vijay,List of Andhra Pradesh cricketers,T Vijay,30.0,30.0,INR,0.25
+2025,Delhi Capitals,Madhav Tiwari,Madhav Tiwari (page does not exist),M Tiwari,40.0,30.0,INR,0.272
+2025,Mumbai Indians,Vignesh Puthur,Vignesh Puthur,V Puthur,30.0,30.0,INR,0.25
+2026,Kolkata Knight Riders,Cameron Green,Cameron Green,C Green,2520.0,200.0,INR,1.0
+2026,Chennai Super Kings,Sarfaraz Khan,Sarfaraz Khan (cricketer),SN Khan,75.0,75.0,INR,0.455
+2026,Delhi Capitals,David Miller,David Miller (South African cricketer),DA Miller,200.0,200.0,INR,0.727
+2026,Delhi Capitals,Prithvi Shaw,Prithvi Shaw,PP Shaw,75.0,75.0,INR,0.455
+2026,Lucknow Super Giants,Wanindu Hasaranga,Wanindu Hasaranga,PWH de Silva,200.0,200.0,INR,0.727
+2026,Royal Challengers Bengaluru,Venkatesh Iyer,Venkatesh Iyer,VR Iyer,700.0,200.0,INR,0.883
+2026,Sunrisers Hyderabad,Liam Livingstone,Liam Livingstone,LS Livingstone,1300.0,200.0,INR,0.948
+2026,Kolkata Knight Riders,Rachin Ravindra,Rachin Ravindra,R Ravindra,200.0,200.0,INR,0.727
+2026,Kolkata Knight Riders,Finn Allen,Finn Allen,FH Allen,200.0,200.0,INR,0.727
+2026,Mumbai Indians,Quinton de Kock,Quinton de Kock,Q de Kock,100.0,100.0,INR,0.532
+2026,Delhi Capitals,Ben Duckett,Ben Duckett,,200.0,200.0,INR,0.727
+2026,Kolkata Knight Riders,Akash Deep,Akash Deep,Akash Deep,100.0,100.0,INR,0.532
+2026,Royal Challengers Bengaluru,Jacob Duffy,Jacob Duffy,JA Duffy,200.0,200.0,INR,0.727
+2026,Chennai Super Kings,Matt Henry,Matt Henry (cricketer),MJ Henry,200.0,200.0,INR,0.727
+2026,Sunrisers Hyderabad,Shivam Mavi,Shivam Mavi,Shivam Mavi,75.0,75.0,INR,0.455
+2026,Lucknow Super Giants,Anrich Nortje,Anrich Nortje,A Nortje,200.0,200.0,INR,0.727
+2026,Kolkata Knight Riders,Matheesha Pathirana,Matheesha Pathirana,M Pathirana,1800.0,200.0,INR,0.987
+2026,Rajasthan Royals,Ravi Bishnoi,Ravi Bishnoi,Ravi Bishnoi,720.0,200.0,INR,0.896
+2026,Chennai Super Kings,Rahul Chahar,Rahul Chahar,RD Chahar,520.0,100.0,INR,0.857
+2026,Chennai Super Kings,Akeal Hosein,Akeal Hosein,AJ Hosein,200.0,200.0,INR,0.727
+2026,Delhi Capitals,Auqib Nabi,Auqib Nabi,Auqib Nabi,840.0,30.0,INR,0.909
+2026,Sunrisers Hyderabad,Shivang Kumar,Shivang Kumar (page does not exist),Shivang Kumar,30.0,30.0,INR,0.338
+2026,Chennai Super Kings,Prashant Veer,Prashant Veer,PR Veer,1420.0,30.0,INR,0.974
+2026,Lucknow Super Giants,Mukul Choudhary,Mukul Choudhary,,260.0,30.0,INR,0.766
+2026,Chennai Super Kings,Kartik Sharma,Kartik Sharma,Kartik Sharma,1420.0,30.0,INR,0.974
+2026,Kolkata Knight Riders,Tejasvi Singh,Tejasvi Singh Dahiya,,300.0,30.0,INR,0.805
+2026,Rajasthan Royals,Sushant Mishra,Sushant Mishra,SS Mishra,90.0,30.0,INR,0.481
+2026,Gujarat Titans,Ashok Sharma,List of India Twenty20 International cricketers,Ashok Sharma,90.0,30.0,INR,0.481
+2026,Lucknow Super Giants,Naman Tiwari,Naman Tiwari (page does not exist),,100.0,30.0,INR,0.532
+2026,Kolkata Knight Riders,Kartik Tyagi,Kartik Tyagi,Kartik Tyagi,30.0,30.0,INR,0.338
+2026,Rajasthan Royals,Yash Raj Punja,Yash Raj Punja (page does not exist),Yash Raj Punja,30.0,30.0,INR,0.338
+2026,Rajasthan Royals,Vignesh Puthur,Vignesh Puthur,V Puthur,30.0,30.0,INR,0.338
+2026,Kolkata Knight Riders,Prashant Solanki,Prashant Solanki,PH Solanki,30.0,30.0,INR,0.338
+2026,Delhi Capitals,Pathum Nissanka,Pathum Nissanka,P Nissanka,400.0,75.0,INR,0.818
+2026,Kolkata Knight Riders,Rahul Tripathi,Rahul Tripathi,RA Tripathi,75.0,75.0,INR,0.455
+2026,Punjab Kings,Ben Dwarshuis,Ben Dwarshuis,BJ Dwarshuis,440.0,100.0,INR,0.831
+2026,Chennai Super Kings,Zak Foulkes,Zak Foulkes,,75.0,75.0,INR,0.455
+2026,Gujarat Titans,Jason Holder,Jason Holder,JO Holder,700.0,200.0,INR,0.883
+2026,Chennai Super Kings,Matthew Short,Matthew Short,MW Short,150.0,150.0,INR,0.571
+2026,Gujarat Titans,Tom Banton,Tom Banton,T Banton,200.0,200.0,INR,0.727
+2026,Royal Challengers Bengaluru,Jordan Cox,Jordan Cox (cricketer),,75.0,75.0,INR,0.455
+2026,Lucknow Super Giants,Josh Inglis,Josh Inglis,JP Inglis,860.0,200.0,INR,0.922
+2026,Kolkata Knight Riders,Tim Seifert,Tim Seifert,TL Seifert,150.0,150.0,INR,0.571
+2026,Delhi Capitals,Kyle Jamieson,Kyle Jamieson,KA Jamieson,200.0,200.0,INR,0.727
+2026,Rajasthan Royals,Adam Milne,Adam Milne,AF Milne,240.0,200.0,INR,0.753
+2026,Delhi Capitals,Lungi Ngidi,Lungi Ngidi,L Ngidi,200.0,200.0,INR,0.727
+2026,Kolkata Knight Riders,Mustafizur Rahman,Mustafizur Rahman,Mustafizur Rahman,920.0,200.0,INR,0.935
+2026,Rajasthan Royals,Kuldeep Sen,Kuldeep Sen,KR Sen,75.0,75.0,INR,0.455
+2026,Mumbai Indians,Danish Malewar,Danish Malewar,,30.0,30.0,INR,0.338
+2026,Rajasthan Royals,Aman Rao,"Aman Rao (cricketer, born 2004) (page does not exist)",,30.0,30.0,INR,0.338
+2026,Lucknow Super Giants,Akshat Raghuwanshi,Akshat Raghuwanshi,Akshat Raghuwanshi,220.0,30.0,INR,0.74
+2026,Royal Challengers Bengaluru,Satvik Deswal,Satvik Deswal (page does not exist),,30.0,30.0,INR,0.338
+2026,Chennai Super Kings,Aman Khan,Aman Hakim Khan,Aman Hakim Khan,40.0,30.0,INR,0.351
+2026,Royal Challengers Bengaluru,Vicky Ostwal,India national under-19 cricket team,,30.0,30.0,INR,0.338
+2026,Mumbai Indians,Mayank Rawat,Mayank Rawat (page does not exist),Mayank Rawat,30.0,30.0,INR,0.338
+2026,Royal Challengers Bengaluru,Mangesh Yadav,Mangesh Yadav (page does not exist),,520.0,30.0,INR,0.857
+2026,Sunrisers Hyderabad,Salil Arora,Salil Arora (page does not exist),Salil Arora,150.0,30.0,INR,0.571
+2026,Rajasthan Royals,Ravi Singh,"Ravi Singh (cricketer, born 2001) (page does not exist)",Ravi Singh,95.0,30.0,INR,0.494
+2026,Sunrisers Hyderabad,Sakib Hussain,Sakib Hussain,Sakib Hussain,30.0,30.0,INR,0.338
+2026,Mumbai Indians,Mohammad Izhar,Mohammad Izhar (page does not exist),,30.0,30.0,INR,0.338
+2026,Sunrisers Hyderabad,Onkar Tarmale,Onkar Tarmale (page does not exist),,30.0,30.0,INR,0.338
+2026,Gujarat Titans,Prithvi Raj,Prithvi Raj (cricketer),Y Prithvi Raj,30.0,30.0,INR,0.338
+2026,Punjab Kings,Praveen Dubey,Praveen Dubey,P Dubey,30.0,30.0,INR,0.338
+2026,Punjab Kings,Cooper Connolly,Cooper Connolly,C Connolly,300.0,200.0,INR,0.805
+2026,Gujarat Titans,Luke Wood,Luke Wood (cricketer),L Wood,75.0,75.0,INR,0.455
+2026,Delhi Capitals,Sahil Parekh,Sahil Parekh (cricketer) (page does not exist),,30.0,30.0,INR,0.338
+2026,Sunrisers Hyderabad,Amit Kumar,"Amit Kumar (cricketer, born 2002) (page does not exist)",,30.0,30.0,INR,0.338
+2026,Punjab Kings,Vishal Nishad,Vishal Nishad (page does not exist),,30.0,30.0,INR,0.338
+2026,Mumbai Indians,Atharva Ankolekar,Atharva Ankolekar,,30.0,30.0,INR,0.338
+2026,Sunrisers Hyderabad,Praful Hinge,Praful Hinge,PP Hinge,30.0,30.0,INR,0.338
+2026,Sunrisers Hyderabad,Krains Fuletra,Krains Fuletra (page does not exist),,30.0,30.0,INR,0.338
+2026,Royal Challengers Bengaluru,Vihaan Malhotra,Vihaan Malhotra,,30.0,30.0,INR,0.338
+2026,Kolkata Knight Riders,Sarthak Ranjan,Sarthak Ranjan,,30.0,30.0,INR,0.338
+2026,Rajasthan Royals,Brijesh Sharma,Brijesh Sharma (page does not exist),Brijesh Sharma,30.0,30.0,INR,0.338
+2026,Royal Challengers Bengaluru,Kanishk Chouhan,Kanishk Chouhan (page does not exist),,30.0,30.0,INR,0.338
+2026,Kolkata Knight Riders,Daksh Kamra,Daksh Kamra (page does not exist),,30.0,30.0,INR,0.338
+2026,Sunrisers Hyderabad,Jack Edwards,"Jack Edwards (cricketer, born 2000)",,300.0,50.0,INR,0.805

@@ -1,0 +1,165 @@
+# Cricada
+
+IPL squad analysis: who played with whom, how age relates to performance, how complete each XI was across the roles a
+T20 side needs, and whether auctions filled the gaps.
+
+Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnjs). `index.html#csk` opens on a team.
+The page has four parts: a player network per franchise, a league-wide age chart, a team-by-season completeness grid,
+and an auction view for any team and auction.
+
+## Questions
+
+1. **Which ages do players do best at?** Age chart: one dot per player-season, median and middle half by age.
+2. **How complete was each XI?** Every XI is checked against 14 role slots (below). Coverage = slots filled, quality =
+   how good the slot holders were.
+3. **Can individual performances carry a squad with gaps?** Compare quality and star power (best three players) as
+   predictors of win %.
+4. **Did auctions fill the gaps?** Link each sale to the buying team's gaps from the season before, then check who
+   played and held those slots afterwards.
+
+## Findings so far
+
+- Quality of the slot holders tracks win % (r about 0.60, 0.55 to 0.62 under every threshold variant). The best three
+  players alone give r about 0.42 and add almost nothing once quality is known. Slots filled gives r about 0.31; most
+  XIs fill most slots (mean coverage 0.92), so it has little room to vary.
+- Blank sixth bowlers went from 9% of XIs before 2023 to 24% since, in line with the impact-player rule.
+- 53% of buys had an earlier IPL role. 13% of those had a role in one of the team's gap slots, against 11% when the
+  same buys are compared with a random other team's gaps in that auction (95% range 9 to 13%). Teams buy for their
+  gaps only a little more often than chance would give.
+- 80% of gaps at least halve the next season, and it makes no difference whether the team bought a player with that
+  role (79%) or not (81%). Most gaps close on their own (regression to the mean, existing players moving roles).
+- Buys hold a gap slot in 16% of its matches after a regular auction and 71% after a mega auction.
+- Price rank tracks the buy's best earlier role score only weakly (r = 0.20). 97% of the top 10% most expensive buys
+  played that season, against 52% of the cheapest half. Buys with no IPL record are 47% of buys and 24% of spend.
+
+All of this is descriptive. Completeness uses same-season performance, so it describes the team that played rather
+than predicting one.
+
+## Open questions
+
+- Does a gap that stays open cost wins, after allowing for quality elsewhere in the XI?
+- Retentions, trades and injury replacements are missing from the auction data; adding them would show the full set
+  of ways teams fill a gap.
+- Which roles are cheapest to fill per unit of quality at auction?
+- Extend to other T20 leagues on Cricsheet (BBL, PSL, CPL, SA20) with the same scripts.
+
+Open `dashboard/index.html` (data embedded; needs internet only for D3 from cdnjs). `index.html#csk` opens on a team.
+
+## Data
+
+| What | Source | Notes |
+|---|---|---|
+| Matches, XIs, ball-by-ball | [Cricsheet](https://cricsheet.org/downloads/) `ipl_json.zip` | 1,243 IPL matches, 2008 to 2026-05-24 |
+| Player IDs | Cricsheet `register/people.csv` | maps each player to an ESPNcricinfo ID |
+| Nationality | Cricsheet men's T20I/ODI/Test zips | side with most internationals; composite XIs ignored |
+| Birth dates, full names | Wikidata SPARQL on ESPNcricinfo ID (P2697) | cached in `data/wikidata_cache.json` |
+| Bowling style, listed role | Wikipedia cricketer infoboxes | `data/wiki_roles.csv` |
+| Auction sales and prices | Wikipedia "List of YYYY Indian Premier League personnel changes" | 2009 to 2026; no page for 2008 |
+
+ESPNcricinfo blocks automated access (Akamai 403), so it is not scraped.
+
+Nationality fallbacks, in order: international caps for a Full Member; Wikidata citizenship if the caps are for an
+associate (Sohal and Theron later played for the USA) or if the player is uncapped; India if uncapped and Wikidata has
+nothing (every such case checked was an Indian domestic player). **Cricsheet has no Afghanistan matches**, so Afghans
+come from Wikidata.
+
+`data/overrides.csv` holds hand fixes (`cricsheet_name,dob,name,country`; blank keeps the source value, dob `unknown`
+drops a known-wrong date). Wikidata had wrong countries (Russell, Narine, Gayle as Australia) and wrong birth dates
+(Deepak Chahar as 1972). 36 players (mostly recent domestic ones) have no birth date and are left out of the age chart.
+
+## Build
+
+Raw Cricsheet files (about 1.4 GB unzipped) are not in the repo; fetch them first. Wikipedia and Wikidata replies are
+cached in `data/raw/wiki_*.json`, `data/raw/wiki_auction/` and `data/wikidata_cache.json`, so a rebuild makes few
+requests. Built outputs in `data/` are committed.
+
+```bash
+sh scripts/get_cricsheet.sh               # -> data/raw/ipl/, data/raw/intl/, data/raw/people.csv
+python3 -I scripts/build_nationality.py   # -> data/nationality.csv
+python3 -I scripts/build_ipl.py           # -> data/ipl.json (queries Wikidata for uncached players)
+python3 -I scripts/fetch_wikipedia.py     # -> data/wiki_roles.csv (bowling style, listed role; cached)
+python3 -I scripts/build_roles.py         # -> data/roles.json, xi_slots.csv, team_seasons.csv, completeness.json
+python3 -I scripts/analyse_completeness.py   # prints win % against coverage, quality and star power
+python3 -I scripts/sensitivity_roles.py      # same, with each role threshold varied
+python3 -I scripts/fetch_auctions.py      # -> data/raw/wiki_auction/YYYY.html (cached)
+python3 -I scripts/parse_auctions.py --resolve   # -> data/auctions.csv (--resolve follows Wikipedia redirects; cached)
+python3 -I scripts/build_auctions.py      # -> data/auction_buys.csv, auction_gaps.csv, auctions.json
+python3 -I scripts/analyse_auctions.py    # prints targeting, gap closure and price results
+python3 -I scripts/render.py              # -> dashboard/index.html
+```
+
+Python 3 with `scipy` and `beautifulsoup4` + `lxml`.
+
+`build_ipl.py` prints players with no birth date and uncapped players not marked India; check those after a data refresh.
+
+## Franchises
+
+Renames are merged: Delhi Daredevils/Capitals, Kings XI Punjab/Punjab Kings, Royal Challengers Bangalore/Bengaluru,
+Rising Pune Supergiants/Supergiant. Deccan Chargers and Sunrisers Hyderabad are kept apart (different owners).
+Former teams: Deccan Chargers, Pune Warriors, Kochi Tuskers Kerala, Rising Pune Supergiant, Gujarat Lions.
+
+## Definitions
+
+- Stats count only games played for that franchise. Season = calendar year of the match.
+- Edge weight = games both players were in the match squad. From 2023 Cricsheet lists 12 per side, so the impact player counts.
+- Runs conceded include wides and no-balls, not byes or leg byes. Bowler wickets exclude run outs and retirements.
+- Network and table: rate stats need 60 balls faced or 120 balls bowled across the selected seasons.
+- Age chart: one dot per player, season and team. Batting stats (runs and sixes included) need 50 balls faced in that
+  season and bowling stats (wickets included) 72 balls bowled, so the medians compare batters with batters.
+  The line is the median for each whole year of age with at least 15 player-seasons; the band is the middle half.
+- Role is inferred per window: bowler = at least 1.5 overs a game; batter = 8+ balls a game or 15+ runs an innings.
+- Impact score = runs + 20 per wicket.
+
+## Roles and squad completeness
+
+Roles are tagged per player, season and franchise from what the player did that season. Thresholds live in
+`RULES` at the top of `scripts/build_roles.py`.
+
+| Role | Needs (that season) | Quality components (z against league holders of the role) |
+|---|---|---|
+| Opener | 3+ innings at 1–2 and half their innings there, 30+ powerplay balls | runs per innings as opener, powerplay strike rate |
+| Top order | 60+ balls; 3+ innings at 3–4 and 40% of innings there | runs per innings, strike rate |
+| Middle order | 60+ balls; 3+ innings at 4–6 and 40% there | runs per innings, strike rate |
+| (floater) | 60+ balls, 4+ innings, no band reached: top order if average position ≤ 4.5, else middle order (≤ 7) | as above |
+| Finisher | 40+ balls; 3+ innings at 5–7 and 40% there; 20+ death balls making 40% of balls faced | death strike rate, runs per innings |
+| Powerplay / Middle-overs / Death bowler | 36+ balls in the phase and one ball a match per over in it (6, 9, 5) | phase economy, phase wickets per over |
+| Spinner | Wikipedia style is spin, 48+ balls, 12 a match | economy, wickets per over |
+| Wicketkeeper | Wikipedia role says keeper, or a stumping that season | the keeper's best batting score |
+| Sixth bowler | holds a batting role and bowls 36+ balls, 6 a match | mean of batting score and economy z |
+
+Phases: powerplay overs 1–6, middle 7–15, death 16–20. Each z is shrunk by n/(n+60) balls. Bowling style comes from
+Wikipedia infoboxes (`data/bowl_type_overrides.csv` fills a few blanks); 94 players have no known style, few of whom bowl.
+
+Each XI is matched to 14 slots. Batting (Opener ×2, Top order, Middle order, Finisher) is an optimal one-to-one
+assignment. Bowling has two seats per phase (powerplay, middle, death), one seat per bowler per phase, so a bowler who
+covers the powerplay and the death (Bumrah, Malinga) fills both. Wicketkeeper, Spinner and Sixth bowler overlap the
+rest. A slot is filled at z ≥ −0.75, weak below that, blank if nobody in the XI holds the role (scored −1.5).
+Coverage = filled/14, quality = mean slot z. Star power = mean of the team's three best player-season role scores.
+
+`scripts/sensitivity_roles.py` varies each threshold. Across all variants, quality tracks win % at r 0.55–0.62 and the
+best three players add little once quality is in. These use the same season's performances, so they describe the
+team that played; a predictive version (for judging auctions) should score players on their earlier seasons.
+
+## Auctions
+
+`parse_auctions.py` reads each year's sold-player tables (merged cells expanded, columns found by name) and links
+players by Wikipedia page to ESPNcricinfo ID to Cricsheet name, with a name match as fallback. It finds 1,556 sales,
+matching published yearly totals (for example 204 in 2022, 182 in 2025). Unmatched buys are mostly players who never
+played an IPL match.
+
+- Prices from 2009 to 2013 were in US dollars and are converted at approximate yearly rupee rates (`USD_INR`).
+  `price_pct` is the price's percentile within that auction, which needs no exchange rate.
+- A **gap** is a slot the team was short in (weak or blank) in at least 25% of last season's matches.
+- A buy's roles come from his most recent earlier IPL season with any franchise, so nothing he did after the auction
+  leaks in. A buy **targets** a gap when one of those roles is a gap slot.
+- Outcomes: matches played for the buyer, share of the team's matches in which he held each slot, and how short the
+  team was in each gap slot afterwards (`filled_by_buys` is divided by seats for two-seat slots).
+- Mega auctions (2011, 2014, 2018, 2022, 2025) are flagged: squads were mostly rebuilt, so last season's gaps say less.
+- The chance baseline in `analyse_auctions.py` scores each team's buys against a random other team's gaps in the same
+  auction.
+- Only sales are included: retentions, trades and replacement signings are not.
+
+## Licences
+
+Cricsheet data is released under the Open Data Commons Attribution License. Wikipedia text is CC BY-SA; Wikidata is
+CC0. Derived tables here keep those terms.
