@@ -48,8 +48,6 @@ than predicting one.
 - Which roles are cheapest to fill per unit of quality at auction?
 - Extend to other T20 leagues on Cricsheet (BBL, PSL, CPL, SA20) with the same scripts.
 
-Open `dashboard/index.html` (data and D3 embedded; works offline). `index.html#csk` opens on a team.
-
 ## Data
 
 | What | Source | Notes |
