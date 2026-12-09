@@ -117,8 +117,11 @@ def main():
         "ZIP_SIZE": size(os.path.getsize(zpath)), "FILES": "".join(blocks),
         "BUILT": datetime.date.today().strftime("%-d %B %Y"),
     }
+    import hashlib
+    ver = {f: hashlib.sha1(open(f"{SRC}/{f}", "rb").read()).hexdigest()[:8] for f in ("site.css", "site.js")}
     for page in ("index.html", "data.html"):
         h = open(f"{SRC}/{page}").read()
+        for f, v in ver.items(): h = h.replace(f'"{f}"', f'"{f}?v={v}"')   # browsers refetch when the file changes
         for k, v in vals.items(): h = h.replace("{{" + k + "}}", str(v))
         assert "{{" not in h, f"unfilled placeholder in {page}"
         assert "—" not in h and "–" not in h, f"em or en dash in {page}"
