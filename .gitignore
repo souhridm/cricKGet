@@ -5,3 +5,4 @@ data/raw/*.zip
 data/raw/ipl/
 data/raw/intl/
 data/raw/people.csv
+/site/

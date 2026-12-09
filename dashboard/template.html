@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CricKGet | IPL knowledge graph</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <script>
 /* Copyright 2010-2023 Mike Bostock
 
@@ -166,6 +167,12 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
     background: repeating-radial-gradient(ellipse closest-side, transparent 0 24px, #78956242 25px 26px);
     mask-image: linear-gradient(to right, transparent, black);
   }
+  .site-nav { display: flex; align-items: center; gap: 18px; max-width: 1352px; margin: 0 auto; padding: 14px 24px 0; font-size: 14px; }
+  .site-nav a { color: var(--ink-2); text-decoration: none; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+  .site-nav .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 750; margin-right: auto; }
+  .hero-mark { position: absolute; right: clamp(20px, 5vw, 64px); top: 50%; transform: translateY(-50%); width: clamp(110px, 16vw, 190px); height: auto; border-radius: 50%; }
+  @media (max-width: 700px) { .hero-mark { display: none; } }
   .eyebrow { margin: 0; color: var(--accent); font: 700 .72rem/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
   h1 { font-size: clamp(3rem, 8vw, 6.3rem); line-height: .9; letter-spacing: -.085em; font-weight: 850; }
   .hero-copy { max-width: 48ch; color: var(--ink-2); font-size: .95rem; margin: 0; }
@@ -246,7 +253,12 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Site">
+  <a class="brand" href="index.html"><img src="assets/mark-256.png" alt="" width="28" height="28">CricKGet</a>
+  <a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="data.html">Data</a>
+</nav>
 <header>
+  <img class="hero-mark" src="assets/mark-256.png" alt="CricKGet logo: a cricket match seen through a circle" width="180" height="180">
   <p class="eyebrow">IPL knowledge graph</p>
   <h1>CricKGet</h1>
   <p class="hero-copy">Follow the connections between IPL teammates and see when they played together.</p>
@@ -1265,10 +1277,21 @@ $("find").onchange = () => {
   search.setCustomValidity("No player with that name in the current team and season range.");
   search.reportValidity();
 };
-addEventListener("hashchange", () => { if (bySlug.has(location.hash.slice(1)) && location.hash.slice(1) !== T.slug) teamChanged.call(null, $("team").value = location.hash.slice(1)); });
+addEventListener("hashchange", () => {
+  const o = parseHash();
+  if (bySlug.has(o.team) && o.team !== T.slug) teamChanged.call(null, $("team").value = o.team);
+  if (o.p) { showTab("net"); focus(o.p); } else if (o.tab) showTab(o.tab);
+});
 $("heatBy").onchange = drawHeat;
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => TAB_DRAW[curTab](), 150); });
-setTeam(location.hash.slice(1) || "kkr");
+// deep links from the landing page: #kkr, #kkr/p=SP%20Narine, #kkr/tab=auc
+function parseHash() {
+  const [team, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const o = {team}; for (const kv of rest) { const i = kv.indexOf("="); if (i > 0) o[kv.slice(0, i)] = kv.slice(i + 1); }
+  return o;
+}
+const HASH = parseHash();
+setTeam(bySlug.has(HASH.team) ? HASH.team : "kkr");
 windowChanged();
 $("replV").textContent = d3.format("+.2f")(COMP.rules.replacement) + " SD";
 drawHeat(); drawCompSide(); drawCompSc();
@@ -1401,7 +1424,8 @@ function showTab(t) {
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); scrollTo({top: 0}); });
 let savedTab = "net"; try { savedTab = localStorage.getItem("crick-tab") || "net"; } catch (e) {}
-showTab(savedTab);
+showTab(HASH.p ? "net" : HASH.tab || savedTab);
+if (HASH.p) { focus(HASH.p); }
 </script>
 </body>
 </html>

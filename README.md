@@ -103,6 +103,20 @@ Renames are merged: Delhi Daredevils/Capitals, Kings XI Punjab/Punjab Kings, Roy
 Rising Pune Supergiants/Supergiant. Deccan Chargers and Sunrisers Hyderabad are kept apart (different owners).
 Former teams: Deccan Chargers, Pune Warriors, Kochi Tuskers Kerala, Rising Pune Supergiant, Gujarat Lions.
 
+## Website
+
+Live at https://souhridm.github.io/cricKGet-site/ (public repo `souhridm/cricKGet-site`, built site only; this repo
+stays private). Pages: home with player and team search (`data/search.json`), the dashboard as `explore.html`, and a
+data page with sources, licences and every download plus a zip.
+
+```bash
+python3 -I scripts/render.py && python3 -I scripts/build_site.py   # -> site/ (gitignored)
+scripts/publish_site.sh                                            # one fresh commit, force-pushed to cricKGet-site
+```
+
+Page sources are in `site_src/` (pages, `site.css`, `site.js`, logo assets). The dashboard takes deep links:
+`explore.html#kkr`, `#kkr/p=SP%20Narine` (open a player), `#kkr/tab=auc` (open a tab).
+
 ## Network view
 
 The page design (dark theme, inspector panel, teammate path finder) started from a hand-edited copy of the dashboard;

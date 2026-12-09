@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CricKGet | The data</title>
+<meta name="description" content="Where CricKGet's IPL data comes from, what each file holds, and how to download it.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+<script>try { const t = localStorage.getItem("crick-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="index.html"><img src="assets/mark-256.png" alt="" width="32" height="32"><span>CricKGet</span></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="explore.html">Explore</a>
+    <a class="link" href="data.html" aria-current="page">Data</a>
+    <button class="theme-btn" type="button" id="themeBtn">Dark</button>
+  </nav>
+  <div style="padding:40px 0 8px">
+    <h1>The data</h1>
+    <p class="lede">Where it came from, what each file holds, and how to download it.</p>
+    <div class="ctas"><a class="btn primary" href="data/cricket-data.zip" download>Download all ({{ZIP_SIZE}} zip)</a></div>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="covH" style="padding-top:40px">
+  <h2 id="covH">What it covers</h2>
+  <div class="strip">
+    <div><b>{{N_MATCHES}}</b><span>IPL matches, {{Y0}} to {{LAST_MATCH}}</span></div>
+    <div><b>{{N_PLAYERS}}</b><span>players</span></div>
+    <div><b>{{N_TEAMS}}</b><span>franchises, renamed teams merged</span></div>
+    <div><b>{{N_SALES}}</b><span>auction sales</span></div>
+    <div><b>{{N_MOVES}}</b><span>retentions, trades and signings</span></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="srcH">
+  <h2 id="srcH">Where it came from</h2>
+  <div class="sources">
+    <div>
+      <h3><a href="https://cricsheet.org/">Cricsheet</a></h3>
+      <p>Ball-by-ball records of every IPL match, the men's T20I, ODI and Test records (used to find each player's national side), and the player register that links each name to an ESPNcricinfo ID.</p>
+      <p class="lic">Open Data Commons Attribution License.</p>
+    </div>
+    <div>
+      <h3><a href="https://www.wikidata.org/">Wikidata</a></h3>
+      <p>Birth dates, full names and citizenship, matched on ESPNcricinfo ID. Wrong entries found along the way are fixed by hand in <code>overrides.csv</code>.</p>
+      <p class="lic">CC0.</p>
+    </div>
+    <div>
+      <h3><a href="https://en.wikipedia.org/">Wikipedia</a></h3>
+      <p>Bowling style and listed role from player pages, and auction sales, retentions, trades and signings from the yearly "Indian Premier League personnel changes" pages.</p>
+      <p class="lic">CC BY-SA 4.0.</p>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:16px;max-width:70ch">ESPNcricinfo is not used: it blocks automated access. Cricsheet has no Afghanistan matches, so Afghan players' nationality comes from Wikidata.</p>
+</section>
+
+<section class="wrap" aria-labelledby="filesH">
+  <h2 id="filesH">Files</h2>
+  <p class="muted" style="max-width:70ch;margin:0">Season means the calendar year of the match. Player IDs are Cricsheet's short names (SP Narine). Prices are in lakh rupees; 2009 to 2013 auctions were in US dollars and are converted at approximate yearly rates.</p>
+  <div class="files">{{FILES}}</div>
+</section>
+
+<section class="wrap" aria-labelledby="howH">
+  <h2 id="howH">How the measures work</h2>
+  <ul class="notes">
+    <li><b>Teammates.</b> Two players are linked by the number of matches they were both in the XI. From 2023 Cricsheet lists 12 a side, so the impact player counts.</li>
+    <li><b>Roles.</b> Each player-season gets roles from what the player did that season: opener, No. 3-4, middle order, finisher, powerplay, middle-overs and death bowler, spinner, wicketkeeper, sixth bowler. Each role has a score against everyone else in that role that season.</li>
+    <li><b>Squad completeness.</b> Every XI is checked against 14 slots. A slot is filled when someone in the XI held the role and scored at least {{REPL}} against the league, weak below that, and blank when nobody held it.</li>
+    <li><b>Gaps.</b> A slot the team was weak or blank in for at least a quarter of last season's matches.</li>
+    <li><b>How a player joined.</b> Auction, trade, replacement, signing or a published retention. A player on none of those lists who played for the team the season before is counted as kept on.</li>
+    <li><b>Limits.</b> All of this is descriptive: roles use the same season's performances. Replacement signings are listed for only a few years, and there is no auction page for 2008.</li>
+  </ul>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>CricKGet is a personal project. Data as described above, under each source's licence.</span>
+    <span>Built {{BUILT}}</span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
