@@ -19,6 +19,9 @@ html = html.replace("/*AUC*/null", auc.replace("</", "<\\/"))
 d3 = open(f"{ROOT}/vendor/d3.v7.9.0.min.js").read().strip()   # inlined so the page works offline
 assert "/*D3*/" in html
 html = html.replace("/*D3*/", d3.replace("</", "<\\/"), 1)
+theme = open(f"{ROOT}/site_src/theme.css").read()   # same tokens, nav and heading as the site pages
+assert "/*THEMECSS*/" in html
+html = html.replace("/*THEMECSS*/", theme.replace("</", "<\\/"), 1)
 out = f"{ROOT}/dashboard/index.html"
 open(out, "w").write(html)
 print(out, f"{len(html)/1e6:.1f} MB")

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CricKGet | IPL knowledge graph</title>
+<title>Explore | CricKGet, Cricket Knowledge Graph and Data Explorer</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<script>try { const t = localStorage.getItem("crick-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>
 /* Copyright 2010-2023 Mike Bostock
 
@@ -27,26 +28,84 @@ THIS SOFTWARE.
 <style>
 @layer base, crickget;
 @layer base {
+/* cricKGet shared theme: used by the site pages (linked) and the dashboard (inlined by render.py).
+   Green, white and black. Light: white page, black ink, a muted green. Dark: black page, white ink, a neon green.
+   The theme follows the system unless the viewer picks one (stored as crick-theme, set on <html data-theme>).
+   Radius scale: 10px for inputs, buttons and chips; 16px for panels. */
 :root {
+  color-scheme: light;
+  --page: #fbfcfb; --surface: #fefffe; --sunk: #f0f3f0;
+  --ink: #0b0d0b; --ink-2: #525a54; --line: #e0e5e1; --axis: #bfc7c1;
+  --accent: #2c7a47; --accent-ink: #f8fcf9; --accent-soft: #e6f2e9;
+  --r-s: 10px; --r-l: 16px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #090a09; --surface: #111311; --sunk: #191c19;
+    --ink: #f2f5f1; --ink-2: #99a29a; --line: #262b26; --axis: #3e463f;
+    --accent: #c4f53a; --accent-ink: #0a0c06; --accent-soft: #1d2711;
+  }
+}
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #101411; --surface: #171e1a; --raised: #202923;
-  --ink: #f4f7ef; --ink-2: #a4b3a9; --accent: #cbfa49;
-  --grid: #36463c; --axis: #566a5d; --ring: #36463c;
-  --s1: #6de0d1; --s2: #ffbe79; --s3: #c6acff;
-  --edge: #91a69a; --s4: #e9cb63; --blankc: #ff8b92;
-  --seq-0: #203229; --seq-1: #a6ed9e;
-  --div-lo: #fb8d91; --div-mid: #38423d; --div-hi: #70d8d4;
-  --t-kkr: #aa92ff; --t-csk: #f2c200; --t-mi: #73aaef; --t-rcb: #f17777; --t-dc: #4cc6e8;
-  --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #aab7ce; --t-lsg: #36ce9c; --t-old: #929a96;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  /* teammate-group colours (categorical, ordered by era) */
-  --c1: #6de0d1; --c2: #ffbe79; --c3: #c6acff; --c4: #e9cb63; --c5: #ff8b92; --c6: #73aaef; --c7: #a6ed9e; --c8: #f0a3d8;
+  --page: #090a09; --surface: #111311; --sunk: #191c19;
+  --ink: #f2f5f1; --ink-2: #99a29a; --line: #262b26; --axis: #3e463f;
+  --accent: #c4f53a; --accent-ink: #0a0c06; --accent-soft: #1d2711;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink);
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { padding: 20px 24px 8px; max-width: 1400px; margin: 0 auto; }
-h1 { font-size: 20px; margin: 0 0 2px; font-weight: 650; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--font); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* nav, same on every page */
+.nav { height: 64px; display: flex; align-items: center; gap: 22px; }
+.nav .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; text-decoration: none; margin-right: auto; font-size: 17px; }
+.nav .brand img { width: 32px; height: 32px; border-radius: 50%; }
+.nav a.link { color: var(--ink-2); text-decoration: none; font-size: 15px; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a.link:hover { color: var(--ink); }
+.nav a.link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+@media (max-width: 480px) { .nav { gap: 14px; } .nav .brand span { display: none; } .nav a.link { font-size: 14px; } }
+.theme-btn { font: inherit; font-size: 14px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: var(--r-s); padding: 5px 10px; cursor: pointer; }
+.theme-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+
+/* page heading, same on the data and explore pages */
+.page-head { padding: 36px 0 8px; }
+.page-head h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 0; }
+.page-head .lede { color: var(--ink-2); font-size: 1.12rem; max-width: 52ch; margin: 14px 0 0; }
+
+/* dashboard data colours (no purple outside the KKR team colour); page colours come from the shared theme above */
+:root {
+  --raised: var(--sunk); --grid: var(--line); --ring: var(--line);
+  --s1: #13897d; --s2: #d0651d; --s3: #2f6fd0; --s4: #b98a00; --blankc: #cf3f48; --edge: #9aa39c;
+  --seq-0: #e6f2e9; --seq-1: #1d5e33;
+  --div-lo: #cf3f48; --div-mid: #eef0ee; --div-hi: #13897d;
+  --t-kkr: #6a4ce2; --t-csk: #d9a300; --t-mi: #1f5fbf; --t-rcb: #d62828; --t-dc: #1d9fc4;
+  --t-pbks: #a0522d; --t-rr: #e8489a; --t-srh: #f47230; --t-gt: #44546a; --t-lsg: #00a878; --t-old: #b0b0b0;
+  --c1: #13897d; --c2: #d0651d; --c3: #2f6fd0; --c4: #a88400; --c5: #cf3f48; --c6: #5b8a1e; --c7: #8a5a3c; --c8: #c2477f;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --s1: #5fd9c9; --s2: #ffad66; --s3: #79a9f5; --s4: #e9cb63; --blankc: #ff8b92; --edge: #6f7a71;
+  --seq-0: #1a2412; --seq-1: #c4f53a;
+  --div-lo: #ff8b92; --div-mid: #2a302b; --div-hi: #5fd9c9;
+  --t-kkr: #aa92ff; --t-csk: #f2c200; --t-mi: #73aaef; --t-rcb: #f17777; --t-dc: #4cc6e8;
+  --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #aab7ce; --t-lsg: #36ce9c; --t-old: #929a96;
+  --c1: #5fd9c9; --c2: #ffad66; --c3: #79a9f5; --c4: #e9cb63; --c5: #ff8b92; --c6: #a6e07a; --c7: #d1a283; --c8: #f39bc4;
+} }
+:root[data-theme="dark"] {
+  --s1: #5fd9c9; --s2: #ffad66; --s3: #79a9f5; --s4: #e9cb63; --blankc: #ff8b92; --edge: #6f7a71;
+  --seq-0: #1a2412; --seq-1: #c4f53a;
+  --div-lo: #ff8b92; --div-mid: #2a302b; --div-hi: #5fd9c9;
+  --t-kkr: #aa92ff; --t-csk: #f2c200; --t-mi: #73aaef; --t-rcb: #f17777; --t-dc: #4cc6e8;
+  --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #aab7ce; --t-lsg: #36ce9c; --t-old: #929a96;
+  --c1: #5fd9c9; --c2: #ffad66; --c3: #79a9f5; --c4: #e9cb63; --c5: #ff8b92; --c6: #a6e07a; --c7: #d1a283; --c8: #f39bc4;
+}
+* { box-sizing: border-box; }
+body { font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1400px; }
 h2 { font-size: 15px; margin: 0; font-weight: 600; }
 .sub { color: var(--ink-2); margin: 0; }
 .filters { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--grid); }
@@ -60,7 +119,7 @@ h2 { font-size: 15px; margin: 0; font-weight: 600; }
   display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 label.ctl { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
 select, input[type=search] { font: inherit; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; }
+  border: 1px solid var(--axis); border-radius: var(--r-s); padding: 4px 8px; }
 input[type=range] { accent-color: var(--accent); }
 main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
@@ -105,7 +164,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid
 .trendline { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; }
 .trenddot { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5px; }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
-  border: 1px solid var(--ring); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px;
+  border: 1px solid var(--ring); box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 14%, transparent); border-radius: var(--r-s);
   padding: 8px 10px; font-size: 12.5px; max-width: 280px; display: none; font-variant-numeric: tabular-nums; }
 #tip b { display: block; font-size: 13px; margin-bottom: 2px; }
 #tip .k { color: var(--ink-2); }
@@ -128,7 +187,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 #aucGaps td.num { text-align: right; white-space: nowrap; padding-left: 6px; }
 #aucBuys td.l { text-align: left; white-space: normal; min-width: 120px; }
 .tag { display: inline-block; padding: 0 6px; border-radius: 9px; font-size: 11.5px; background: var(--grid); color: var(--ink); }
-.tag.hit { background: var(--accent); color: var(--surface); }
+.tag.hit { background: var(--accent); color: var(--accent-ink); }
 .tag.how { background: none; padding-left: 0; }
 .tag.how::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--c); margin-right: 5px; }
 .muted { color: var(--ink-2); }
@@ -143,52 +202,32 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
 .fillbar span { display: block; height: 100%; border-radius: 2px; }
 .f-filled { background: var(--s1); } .f-weak { background: var(--s4); } .f-blank { background: var(--blankc); }
 .leg-fill span::before { border-radius: 2px !important; }
-.btn { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 3px 10px; cursor: pointer; margin-top: 8px; }
+.btn { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: var(--r-s); padding: 3px 10px; cursor: pointer; margin-top: 8px; }
 .btn:hover { border-color: var(--ink-2); }
 @media (max-width: 900px) {
   .comp-wrap { grid-template-columns: 1fr; }
   .net-wrap { grid-template-columns: 1fr; }
   #side { border-left: 0; padding-left: 0; border-top: 1px solid var(--grid); padding-top: 10px; max-height: none; }
   #net { height: 480px; }
-  header, .filters .row, main { padding-left: 16px; padding-right: 16px; }
+  .filters .row, main { padding-left: 16px; padding-right: 16px; }
 }
 }
 @layer crickget {
-  header {
-    position: relative; isolation: isolate; overflow: hidden;
-    display: grid; gap: 10px; width: calc(100% - 48px); max-width: 1352px;
-    margin: 20px auto 0; padding: clamp(20px, 4vw, 44px);
-    border: 1px solid var(--grid); border-radius: 20px 20px 0 0;
-    background: radial-gradient(ellipse at 86% 42%, #283720, transparent 54%), var(--surface);
-  }
-  header::after {
-    content: ""; position: absolute; z-index: -1; pointer-events: none;
-    inset: -65% 0 -75% 50%; opacity: .65; transform: rotate(-24deg);
-    background: repeating-radial-gradient(ellipse closest-side, transparent 0 24px, #78956242 25px 26px);
-    mask-image: linear-gradient(to right, transparent, black);
-  }
-  .site-nav { display: flex; align-items: center; gap: 18px; max-width: 1352px; margin: 0 auto; padding: 14px 24px 0; font-size: 14px; }
-  .site-nav a { color: var(--ink-2); text-decoration: none; }
-  .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
-  .site-nav .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 750; margin-right: auto; }
-  .hero-mark { position: absolute; right: clamp(20px, 5vw, 64px); top: 50%; transform: translateY(-50%); width: clamp(110px, 16vw, 190px); height: auto; border-radius: 50%; }
-  @media (max-width: 700px) { .hero-mark { display: none; } }
-  .eyebrow { margin: 0; color: var(--accent); font: 700 .72rem/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-  h1 { font-size: clamp(3rem, 8vw, 6.3rem); line-height: .9; letter-spacing: -.085em; font-weight: 850; }
-  .hero-copy { max-width: 48ch; color: var(--ink-2); font-size: .95rem; margin: 0; }
-  .sub { margin: 3px 0 0; color: var(--accent); font: .75rem/1.5 var(--mono); }
+  .eyebrow { margin: 0; color: var(--ink-2); font-size: .8rem; font-weight: 600; }
+  .page-head { padding-bottom: 14px; }
+  .sub { margin: 10px 0 0; color: var(--ink-2); font: .78rem/1.5 var(--mono); }
   .filters { background: var(--page); }
   #seasonCtl[hidden] { display: none; }
   .filters .row { gap: 8px 20px; }
   .tabs { gap: 2px 5px; }
-  .tabs button { min-height: 44px; border-radius: 8px 8px 0 0; padding: 7px 11px; }
-  .tabs button[aria-selected="true"] { background: var(--raised); color: var(--accent); }
+  .tabs button { min-height: 44px; border-radius: var(--r-s) var(--r-s) 0 0; padding: 7px 11px; }
+  .tabs button[aria-selected="true"] { background: var(--raised); color: var(--ink); }
   .tabs button:hover, .btn:hover { background: var(--raised); color: var(--ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   select, input[type=search], .btn { min-height: 38px; }
   select, input[type=search] { max-width: 100%; }
   input[type=search]::placeholder { color: var(--ink-2); }
-  .card { border-radius: 15px; padding: 17px; }
+  .card { border-radius: var(--r-l); padding: 17px; }
   .card h2 { font-size: clamp(1.15rem, 3vw, 1.65rem); letter-spacing: -.045em; font-weight: 800; }
   .graph-head { margin-bottom: 12px; }
   .graph-head .eyebrow { margin-bottom: 4px; }
@@ -197,9 +236,9 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .legend { row-gap: 9px; }
   .net-wrap { grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); gap: 12px; }
   .net-stage {
-    min-width: 0; position: relative; border: 1px solid var(--grid); border-radius: 12px;
-    background-color: #111914;
-    background-image: radial-gradient(#7b977748 1px, transparent 1px);
+    min-width: 0; position: relative; border: 1px solid var(--grid); border-radius: var(--r-l);
+    background-color: var(--sunk);
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px);
     background-size: 18px 18px;
   }
   .net-tools { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; gap: 6px; }
@@ -215,7 +254,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .node.selected .ring, .node:focus-visible .ring { opacity: 1; }
   .node circle.hit { stroke: none; }
   #side {
-    background: var(--raised); border: 1px solid var(--grid); border-radius: 12px;
+    background: var(--raised); border: 1px solid var(--grid); border-radius: var(--r-l);
     padding: 13px; max-height: clamp(432px, calc(65vh + 2px), 672px);
   }
   #side h3 { margin: 5px 0; }
@@ -226,15 +265,15 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .connection summary { overflow-wrap: anywhere; min-height: 28px; }
   .connection p { color: var(--ink-2); font: .72rem/1.6 var(--mono); }
   .connection .btn { margin: 0 0 6px; }
-  .path-finder { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--grid); border-radius: 9px; }
+  .path-finder { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--grid); border-radius: var(--r-s); }
   .path-finder summary { min-height: 31px; align-content: center; }
   .path-finder[open] summary { color: var(--accent); }
   .path-controls { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; padding: 5px 0; }
-  .path-controls .btn { margin: 0; background: var(--accent); color: var(--page); font-weight: 750; }
+  .path-controls .btn { margin: 0; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 750; }
+  .path-controls .btn:hover { background: var(--accent); color: var(--accent-ink); filter: brightness(1.08); }
   .path-result:not(:empty) { margin: 7px 0 3px; font-size: .85rem; overflow-wrap: anywhere; }
   .data-notes { border-top: 1px solid var(--grid); padding-top: 10px; }
   @media (max-width: 900px) {
-    header { width: calc(100% - 32px); margin-top: 12px; }
     .net-wrap, .comp-wrap { grid-template-columns: minmax(0, 1fr); }
     #side { max-height: none; }
     #net { height: clamp(320px, 54vh, 520px); }
@@ -253,17 +292,20 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
 </style>
 </head>
 <body>
-<nav class="site-nav" aria-label="Site">
-  <a class="brand" href="index.html"><img src="assets/mark-256.png" alt="" width="28" height="28">CricKGet</a>
-  <a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="data.html">Data</a>
-</nav>
-<header>
-  <img class="hero-mark" src="assets/mark-256.png" alt="CricKGet logo: a cricket match seen through a circle" width="180" height="180">
-  <p class="eyebrow">IPL knowledge graph</p>
-  <h1>CricKGet</h1>
-  <p class="hero-copy">Follow the connections between IPL teammates and see when they played together.</p>
-  <p class="sub" id="subtitle"></p>
-</header>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="index.html"><img src="assets/mark-256.png" alt="" width="32" height="32"><span>CricKGet</span></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="explore.html" aria-current="page">Explore</a>
+    <a class="link" href="data.html">Data</a>
+    <button class="theme-btn" type="button" id="themeBtn">Dark</button>
+  </nav>
+  <div class="page-head">
+    <h1>Explore</h1>
+    <p class="lede">Follow the connections between IPL teammates and see when they played together.</p>
+    <p class="sub" id="subtitle"></p>
+  </div>
+</div>
 <div class="filters"><div class="row">
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="net">Explore graph</button>
@@ -342,7 +384,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
         <option value="win_pct">Win %</option>
       </select></label></div>
     </div>
-    <p class="note" style="margin:0 0 8px">Every XI is checked against 14 slots: two openers, a No. 3–4, a middle-order batter, a finisher; two bowlers each for the powerplay, the middle overs and the death; a spinner, a wicketkeeper and a sixth bowler.
+    <p class="note" style="margin:0 0 8px">Every XI is checked against 14 slots: two openers, a No. 3-4, a middle-order batter, a finisher; two bowlers each for the powerplay, the middle overs and the death; a spinner, a wicketkeeper and a sixth bowler.
       A bowler who regularly bowls in two phases fills a seat in both. A slot is filled when someone in that XI held the role that season and scored at least <span id="replV"></span> against the league; weak when the holder scored lower; blank when nobody held the role.
       Cells average over the season's matches. Click a cell for the slot breakdown.</p>
     <div class="comp-wrap">
@@ -434,7 +476,7 @@ const teamColor = t => t.active ? `var(--t-${t.slug})` : "var(--t-old)";
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
 const RATE = new Set(["sr", "avg", "rpi", "bnd", "eco", "bavg", "bsr", "dot", "wpm"]);
-const fmt = (v, k) => v == null ? "–" : RATE.has(k) ? d3.format(k === "wpm" ? ".2f" : ".1f")(v) : d3.format(",")(Math.round(v));
+const fmt = (v, k) => v == null ? "-" : RATE.has(k) ? d3.format(k === "wpm" ? ".2f" : ".1f")(v) : d3.format(",")(Math.round(v));
 const TEAMS = DATA.teams, bySlug = new Map(TEAMS.map(t => [t.slug, t]));
 const allSeasons = [...new Set(TEAMS.flatMap(t => Object.keys(t.matches_per_season)))].sort();
 let T = TEAMS[0], byId = new Map();
@@ -510,7 +552,7 @@ $("from").value = allSeasons[0]; $("to").value = allSeasons[allSeasons.length - 
 const og1 = el("optgroup", {label: "Current teams"}), og2 = el("optgroup", {label: "Former teams"});
 for (const t of TEAMS) {
   const yrs = Object.keys(t.matches_per_season);
-  (t.active ? og1 : og2).append(el("option", {value: t.slug}, t.active ? t.name : `${t.name} (${yrs[0]}–${yrs.at(-1)})`));
+  (t.active ? og1 : og2).append(el("option", {value: t.slug}, t.active ? t.name : `${t.name} (${yrs[0]}-${yrs.at(-1)})`));
 }
 $("team").append(og1, og2);
 // graph metrics, computed on the links drawn (current team, seasons and shared-games threshold)
@@ -675,8 +717,8 @@ function drawNetwork() {
     const ys = Object.entries(n.p.seasons).filter(([s, v]) => inWindow(s) && v.m).map(([s]) => +s);
     n.first = d3.min(ys); n.years = ys;
   }
-  eraScale = d3.scaleSequential(d3.interpolateRgb(getComputedStyle(document.documentElement).getPropertyValue("--seq-0").trim() || "#203229",
-    getComputedStyle(document.documentElement).getPropertyValue("--seq-1").trim() || "#a6ed9e")).domain(d3.extent(nodes, n => n.first).map(Number));
+  eraScale = d3.scaleSequential(d3.interpolateRgb(getComputedStyle(document.documentElement).getPropertyValue("--seq-0").trim() || "#e6f2e9",
+    getComputedStyle(document.documentElement).getPropertyValue("--seq-1").trim() || "#1d5e33")).domain(d3.extent(nodes, n => n.first).map(Number));
 
   // teammate groups, ordered by era
   const memb = communities(nodes, adj);
@@ -696,7 +738,7 @@ function drawNetwork() {
   groups.sort((a, b) => (a.id === -1) - (b.id === -1) || a.mid - b.mid);
   groups.forEach((g, i) => {
     g.c = g.id === -1 ? "var(--t-old)" : CLUSTER_C[i % CLUSTER_C.length];
-    g.label = g.id === -1 ? `Few shared games (${g.nodes.length})` : (Math.round(g.lo) === Math.round(g.hi) ? `${Math.round(g.lo)}` : `${Math.round(g.lo)}–${String(Math.round(g.hi)).slice(2)}`);
+    g.label = g.id === -1 ? `Few shared games (${g.nodes.length})` : (Math.round(g.lo) === Math.round(g.hi) ? `${Math.round(g.lo)}` : `${Math.round(g.lo)}-${String(Math.round(g.hi)).slice(2)}`);
     g.top = [...g.nodes].sort((a, b) => b.g_str - a.g_str).slice(0, 4);
     for (const n of g.nodes) n.grp = g;
   });
@@ -871,7 +913,7 @@ function focus(id) {
   for (const [k, v] of [["Matches", fmt(n.m)], ["Runs", fmt(n.r)], ["Batting SR", fmt(n.sr, "sr")], ["Batting avg", fmt(n.avg, "avg")],
     ["High score", String(n.t.hs)], ["Wickets", fmt(n.w)], ["Economy", fmt(n.eco, "eco")], ["Catches", fmt(n.ct)],
     ...NETSTATS.map(s => [s.label.replace(/ \(.*\)$/, ""), `${s.fmt(n[s.k])} (#${1 + nodes.filter(o => o[s.k] > n[s.k]).length} of ${nodes.length})`]),
-    ["Teammate group", n.grp ? n.grp.label : "–"]]) {
+    ["Teammate group", n.grp ? n.grp.label : "-"]]) {
     const tr = el("tr"); tr.append(el("td", {class: "muted"}, k), el("td", {}, v)); tb.append(tr);
   }
   side.append(tb, el("h3", {style: "margin-top:12px"}, `Played with (${mates.length})`));
@@ -1124,7 +1166,7 @@ function drawTable() {
   const tb = el("tbody");
   for (const r of rows) {
     const tr = el("tr");
-    for (const [k] of cols) tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "–") : fmt(r[k], k)));
+    for (const [k] of cols) tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "-") : fmt(r[k], k)));
     tb.append(tr);
   }
   t.append(tb);
@@ -1297,7 +1339,7 @@ $("replV").textContent = d3.format("+.2f")(COMP.rules.replacement) + " SD";
 drawHeat(); drawCompSide(); drawCompSc();
 
 // ---------- auctions and other moves ----------
-const fmtCr = l => l === "" || l == null ? "–" : l >= 100 ? `₹${d3.format(".2f")(l / 100)} cr` : `₹${d3.format(".0f")(l)} lakh`;
+const fmtCr = l => l === "" || l == null ? "-" : l >= 100 ? `₹${d3.format(".2f")(l / 100)} cr` : `₹${d3.format(".0f")(l)} lakh`;
 const pctF = d3.format(".0%");
 // how a player came to the team, grouped into four colours
 const HOW_LABEL = {auction: "Auction", trade: "Trade", replacement: "Replacement", signing: "Signing",
@@ -1359,7 +1401,7 @@ function drawAuction() {
     const how = el("td", {class: "l"}); how.append(howTag(b));
     if (b.from_franchise) how.append(el("div", {class: "muted"}, "from " + b.from_franchise));
     tr.append(how, el("td", {}, fmtCr(b.amount_lakh)),
-      el("td", {}, b.price_pct === "" ? "–" : `top ${pctF(Math.max(0.01, 1 - b.price_pct))}`));
+      el("td", {}, b.price_pct === "" ? "-" : `top ${pctF(Math.max(0.01, 1 - b.price_pct))}`));
     const roles = el("td", {class: "l"});
     if (!b.prior_roles) roles.append(el("span", {class: "muted"}, b.player_id ? "no earlier IPL role" : "no earlier IPL record"));
     else {
@@ -1369,7 +1411,7 @@ function drawAuction() {
         roles.append(el("span", {class: "tag" + (tg.includes(k) ? " hit" : ""), title: `score ${z}`}, k), " "); }
     }
     tr.append(roles, el("td", {}, b.matches_after ? String(b.matches_after) : "no"));
-    tr.append(el("td", {class: "l"}, b.held_after ? b.held_after.split(";").map(x => { const [k, v] = x.split(":"); return `${k} ${pctF(+v)}`; }).join(", ") : "–"));
+    tr.append(el("td", {class: "l"}, b.held_after ? b.held_after.split(";").map(x => { const [k, v] = x.split(":"); return `${k} ${pctF(+v)}`; }).join(", ") : "-"));
     body.append(tr);
   }
   if (!rows.length) { const tr = el("tr"); tr.append(el("td", {class: "l", colspan: 7}, "Nobody in this group.")); body.append(tr); }
@@ -1401,7 +1443,7 @@ function aucStats() {
   const share = (d, G_) => pctF(d3.mean(d, g => G_.k === "short" ? g.short_after : d3.sum(G_.hows, h => g["held_" + h])));
   const line = d => HOW_GROUP.map(G_ => `${G_.label.toLowerCase()} ${share(d, G_)}`).join(", ");
   $("aucStats").replaceChildren(
-    el("p", {}, `All seasons 2009–2026: ${B.length} auction sales, ${AUC.buys.filter(b => SHOW.arrivals.includes(b.how) && b.how !== "auction").length} trades and signings, ${G.length} gaps with a following season. ` +
+    el("p", {}, `All seasons 2009-2026: ${B.length} auction sales, ${AUC.buys.filter(b => SHOW.arrivals.includes(b.how) && b.how !== "auction").length} trades and signings, ${G.length} gaps with a following season. ` +
       `${pctF(withPrior.length / B.length)} of auction buys had an earlier IPL role and ${pctF(withPrior.filter(b => b.targets).length / withPrior.length)} of those had one in a gap slot (11% would be expected by chance).`),
     el("p", {}, `Gaps that halved or better: ${pctF(tg.filter(closed).length / tg.length)} when the team bought someone with that role, ${pctF(nt.filter(closed).length / nt.length)} when it did not. ` +
       `Most gaps close either way.`),
@@ -1426,6 +1468,23 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { showT
 let savedTab = "net"; try { savedTab = localStorage.getItem("crick-tab") || "net"; } catch (e) {}
 showTab(HASH.p ? "net" : HASH.tab || savedTab);
 if (HASH.p) { focus(HASH.p); }
+
+// ---------- theme (shared with the site pages through localStorage crick-theme) ----------
+(function () {
+  const root = document.documentElement, btn = $("themeBtn");
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+  const paint = () => { btn.textContent = dark() ? "Light" : "Dark"; };
+  // era and heatmap colours are read from CSS once per draw, so redraw the open tab
+  const redraw = () => { paint(); if (curTab === "net") drawNetwork(); else TAB_DRAW[curTab](); };
+  btn.onclick = () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try { localStorage.setItem("crick-theme", root.dataset.theme); } catch (e) {}
+    redraw();
+  };
+  mq.addEventListener("change", () => { if (!root.dataset.theme) redraw(); });
+  paint();
+})();
 </script>
 </body>
 </html>

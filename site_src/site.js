@@ -3,11 +3,8 @@
   const root = document.documentElement;
   const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const btn = document.getElementById("themeBtn");
-  const logoSrc = document.getElementById("logoDarkSrc");
   function paint() {
     if (btn) btn.textContent = dark() ? "Light" : "Dark";
-    // the <picture> source follows the system setting; point it at the chosen theme instead
-    if (logoSrc) logoSrc.media = dark() ? "all" : "not all";
   }
   if (btn) btn.onclick = () => {
     root.dataset.theme = dark() ? "light" : "dark";

@@ -2,7 +2,7 @@
 
 Run after render.py. site/ is generated (gitignored); scripts/publish_site.sh pushes it to GitHub Pages.
 Input:  site_src/ (pages, css, js, assets), dashboard/index.html, data/*
-Output: site/index.html, data.html, explore.html, site.css, site.js, assets/, data/ (downloads + search.json)
+Output: site/index.html, data.html, explore.html, theme.css, site.css, site.js, assets/, data/ (downloads + search.json)
 """
 import csv, datetime, json, os, shutil, zipfile
 from collections import defaultdict
@@ -82,7 +82,7 @@ def search_index(ipl, ts):
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(f"{OUT}/data"); shutil.copytree(f"{SRC}/assets", f"{OUT}/assets", ignore=shutil.ignore_patterns("logo-original.*"))
-    for f in ("site.css", "site.js"): shutil.copy(f"{SRC}/{f}", OUT)
+    for f in ("theme.css", "site.css", "site.js"): shutil.copy(f"{SRC}/{f}", OUT)
     shutil.copy(f"{ROOT}/dashboard/index.html", f"{OUT}/explore.html")
 
     ipl = json.load(open(f"{ROOT}/data/ipl.json"))
@@ -118,7 +118,7 @@ def main():
         "BUILT": datetime.date.today().strftime("%-d %B %Y"),
     }
     import hashlib
-    ver = {f: hashlib.sha1(open(f"{SRC}/{f}", "rb").read()).hexdigest()[:8] for f in ("site.css", "site.js")}
+    ver = {f: hashlib.sha1(open(f"{SRC}/{f}", "rb").read()).hexdigest()[:8] for f in ("theme.css", "site.css", "site.js")}
     for page in ("index.html", "data.html"):
         h = open(f"{SRC}/{page}").read()
         for f, v in ver.items(): h = h.replace(f'"{f}"', f'"{f}?v={v}"')   # browsers refetch when the file changes
