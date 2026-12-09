@@ -114,7 +114,7 @@ python3 -I scripts/render.py && python3 -I scripts/build_site.py   # -> site/ (g
 scripts/publish_site.sh                                            # one fresh commit, force-pushed to cricKGet-site
 ```
 
-Page sources are in `site_src/` (pages, `site.css`, `site.js`, logo assets). The dashboard takes deep links:
+Page sources are in `site_src/` (pages, `theme.css` shared with the dashboard, `site.css`, `site.js`, assets). The look is green, white and black: light theme is a muted green on white, dark is neon green on black, picked from the system or the nav toggle. The dashboard takes deep links:
 `explore.html#kkr`, `#kkr/p=SP%20Narine` (open a player), `#kkr/tab=auc` (open a tab).
 
 ## Network view
