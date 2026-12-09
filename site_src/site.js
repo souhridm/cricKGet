@@ -121,7 +121,7 @@
       detail.replaceChildren(hits[i].kind === "team" ? teamCard(hits[i].o) : playerCard(hits[i].o));
     }
     wrap.append(list, detail); out.replaceChildren(wrap); show(pick);
-    if (hits.length === 1) list.hidden = true;
+    if (hits.length === 1) { list.hidden = true; wrap.style.gridTemplateColumns = "minmax(0, 1fr)"; }
   }
   form.addEventListener("submit", e => { e.preventDefault(); run(q.value); out.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
   let t; q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => run(q.value), 180); });
