@@ -40,7 +40,7 @@ To rebuild from the raw data, see [Build](#build).
 
 ## Questions
 
-1. **Which ages do players do best at?** Age chart: one dot per player-season, median and middle half by age.
+1. **Which ages do players do best at?** Age chart: a 2D kernel density of player-seasons (or the dots themselves), with the median and middle half by age.
 2. **How complete was each XI?** Every XI is checked against 14 role slots (below). Coverage = slots filled, quality =
    how good the slot holders were.
 3. **Can individual performances carry a squad with gaps?** Compare quality and star power (best three players) as

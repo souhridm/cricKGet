@@ -244,6 +244,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .card-head { gap: 12px 20px; margin-bottom: 14px; }
   .note { font-size: 13.5px; }
   .legend { font-size: 13.5px; gap: 6px 14px; align-items: center; }
+  .legend .ramp::before { width: 46px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--seq-0), var(--seq-1)); border: 1px solid var(--line); }
   .legend .lg-title { color: var(--ink); font-weight: 650; margin-right: 2px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 650;
     color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); padding: 7px 13px;
@@ -423,10 +424,15 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   <section class="card" data-panel="age">
     <div class="card-head">
       <h2>Performance by age, all teams</h2>
-      <div class="ctls"><label class="ctl">Y axis <select id="yStat"></select></label></div>
+      <div class="ctls">
+        <span class="seg" id="ageSeg" role="group" aria-label="Show">
+          <button type="button" data-age="kde" aria-pressed="true">Density</button><button type="button" data-age="both" aria-pressed="false">Density and dots</button><button type="button" data-age="dots" aria-pressed="false">Dots</button>
+        </span>
+        <label class="ctl">Y axis <select id="yStat"></select></label>
+      </div>
     </div>
     <div class="legend" id="legendSc"></div>
-    <svg id="scatter" role="img" aria-label="Each player's season: age against the selected statistic, coloured by team, with the median at each age"></svg>
+    <svg id="scatter" role="img" aria-label="Player-seasons: age against the selected statistic, as a density map or dots coloured by team, with the median at each age"></svg>
     <p class="note" id="scNote"></p>
   </section>
 
@@ -1275,10 +1281,22 @@ function legendSc() {
     b.onclick = () => { picked.has(g.key) ? picked.delete(g.key) : picked.add(g.key); drawScatter(); };
     lg.append(b);
   }
+  if (AGE_MODE !== "dots") lg.append(el("span", {class: "ramp"}, "fewer to more player-seasons"));
   lg.append(el("span", {class: "trend"}, "median at each age (band: middle half)"));
 }
 const groupKey = t => t.active ? t.slug : "old";
 
+let AGE_MODE = "kde";
+try { AGE_MODE = localStorage.getItem("crick-age") || "kde"; } catch (e) {}
+document.querySelectorAll("#ageSeg button").forEach(b => {
+  b.setAttribute("aria-pressed", String(b.dataset.age === AGE_MODE));
+  b.onclick = () => {
+    AGE_MODE = b.dataset.age;
+    document.querySelectorAll("#ageSeg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    try { localStorage.setItem("crick-age", AGE_MODE); } catch (e) {}
+    drawScatter();
+  };
+});
 function drawScatter() {
   if (!$("scatter").clientWidth) return;
   legendSc();
@@ -1301,13 +1319,26 @@ function drawScatter() {
   sc.append("text").attr("class", "axis-title").attr("transform", `translate(14,${(M.t + H - M.b) / 2}) rotate(-90)`).attr("text-anchor", "middle")
     .text(st.label + " in the season" + (st.lowGood ? " (lower is better)" : ""));
 
-  // dots: faded ones first so the isolated teams sit on top
-  const order = [...pts].sort((a, b) => on(a) - on(b));
-  sc.append("g").selectAll("circle").data(order).join("circle")
-    .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 4)
-    .attr("fill", d => on(d) ? teamColor(d.t) : "var(--axis)")
-    .attr("fill-opacity", d => on(d) ? 0.7 : 0.25)
-    .attr("stroke", "var(--surface)").attr("stroke-width", 0.8);
+  // 2D kernel density of the shown player-seasons (Gaussian, in screen space), filled from light to dark green
+  const mode = AGE_MODE, bw = Math.max(10, Math.min(26, (W - M.l - M.r) / 45));
+  if (mode !== "dots" && shown.length >= 10) {
+    const dens = d3.contourDensity().x(d => x(d.x)).y(d => y(d.y)).size([W, H]).bandwidth(bw).thresholds(14)(shown);
+    const top = d3.max(dens, c => c.value) || 1;
+    const fillC = d3.scaleSequential(d3.interpolateRgb(cssVar("--seq-0"), cssVar("--seq-1"))).domain([0, top]);
+    sc.insert("g", ".axis").attr("class", "kde").attr("clip-path", "url(#ageClip)").selectAll("path").data(dens.slice(1)).join("path")
+      .attr("d", d3.geoPath()).attr("fill", c => fillC(c.value)).attr("fill-opacity", mode === "both" ? 0.75 : 0.95)
+      .attr("stroke", "var(--accent)").attr("stroke-opacity", 0.35).attr("stroke-width", 0.6);
+  }
+  sc.append("clipPath").attr("id", "ageClip").append("rect").attr("x", M.l).attr("y", M.t).attr("width", W - M.l - M.r).attr("height", H - M.t - M.b);
+  // dots: faded ones first so the isolated teams sit on top; in density mode they are left out
+  if (mode !== "kde") {
+    const order = (mode === "both" ? shown : [...pts]).sort((a, b) => on(a) - on(b));
+    sc.append("g").selectAll("circle").data(order).join("circle")
+      .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", mode === "both" ? 2.2 : 4)
+      .attr("fill", d => on(d) ? teamColor(d.t) : "var(--axis)")
+      .attr("fill-opacity", d => !on(d) ? 0.25 : mode === "both" ? 0.55 : 0.7)
+      .attr("stroke", mode === "both" ? "none" : "var(--surface)").attr("stroke-width", 0.8);
+  }
 
   // median and IQR per whole year of age, over the shown dots; ages with fewer than 15 player-seasons are skipped
   const bins = d3.rollups(shown, v => {
@@ -1349,7 +1380,10 @@ function drawScatter() {
     })
     .on("mouseleave", () => { hideTip(); ring.style("display", "none"); });
 
-  const bits = [`${d3.format(",")(shown.length)} player-seasons shown` + (picked.size ? ` (of ${d3.format(",")(pts.length)})` : "") + ". One dot is one player's season for one team."];
+  const bits = [`${d3.format(",")(shown.length)} player-seasons shown` + (picked.size ? ` (of ${d3.format(",")(pts.length)})` : "") + ". " +
+    (AGE_MODE === "dots" ? "One dot is one player's season for one team." :
+      `Shading is a 2D kernel density estimate of those player-seasons (Gaussian kernel, ${Math.round(bw)} px bandwidth, 14 levels): darker green means more seasons at that age and value.` +
+      (AGE_MODE === "both" ? " Dots are the seasons themselves, coloured by team." : " Hover for the nearest season."))];
   if (noVal) bits.push(`${d3.format(",")(noVal)} seasons left out for too small a sample (${st.bowl || st.need === "bowl" ? FLOOR.season.bb + " balls bowled" : st.bat || st.need === "bat" ? FLOOR.season.bf + " balls faced" : "no value"} in the season).`);
   if (noAge) bits.push(`${noAge} without a known birth date.`);
   if (yHi < ys.at(-1)) bits.push(`The top 0.5% of values are drawn at the top edge.`);
@@ -1679,6 +1713,7 @@ let curTab = "net";
 function showTab(t) {
   if (!TAB_DRAW[t]) t = "net";
   curTab = t;
+  net.interrupt();   // a zoom animation on a hidden canvas has no size to work with (NaN transforms)
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
   document.querySelectorAll("[data-panel]").forEach(s => s.hidden = s.dataset.panel !== t);
   $("seasonCtl").hidden = !["net", "age", "tbl"].includes(t);
