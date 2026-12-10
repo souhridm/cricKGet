@@ -1796,7 +1796,16 @@ function setTeam(slug) {
   $("pathFrom").value = ""; $("pathTo").value = ""; $("pathResult").replaceChildren();
   try { history.replaceState(null, "", "#" + T.slug); } catch (e) {}
 }
-function teamChanged() { setTeam($("team").value); subtitle(); drawNetwork(); drawTable(); }
+function teamChanged() {
+  // keep the selected player when they also played for the new team (always true for All teams)
+  const f = focused;
+  setTeam($("team").value);
+  if (f && byId.has(f)) {
+    focused = f; keep.add(f); $("find").value = byId.get(f).name;
+    try { history.replaceState(null, "", `#${T.slug}/p=${encodeURIComponent(f)}`); } catch (e) {}
+  }
+  subtitle(); drawNetwork(); drawTable();
+}
 function windowChanged() {
   if ($("from").value > $("to").value) $("to").value = $("from").value;
   pos.clear(); subtitle(); drawNetwork(); drawScatter(); drawTable();

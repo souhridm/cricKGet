@@ -70,7 +70,7 @@
     c.append(f);
     c.append(el("h3", {}, "Teams"));
     const ch = el("div", {class: "chips"});
-    for (const t of p.teams) ch.append(el("a", {class: "chip", href: `explore.html#${t.t}/p=${encodeURIComponent(p.id)}`, title: "Open this player in the team's network"}, `${teamName(t.t)} ${range(t.y0, t.y1)}, ${t.m} matches`));
+    for (const t of p.teams) ch.append(el("a", {class: "chip", href: `explore.html#${t.t}/p=${encodeURIComponent(p.id)}`, title: "Open this player in this team's network only"}, `${teamName(t.t)} ${range(t.y0, t.y1)}, ${t.m} matches`));
     c.append(ch);
     if (p.mates.length) {
       c.append(el("h3", {style: "margin-top:22px"}, "Played most with"));
@@ -82,9 +82,8 @@
       }
       c.append(ul);
     }
-    const main = p.teams.slice().sort((a, b) => b.m - a.m)[0];
     const ctas = el("div", {class: "ctas"});
-    ctas.append(el("a", {class: "btn primary", href: `explore.html#${main.t}/p=${encodeURIComponent(p.id)}`}, "Open in network"));
+    ctas.append(el("a", {class: "btn primary", href: `explore.html#all/p=${encodeURIComponent(p.id)}`}, "Open in network"));
     c.append(ctas);
     return c;
   }
