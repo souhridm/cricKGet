@@ -106,6 +106,10 @@ main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid
 .grid path { display: none; }
 .axis-title { fill: var(--ink-2); font-size: 12px; }
 .lbl { fill: var(--ink); font-size: 11.5px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.lbl.golink { pointer-events: auto; cursor: pointer; }
+.lbl.golink:hover { fill: var(--accent); text-decoration: underline; }
+a.plink { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+a.plink:hover { color: var(--accent); text-decoration-color: currentColor; }
 .node circle { stroke: var(--surface); stroke-width: 1.5px; }
 .node.ovs circle:not(.hit) { stroke: var(--ink-2); stroke-dasharray: 2.5 2; stroke-width: 1.2px; }
 .node { transition: opacity .15s; }
@@ -561,6 +565,27 @@ function el(tag, attrs = {}, text) {
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
   if (text != null) e.textContent = text;
   return e;
+}
+// links to a player's card on the home page (index.html#p=<cricsheet id>); names without a known id stay plain text
+const HOME = id => `index.html#p=${encodeURIComponent(id)}`;
+const NAME_ID = (() => {
+  const m = new Map(), dup = new Set();
+  for (const p of ALL.players) { if (m.has(p.name) && m.get(p.name) !== p.id) dup.add(p.name); else m.set(p.name, p.id); }
+  for (const d of dup) m.delete(d);
+  return m;
+})();
+function pLink(name, id, extra = "") {
+  id = id || NAME_ID.get(name);
+  if (!id) return document.createTextNode(name + extra);
+  const f = document.createDocumentFragment();
+  f.append(el("a", {class: "plink", href: HOME(id), title: `Open ${name}'s player page`}, name));
+  if (extra) f.append(extra);
+  return f;
+}
+function pList(items) {   // items: [name, id?, extra?]
+  const f = document.createDocumentFragment();
+  items.forEach(([n, id, x], k) => { if (k) f.append(", "); f.append(pLink(n, id, x)); });
+  return f;
 }
 const inWindow = s => s >= $("from").value && s <= $("to").value;
 const YEAR = 31557600000;
@@ -1155,6 +1180,7 @@ function focus(id) {
     .classed("faded", l => !(l.source.p.id === id || l.target.p.id === id));
 
   side.replaceChildren(el("h3", {}, n.p.name));
+  side.append(el("p", {}, "")); side.lastChild.append(el("a", {class: "plink", href: HOME(n.p.id)}, "Player page"));
   const ds = n.p.dates.filter(d => inWindow(d.slice(0, 4)));
   const a = n.p.dob && ds.length ? (new Date(ds.at(-1)) - new Date(n.p.dob)) / YEAR : null;
   if (T.all) side.append(el("p", {class: "muted"}, "Teams (matches): " + teamList(n.p)));
@@ -1184,7 +1210,7 @@ function focus(id) {
       title.setAttribute("tabindex", "-1");
       title.focus();
     });
-    evidence.append(button);
+    evidence.append(button, " ", el("a", {class: "plink", href: HOME(m.id)}, "Player page"));
     li.append(evidence);
     mt.append(li);
   }
@@ -1446,9 +1472,10 @@ function drawScatter() {
       boxes.push(bx); named.push({d, px, py, left});
       if (named.length >= 8) break;
     }
-    sc.append("g").selectAll("text").data(named).join("text").attr("class", "lbl")
+    sc.append("g").attr("class", "outlbl").selectAll("text").data(named).join("text").attr("class", "lbl")
       .attr("x", o => o.left ? o.px - 6 : o.px + 6).attr("y", o => o.py + 4).attr("text-anchor", o => o.left ? "end" : "start")
-      .text(o => `${o.d.p.name} ${o.d.s}`);
+      .text(o => `${o.d.p.name} ${o.d.s}`)
+      .classed("golink", true).on("click", (ev, o) => { location.href = HOME(o.d.p.id); }).append("title").text("Open the player page");
   }
 
   // median by whole year of age, smoothed: each age pools the seasons at age - 1, age and age + 1, drawn as a smooth curve.
@@ -1505,11 +1532,15 @@ function drawScatter() {
   if (shown.length) {
     const top = shown.reduce((a, b) => better(b.y, a.y) ? b : a), bot = shown.reduce((a, b) => better(a.y, b.y) ? b : a);
     const who = d => `${d.p.name}, ${d.t.slug.toUpperCase()} ${d.s}, age ${Math.floor(d.x)}`;
-    tiles.push(["Best season", fmt(top.y, yk), who(top)]);
-    tiles.push(["Worst season", fmt(bot.y, yk), who(bot)]);
+    tiles.push(["Best season", fmt(top.y, yk), who(top), top.p]);
+    tiles.push(["Worst season", fmt(bot.y, yk), who(bot), bot.p]);
     tiles.push(["Ages", `${Math.floor(ax0)} to ${Math.floor(ax1)}`, `median age ${f1(d3.median(shown, d => d.x))}, ${d3.format(",")(shown.length)} seasons`]);
   }
-  $("ageFacts").replaceChildren(...tiles.map(([k, v, s]) => { const d = el("div"); d.append(el("small", {}, k), el("b", {}, v), el("span", {}, s)); return d; }));
+  $("ageFacts").replaceChildren(...tiles.map(([k, v, s, p]) => {
+    const d = el("div"), sp = el("span");
+    if (p) sp.append(pLink(p.name, p.id, s.slice(p.name.length))); else sp.textContent = s;
+    d.append(el("small", {}, k), el("b", {}, v), sp); return d;
+  }));
 
   // hover: nearest shown dot, plus that age's summary
   const del = d3.Delaunay.from(shown, d => x(d.x), d => y(d.y));
@@ -1524,7 +1555,7 @@ function drawScatter() {
       if (near) {
         ring.style("display", null).attr("cx", x(d.x)).attr("cy", y(d.y)).attr("r", 6);
         lines.push([d.t.name + ", " + d.s, ""], ["Age", d3.format(".1f")(d.x)], [st.label, fmt(d.y, yk)],
-          ["Matches", String(d.v.m)], "hr");
+          ["Matches", String(d.v.m)], ["", "click for the player page"], "hr");
       } else ring.style("display", "none");
       if (b) lines.push([`Age ${age}`, `median ${fmt(b.raw, yk)} (smoothed ${fmt(b.med, yk)}, middle half ${fmt(b.q1, yk)} to ${fmt(b.q3, yk)})`], ["Player-seasons", String(b.n)]);
       if (deg && fitd) { const a = x.invert(mx); lines.push(["Trend line", `${fmt(fitd.pred(a), yk)} at ${f1(a)}`]); }
@@ -1532,7 +1563,13 @@ function drawScatter() {
       tipLines(near ? d.p.name : `Age ${age}`, near ? lines : lines.slice(0));
       moveTip(ev);
     })
-    .on("mouseleave", () => { hideTip(); ring.style("display", "none"); });
+    .on("mouseleave", () => { hideTip(); ring.style("display", "none"); })
+    .on("click", ev => {
+      if (!shown.length) return;
+      const [mx, my] = d3.pointer(ev), d = shown[del.find(mx, my)];
+      if (d && Math.hypot(x(d.x) - mx, y(d.y) - my) <= 12) location.href = HOME(d.p.id);
+    });
+  sc.select("g.outlbl").raise();   // named outliers stay clickable above the hover layer
 
   const bits = [`${d3.format(",")(shown.length)} player-seasons shown` + (picked.size ? ` (of ${d3.format(",")(pts.length)})` : "") + ". " +
     (AGE_MODE === "dots" ? "One dot is one player's season for one team." :
@@ -1569,7 +1606,10 @@ function drawTable() {
   const tb = el("tbody");
   for (const r of rows) {
     const tr = el("tr");
-    for (const [k] of cols) tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "-") : fmt(r[k], k)));
+    for (const [k] of cols) {
+      if (k === "name") { const td = el("td"); td.append(pLink(r.name, r.p.id)); tr.append(td); continue; }
+      tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "-") : fmt(r[k], k)));
+    }
     tb.append(tr);
   }
   t.append(tb);
@@ -1635,7 +1675,8 @@ function drawCompSide() {
     td.append(el("div", {}, s.slot + (s.copies > 1 ? ` ×${s.copies}` : "")));
     const bar = el("div", {class: "fillbar", role: "img", "aria-label": `${s.filled} filled, ${s.weak} weak, ${s.blank} blank`});
     for (const [n, c] of [[s.filled, "f-filled"], [s.weak, "f-weak"], [s.blank, "f-blank"]]) if (n) { const b = el("span", {class: c}); b.style.width = (100 * n / tot) + "%"; bar.append(b); }
-    td.append(bar, el("div", {class: "muted"}, s.who.length ? s.who.map(w => w.name).join(", ") : "nobody in the role"));
+    const who = el("div", {class: "muted"}); who.append(s.who.length ? pList(s.who.map(w => [w.name, w.id])) : "nobody in the role");
+    td.append(bar, who);
     const blankPct = (s.weak + s.blank) / tot;
     tr.append(td, el("td", {class: "num"}, (blankPct ? d3.format(".0%")(blankPct) + " short" : "always") + (s.z != null ? ` · ${d3.format("+.2f")(s.z)}` : "")));
     tb.append(tr);
@@ -1815,7 +1856,7 @@ function drawAuction() {
   const body = el("tbody"); tb.append(body);
   for (const b of rows) {
     const tr = el("tr");
-    tr.append(el("td", {class: "l"}, b.player));
+    const pc = el("td", {class: "l"}); pc.append(pLink(b.player, b.player_id)); tr.append(pc);
     const how = el("td", {class: "l"}); how.append(howTag(b));
     if (b.from_franchise) how.append(el("div", {class: "muted"}, "from " + b.from_franchise));
     tr.append(how, el("td", {}, fmtCr(b.amount_lakh)),
@@ -1845,9 +1886,11 @@ function drawAuction() {
     const bar = el("div", {class: "fillbar", role: "img", "aria-label": parts.map(([G, v]) => `${G.label} ${pctF(v)}`).join(", ")});
     for (const [G, v] of parts) if (v > 0.005) { const s = el("span"); s.style.width = (100 * v / tot) + "%"; s.style.background = G.c; s.title = `${G.label} ${pctF(v)}`; bar.append(s); }
     td.append(bar);
-    if (g.holders) td.append(el("div", {class: "muted"}, g.holders.split(";").map(x => { const [n, how, v] = x.split("|"); return `${n} (${HOW_LABEL[how].toLowerCase()}, ${pctF(+v)})`; }).join(", ")));
+    if (g.holders) { const hd = el("div", {class: "muted"}); hd.append(pList(g.holders.split(";").map(x => { const [n, how, v] = x.split("|"); return [n, null, ` (${HOW_LABEL[how].toLowerCase()}, ${pctF(+v)})`]; }))); td.append(hd); }
     const bought = [g.targeted_by, g.traded_for].filter(Boolean).join(";");
-    td.append(el("div", {class: "muted"}, bought ? "brought in for the role: " + bought.split(";").join(", ") : "nobody brought in had this role before"));
+    const bd = el("div", {class: "muted"});
+    if (bought) bd.append("brought in for the role: ", pList(bought.split(";").map(n => [n]))); else bd.append("nobody brought in had this role before");
+    td.append(bd);
     tr.append(td, el("td", {class: "num"}, `${pctF(g.short_before)} → ${g.short_after === "" ? "no season" : pctF(g.short_after)}`));
     t.append(tr);
   }

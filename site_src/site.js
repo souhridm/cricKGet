@@ -52,6 +52,14 @@
   const teamName = slug => (IDX.teams.find(t => t.slug === slug) || {name: slug}).name;
   const range = (a, b) => a === b ? String(a) : `${a}-${b}`;
 
+  let NAME_ID = null;   // player name -> id, names shared by two players left out
+  function nameId() {
+    if (NAME_ID) return NAME_ID;
+    const m = new Map(), dup = new Set();
+    for (const p of IDX.players) { if (m.has(p.name)) dup.add(p.name); else m.set(p.name, p.id); }
+    for (const d of dup) m.delete(d);
+    return NAME_ID = m;
+  }
   function playerCard(p) {
     const c = el("article", {class: "card"});
     c.append(el("h2", {}, p.name));
@@ -67,7 +75,11 @@
     if (p.mates.length) {
       c.append(el("h3", {style: "margin-top:22px"}, "Played most with"));
       const ul = el("ul", {class: "mates"});
-      for (const [name, games] of p.mates) { const li = el("li"); li.append(el("span", {}, name), el("span", {class: "muted num"}, `${games} games`)); ul.append(li); }
+      for (const [name, games] of p.mates) {
+        const li = el("li"), id = nameId().get(name);
+        li.append(id ? el("a", {class: "plink", href: `#p=${encodeURIComponent(id)}`, title: `Open ${name}'s player card`}, name) : el("span", {}, name), el("span", {class: "muted num"}, `${games} games`));
+        ul.append(li);
+      }
       c.append(ul);
     }
     const main = p.teams.slice().sort((a, b) => b.m - a.m)[0];
@@ -96,11 +108,16 @@
     return c;
   }
 
+  // pick: index of the hit to open, or a player id (from a #p=<id> link) to open that player's card
   async function run(text, pick = 0) {
     out.hidden = false;
     out.replaceChildren(el("p", {class: "empty"}, "Loading the player list..."));
     try { await load(); } catch (e) { out.replaceChildren(el("p", {class: "empty"}, "The player list could not be loaded. Reload the page to try again.")); return; }
     const hits = search(text);
+    if (typeof pick === "string") {
+      const id = pick; pick = hits.findIndex(h => h.kind === "player" && h.o.id === id);
+      if (pick < 0) { const p = IDX.players.find(p => p.id === id); if (p) hits.unshift({kind: "player", o: p, s: 99}); pick = 0; }
+    }
     if (!text.trim()) { out.hidden = true; return; }
     if (!hits.length) {
       out.replaceChildren(el("p", {class: "empty"}, `No player or team matches "${text}". Try a surname, like Narine, or a team, like KKR.`));
@@ -121,6 +138,18 @@
     if (hits.length === 1) { list.hidden = true; wrap.style.gridTemplateColumns = "minmax(0, 1fr)"; }
   }
   form.addEventListener("submit", e => { e.preventDefault(); run(q.value); out.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
+  async function openFromHash() {
+    const m = location.hash.match(/^#p=(.+)$/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    try { await load(); } catch (e) { return run(id); }
+    const p = IDX.players.find(p => p.id === id);
+    q.value = p ? p.name : id;
+    await run(q.value, p ? id : 0);
+    out.scrollIntoView({block: "start"});
+  }
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
   let t; q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => run(q.value), 180); });
   for (const b of document.querySelectorAll(".scope button")) b.onclick = () => {
     scope = b.dataset.scope;

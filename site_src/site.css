@@ -61,6 +61,8 @@ section, section.wrap { padding-top: 72px; padding-bottom: 72px; }
 .chip { font-size: 13.5px; border: 1px solid var(--line); border-radius: var(--r-s); padding: 3px 10px; color: var(--ink); text-decoration: none; background: var(--page); }
 a.chip:hover { border-color: var(--accent); }
 .mates { columns: 2; column-gap: 28px; margin: 8px 0 0; padding: 0; list-style: none; }
+a.plink { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a.plink:hover { color: var(--accent); text-decoration-color: currentColor; }
 .mates li { break-inside: avoid; display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 @media (max-width: 640px) { .mates { columns: 1; } }
 .empty { color: var(--ink-2); padding: 20px 0; }

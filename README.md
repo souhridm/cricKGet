@@ -151,6 +151,13 @@ All pages share `site_src/theme.css` (linked by the site pages, inlined into the
 white and black, a muted green on white in light mode and a neon green on black in dark mode, following the system
 unless the nav toggle picks one.
 
+## Player links
+
+Every player name in the Explore charts (auction table and gap holders, squad completeness slot holders, player
+table, named age-chart outliers and the Best/Worst season tiles, network side panel) links to that player's card on
+the home page, `index.html#p=<Cricsheet id>`. Clicking a dot in the age chart does the same. On the home card the
+"Played most with" names open their own cards. A name shared by two players stays plain text.
+
 ## Network view
 
 - **All teams (default).** The league-wide graph: players are added pair by pair, strongest pairs first (most
