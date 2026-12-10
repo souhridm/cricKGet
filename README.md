@@ -1,12 +1,42 @@
 # cricKGet
 
-IPL squad analysis: who played with whom, how age relates to performance, how complete each XI was across the roles a
-T20 side needs, and whether auctions filled the gaps.
+**A cricket knowledge graph and data explorer for the IPL.** Every player, team and season since 2008, linked by who
+played with whom, with each XI checked against the 14 roles a T20 side needs and every auction, retention and trade
+tied back to the gaps it was meant to fill.
 
-Open `dashboard/index.html` (data and D3 embedded; works offline). `index.html#csk` opens on a team.
-The page has five tabs: a player network per franchise, a league-wide age chart, a team-by-season completeness grid,
-how each squad was built (auction, trades, signings, retentions) with what happened to last season's gaps, and a
-player table. The last tab used is remembered.
+**Live site: https://souhridm.github.io/cricKGet-site/** (search any player or team, explore the graphs, download the data)
+
+- **Player networks.** One graph per franchise: players linked by games played together, grouped into teammate
+  eras (Louvain), sized by performance or network centrality. Grouped, radial and free layouts, a teammate path finder,
+  full screen.
+- **Age chart.** Every player-season by age, with the median at each year.
+- **Squad completeness.** Each XI matched to 14 role slots (openers, phase bowlers, spinner, keeper and so on),
+  team by season.
+- **Auctions and moves.** 1,556 auction sales and 1,183 retentions, trades and signings from 2009 to 2026, and who
+  held last season's weak slots afterwards.
+
+A personal project. Data from [Cricsheet](https://cricsheet.org/), Wikidata and Wikipedia; see [Data](#data).
+
+## Quick start
+
+```bash
+git clone https://github.com/souhridm/cricKGet.git
+cd cricKGet
+open dashboard/index.html        # the whole explorer in one file: data and D3 embedded, works offline
+```
+
+`dashboard/index.html#csk` opens on a team, `#csk/p=MS%20Dhoni` on a player, `#csk/tab=auc` on a tab.
+To rebuild from the raw data, see [Build](#build).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `dashboard/template.html` | the explorer page (D3); `scripts/render.py` fills in the data and writes `dashboard/index.html` |
+| `site_src/` | website pages, shared `theme.css`, search script and images |
+| `scripts/` | fetch, parse, build and analysis scripts (Python 3), site build and publish |
+| `data/` | built outputs (JSON, CSV) and cached Wikipedia and Wikidata replies; raw Cricsheet files are fetched, not stored |
+| `vendor/` | D3 v7.9.0 (ISC licence) |
 
 ## Questions
 
@@ -58,7 +88,7 @@ than predicting one.
 | Birth dates, full names | Wikidata SPARQL on ESPNcricinfo ID (P2697) | cached in `data/wikidata_cache.json` |
 | Bowling style, listed role | Wikipedia cricketer infoboxes | `data/wiki_roles.csv` |
 | Auction sales and prices | Wikipedia "List of YYYY Indian Premier League personnel changes" | 2009 to 2026; no page for 2008 |
-| Retentions, trades, signings | same pages | retention lists for 2011, 2014, 2018–2026; trades most years |
+| Retentions, trades, signings | same pages | retention lists for 2011, 2014, 2018-2026; trades most years |
 
 ESPNcricinfo blocks automated access (Akamai 403), so it is not scraped.
 
@@ -105,33 +135,35 @@ Former teams: Deccan Chargers, Pune Warriors, Kochi Tuskers Kerala, Rising Pune 
 
 ## Website
 
-Live at https://souhridm.github.io/cricKGet-site/ (public repo `souhridm/cricKGet-site`, built site only; this repo
-stays private). Pages: home with player and team search (`data/search.json`), the dashboard as `explore.html`, and a
-data page with sources, licences and every download plus a zip.
+Live at https://souhridm.github.io/cricKGet-site/, served by GitHub Pages from `souhridm/cricKGet-site` (built site
+only). Pages: home with player and team search (`data/search.json`), the explorer as `explore.html`, and a data page
+with sources, licences and every download plus a zip.
 
 ```bash
 python3 -I scripts/render.py && python3 -I scripts/build_site.py   # -> site/ (gitignored)
 scripts/publish_site.sh                                            # one fresh commit, force-pushed to cricKGet-site
 ```
 
-Page sources are in `site_src/` (pages, `theme.css` shared with the dashboard, `site.css`, `site.js`, assets). The look is green, white and black: light theme is a muted green on white, dark is neon green on black, picked from the system or the nav toggle. The dashboard takes deep links:
-`explore.html#kkr`, `#kkr/p=SP%20Narine` (open a player), `#kkr/tab=auc` (open a tab).
+All pages share `site_src/theme.css` (linked by the site pages, inlined into the explorer by `render.py`): green,
+white and black, a muted green on white in light mode and a neon green on black in dark mode, following the system
+unless the nav toggle picks one.
 
 ## Network view
 
-The page design (dark theme, inspector panel, teammate path finder) started from a hand-edited copy of the dashboard;
-`dashboard/template.html` is that page with the data replaced by placeholders, and `render.py` inlines D3 from
-`vendor/` so the page works offline.
-
-- **Layout.** *Grouped* (default) finds teammate groups with Louvain community detection on games played together,
-  then draws each group as a compact spiral (best-linked players in the middle), with groups in era order and
-  captioned with the middle 80% of their seasons. Groups of one or two players join "Few shared games". Links
-  between groups are drawn faint. *Free* is a force layout with unlinked players on a ring outside. Both layouts
-  are settled before drawing, and labels that would overlap are dropped.
-- **Size by: network position.** Computed on the links drawn, so they change with the seasons and the threshold:
-  teammates linked (degree); games with linked teammates (weighted degree); bridging between groups (betweenness,
-  unweighted, normalised); linked to well-linked players (eigenvector centrality on games together).
-- **Colour by.** Teammate group, role, or first season in the window.
+- **Players.** The players with most games in the selected seasons, 20 to all of them (minus and plus buttons).
+  A player searched for or opened from a link is always drawn.
+- **Layout.** *Grouped* (default) draws each group as a compact spiral (best-linked players in the middle), groups
+  side by side in order. *Radial* puts every player on one ring, groups in order with gaps between them; inside a
+  group players are re-ordered so each sits near the teammates they played most with, and links curve through the
+  middle of the ring, more the further apart the two players sit. *Free* is a force layout with unlinked players on a
+  ring outside. Layouts are settled before drawing; *Re-run layout* starts again from new positions.
+- **Group by.** Teammate group (Louvain community detection on games played together, ordered by era and captioned
+  with the middle 80% of their seasons; groups of one or two join "Few shared games"), role, first season in the
+  window, or country (the seven most common, then Other). Grouping sets both colour and layout.
+- **Size by: network position.** Computed on the players and links drawn, so they change with the player count, the
+  seasons and the threshold: teammates linked (degree); games with linked teammates (weighted degree); bridging
+  between groups (betweenness, unweighted, normalised); linked to well-linked players (eigenvector centrality).
+- **Display.** Curved or straight links; shaded or flat nodes; hide players with no link; zoom, fit and full screen.
 
 ## Definitions
 
@@ -152,17 +184,17 @@ Roles are tagged per player, season and franchise from what the player did that 
 
 | Role | Needs (that season) | Quality components (z against league holders of the role) |
 |---|---|---|
-| Opener | 3+ innings at 1–2 and half their innings there, 30+ powerplay balls | runs per innings as opener, powerplay strike rate |
-| Top order | 60+ balls; 3+ innings at 3–4 and 40% of innings there | runs per innings, strike rate |
-| Middle order | 60+ balls; 3+ innings at 4–6 and 40% there | runs per innings, strike rate |
+| Opener | 3+ innings at 1-2 and half their innings there, 30+ powerplay balls | runs per innings as opener, powerplay strike rate |
+| Top order | 60+ balls; 3+ innings at 3-4 and 40% of innings there | runs per innings, strike rate |
+| Middle order | 60+ balls; 3+ innings at 4-6 and 40% there | runs per innings, strike rate |
 | (floater) | 60+ balls, 4+ innings, no band reached: top order if average position ≤ 4.5, else middle order (≤ 7) | as above |
-| Finisher | 40+ balls; 3+ innings at 5–7 and 40% there; 20+ death balls making 40% of balls faced | death strike rate, runs per innings |
+| Finisher | 40+ balls; 3+ innings at 5-7 and 40% there; 20+ death balls making 40% of balls faced | death strike rate, runs per innings |
 | Powerplay / Middle-overs / Death bowler | 36+ balls in the phase and one ball a match per over in it (6, 9, 5) | phase economy, phase wickets per over |
 | Spinner | Wikipedia style is spin, 48+ balls, 12 a match | economy, wickets per over |
 | Wicketkeeper | Wikipedia role says keeper, or a stumping that season | the keeper's best batting score |
 | Sixth bowler | holds a batting role and bowls 36+ balls, 6 a match | mean of batting score and economy z |
 
-Phases: powerplay overs 1–6, middle 7–15, death 16–20. Each z is shrunk by n/(n+60) balls. Bowling style comes from
+Phases: powerplay overs 1-6, middle 7-15, death 16-20. Each z is shrunk by n/(n+60) balls. Bowling style comes from
 Wikipedia infoboxes (`data/bowl_type_overrides.csv` fills a few blanks); 94 players have no known style, few of whom bowl.
 
 Each XI is matched to 14 slots. Batting (Opener ×2, Top order, Middle order, Finisher) is an optimal one-to-one
@@ -171,7 +203,7 @@ covers the powerplay and the death (Bumrah, Malinga) fills both. Wicketkeeper, S
 rest. A slot is filled at z ≥ −0.75, weak below that, blank if nobody in the XI holds the role (scored −1.5).
 Coverage = filled/14, quality = mean slot z. Star power = mean of the team's three best player-season role scores.
 
-`scripts/sensitivity_roles.py` varies each threshold. Across all variants, quality tracks win % at r 0.55–0.62 and the
+`scripts/sensitivity_roles.py` varies each threshold. Across all variants, quality tracks win % at r 0.55-0.62 and the
 best three players add little once quality is in. These use the same season's performances, so they describe the
 team that played; a predictive version (for judging auctions) should score players on their earlier seasons.
 
@@ -195,7 +227,7 @@ played an IPL match.
 
 `parse_moves.py` reads the retention, trade (transfer, trading window), replacement and signing tables on the same
 pages: 1,183 rows. Retention lists appear per team, so the team comes from the caption or the header just before
-each table; 2009–2013 trades are written as "To <team> <player>" cells. Totals match published figures where known
+each table; 2009-2013 trades are written as "To <team> <player>" cells. Totals match published figures where known
 (18 retained in 2018, 46 in 2025, 173 in 2026). Salaries are parsed when the table gives one; a bracketed dollar
 conversion after a rupee figure is ignored.
 
@@ -209,3 +241,9 @@ came, plus the share still short.
 
 Cricsheet data is released under the Open Data Commons Attribution License. Wikipedia text is CC BY-SA; Wikidata is
 CC0. Derived tables here keep those terms.
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE). Data keeps its source licence: Cricsheet data is under the
+[Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/), Wikidata is CC0, and text and tables
+from Wikipedia (including the cached pages in `data/raw/wiki_auction/`) are CC BY-SA 4.0. D3 is ISC.
