@@ -183,7 +183,8 @@ the home page, `index.html#p=<Cricsheet id>`. Clicking a dot in the age chart do
   dark mode), and the teammates they share at least the threshold of games with, plus the links among those teammates.
   In the radial layout the player sits in the middle. *Whole team* keeps the full graph with the player highlighted.
 - **Link colour (All teams).** *Team played in together* colours each link by the franchise where the pair played
-  together, grey when they did so at more than one; *Number of teams together* colours by how many franchises the
+  together; a pair who played together at more than one franchise gets one line per franchise, each as thick as
+  their games there; *Number of teams together* colours by how many franchises the
   pair shared (1, 2, 3 or more); *Plain* turns it off. The side panel says how many teams the player played for,
   with matches at each, and, for the selected player, how many teammates came from each shared team.
 - **Display.** Curved or straight links; shaded or flat nodes; hide players with no link; zoom, fit and full screen.

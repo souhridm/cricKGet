@@ -814,9 +814,13 @@ function placeLabels() {
 // (as in Flourish radial networks); elsewhere it bows gently to one side, which keeps parallel links apart
 function edgePath(l) {
   const a = l.source, b = l.target, f1 = v => v.toFixed(1);
-  if ($("edgeStyle").value === "straight") return `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
+  // strand i of n (one per shared team) bows out sideways so the strands fan apart between the two players
+  const L0 = Math.hypot(b.x - a.x, b.y - a.y) || 1, off = l.n ? (l.i - (l.n - 1) / 2) * 7 : 0;
+  const nx = -(b.y - a.y) / L0 * off, ny = (b.x - a.x) / L0 * off;
+  const straight = $("edgeStyle").value === "straight" || (LAYOUT === "radial" && RC && (a.p.id === egoFor || b.p.id === egoFor));
+  if (straight) return off ? `M${f1(a.x)},${f1(a.y)}Q${f1((a.x + b.x) / 2 + nx)},${f1((a.y + b.y) / 2 + ny)} ${f1(b.x)},${f1(b.y)}`
+    : `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
   let cx, cy;
-  if (LAYOUT === "radial" && RC && (a.p.id === egoFor || b.p.id === egoFor)) return `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
   if (LAYOUT === "radial" && RC) {
     let sep = Math.abs(Math.atan2(a.y - RC.y, a.x - RC.x) - Math.atan2(b.y - RC.y, b.x - RC.x));
     if (sep > Math.PI) sep = 2 * Math.PI - sep;
@@ -826,7 +830,7 @@ function edgePath(l) {
     const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, bend = Math.min(50, L * 0.14);
     cx = (a.x + b.x) / 2 - (b.y - a.y) / L * bend; cy = (a.y + b.y) / 2 + (b.x - a.x) / L * bend;
   }
-  return `M${f1(a.x)},${f1(a.y)}Q${f1(cx)},${f1(cy)} ${f1(b.x)},${f1(b.y)}`;
+  return `M${f1(a.x)},${f1(a.y)}Q${f1(cx + nx)},${f1(cy + ny)} ${f1(b.x)},${f1(b.y)}`;
 }
 
 const sharedSeasons = edge => Object.entries(edge.s).filter(([season, games]) => games && inWindow(season));
@@ -916,9 +920,9 @@ function drawLegend() {
   if (ec !== "plain") {
     const row = el("div", {class: "lg-links"});
     row.append(el("b", {class: "lg-title"}, ec === "team" ? "Links: team the pair played in together" : "Links: number of teams the pair played in together"));
-    const items = ec === "team" ? [["more than one team", "var(--t-old)"]] : EDGE_COUNT;
+    const items = ec === "team" ? [] : EDGE_COUNT;
     for (const [t, c] of items) { const sp = el("span", {class: "ln"}, t); sp.style.setProperty("--c", c); row.append(sp); }
-    if (ec === "team") row.append(el("span", {class: "muted"}, "one team: that team's colour"));
+    if (ec === "team") row.append(el("span", {class: "muted"}, "in that team's colour; a pair who played together at several teams has one line per team, thicker for more games"));
     lg.append(row);
   }
 }
@@ -958,6 +962,7 @@ function groupBy(by, teamGroups) {
 const EDGE_COUNT = [["1 team", "var(--edge)"], ["2 teams", "var(--c2)"], ["3 or more", "var(--c5)"]];
 const edgeMode = () => T && T.all ? $("edgeColour").value : "plain";
 function edgeColour(l, mode) {
+  if (l.k) return netTeamColor(bySlug.get(l.k));
   if (mode === "count") return EDGE_COUNT[Math.min(3, Math.max(1, l.nt)) - 1][1];
   return l.nt === 1 ? netTeamColor(bySlug.get(Object.keys(l.tm)[0])) : "var(--t-old)";
 }
@@ -1154,8 +1159,11 @@ function drawNetwork() {
   }
   sim.alpha(0).on("tick", paintNetwork);
 
-  gE.selectAll("path.edge").data(links, l => l.source.p.id + "|" + l.target.p.id).join("path")
-    .attr("class", coloured ? "edge tc" : "edge").attr("stroke-width", l => ww(l.w)).style("stroke", l => coloured ? edgeColour(l, ec) : null)
+  // team colours: a pair who played together at more than one team gets one strand per team (thickness = games there)
+  const segs = ec !== "team" ? links : links.flatMap(l => l.nt < 2 ? [l] :
+    Object.entries(l.tm).sort((a, b) => b[1] - a[1]).map(([k, g], i) => Object.assign(Object.create(l), {k, gw: g, i, n: l.nt})));
+  gE.selectAll("path.edge").data(segs, l => l.source.p.id + "|" + l.target.p.id + "|" + (l.k || "")).join("path")
+    .attr("class", coloured ? "edge tc" : "edge").attr("stroke-width", l => l.k ? Math.max(0.6, ww(l.gw)) : ww(l.w)).style("stroke", l => coloured ? edgeColour(l, ec) : null)
     .attr("stroke-opacity", l => (coloured ? 1.5 : 1) * (cross(l) ? Math.min(0.06, wo(l.w)) : layout === "radial" ? Math.min(0.55, wo(l.w) * 1.25) : wo(l.w)));
   const ng = gN.selectAll("g.node").data(nodes, n => n.p.id).join(enter => {
       const g = enter.append("g").attr("class", "node");
