@@ -161,6 +161,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid
 .edge { stroke: var(--edge); }
 .edge.hi { stroke: var(--accent); }
 .band { fill: var(--ink); opacity: .09; }
+.fitband { fill: var(--s2); opacity: .2; }
+.fitline { fill: none; stroke: var(--s2); stroke-width: 2.5px; }
+.rawdot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2px; }
 .trendline { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; }
 .trenddot { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5px; }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
@@ -244,6 +247,12 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .card-head { gap: 12px 20px; margin-bottom: 14px; }
   .note { font-size: 13.5px; }
   .legend { font-size: 13.5px; gap: 6px 14px; align-items: center; }
+  .legend .fit::before { width: 16px; height: 3px; border-radius: 2px; background: var(--s2); vertical-align: 3px; }
+  .age-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .age-facts div { background: var(--sunk); border-radius: var(--r-s); padding: 12px 14px; min-width: 0; }
+  .age-facts small { display: block; font-size: 12.5px; color: var(--ink-2); }
+  .age-facts b { display: block; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.2; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .age-facts span { display: block; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
   .legend .ramp::before { width: 46px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--seq-0), var(--seq-1)); border: 1px solid var(--line); }
   .legend .lg-title { color: var(--ink); font-weight: 650; margin-right: 2px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 650;
@@ -266,6 +275,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .seg button { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 0 13px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
   .seg button + button { border-left: 1px solid var(--line); }
   .seg button:hover { color: var(--ink); }
+  .seg button:disabled { opacity: .45; cursor: default; }
   .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .chk { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; color: var(--ink-2); cursor: pointer; }
   #legendNet { padding: 12px 0 14px; border-top: 1px solid var(--line); }
@@ -376,6 +386,9 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
         <b id="netN" aria-live="polite">0</b>
         <button type="button" class="btn sq" id="netMore" aria-label="Show more players">+</button>
         <span class="muted" id="netOf"></span></span>
+      <span class="seg" id="egoSeg" role="group" aria-label="With a player selected, show" title="With a player selected">
+        <button type="button" data-ego="1" aria-pressed="true">Selected player's links</button><button type="button" data-ego="0" aria-pressed="false">Whole team</button>
+      </span>
       <span class="seg" id="laySeg" role="group" aria-label="Layout">
         <button type="button" data-lay="clusters" aria-pressed="true">Grouped</button><button type="button" data-lay="radial" aria-pressed="false">Radial</button><button type="button" data-lay="force" aria-pressed="false">Free</button>
       </span>
@@ -429,10 +442,16 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
           <button type="button" data-age="kde" aria-pressed="true">Density</button><button type="button" data-age="both" aria-pressed="false">Density and dots</button><button type="button" data-age="dots" aria-pressed="false">Dots</button>
         </span>
         <label class="ctl">Y axis <select id="yStat"></select></label>
+        <label class="ctl">Trend <select id="trendFit">
+          <option value="1">Straight line</option>
+          <option value="2">Curve (quadratic)</option>
+          <option value="0">None</option>
+        </select></label>
       </div>
     </div>
     <div class="legend" id="legendSc"></div>
     <svg id="scatter" role="img" aria-label="Player-seasons: age against the selected statistic, as a density map or dots coloured by team, with the median at each age"></svg>
+    <div class="age-facts" id="ageFacts"></div>
     <p class="note" id="scNote"></p>
   </section>
 
@@ -647,6 +666,7 @@ net.call(zoom);
 net.on("click", e => { if (e.target === net.node()) focus(null); });
 let sim, nodes = [], links = [], focused = null, pos = new Map();
 let LAYOUT = "clusters", NET_N = 100, seed = 0, RC = null;
+let EGO = true, egoFor = null;   // with a player selected, draw only them and the teammates linked to them
 const NET_STEPS = [20, 40, 60, 100, 150, 250, 400];
 const keep = new Set();   // players asked for by name or from a link, drawn even when outside the top N
 
@@ -675,7 +695,7 @@ function labelSet(path = []) {
   if (LAYOUT === "radial" && RC && !path.length) {
     const top = new Set([...nodes].sort((a, b) => b.rad - a.rad).slice(0, 160));
     gL.selectAll("text").data(nodes.filter(n => top.has(n) || n === f), n => n.p.id).join("text")
-      .attr("class", "rlbl").text(n => n.p.id);
+      .attr("class", n => n.p.id === egoFor ? "lbl" : "rlbl").attr("text-anchor", "middle").text(n => n.p.id);
     placeLabels();
     return;
   }
@@ -697,7 +717,7 @@ function labelSet(path = []) {
 function placeLabels() {
   gL.selectAll("text").each(function (n) {
     const s = d3.select(this);
-    if (!this.classList.contains("rlbl")) { s.attr("x", n.x).attr("y", n.y - n.rad - 4); return; }
+    if (!this.classList.contains("rlbl") || !RC) { s.attr("x", n.x).attr("y", n.y - n.rad - 4); return; }
     const a = Math.atan2(n.y - RC.y, n.x - RC.x), d = n.rad + 5, deg = a * 180 / Math.PI, flip = Math.cos(a) < 0;
     s.attr("x", null).attr("y", null).attr("dy", "0.33em").attr("text-anchor", flip ? "end" : "start")
       .attr("transform", `translate(${(n.x + d * Math.cos(a)).toFixed(1)},${(n.y + d * Math.sin(a)).toFixed(1)}) rotate(${(flip ? deg + 180 : deg).toFixed(1)})`);
@@ -709,6 +729,7 @@ function edgePath(l) {
   const a = l.source, b = l.target, f1 = v => v.toFixed(1);
   if ($("edgeStyle").value === "straight") return `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
   let cx, cy;
+  if (LAYOUT === "radial" && RC && (a.p.id === egoFor || b.p.id === egoFor)) return `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
   if (LAYOUT === "radial" && RC) {
     let sep = Math.abs(Math.atan2(a.y - RC.y, a.x - RC.x) - Math.atan2(b.y - RC.y, b.x - RC.x));
     if (sep > Math.PI) sep = 2 * Math.PI - sep;
@@ -827,8 +848,20 @@ function drawNetwork() {
   const minS = +$("minShared").value, sk = $("sizeBy").value, layout = LAYOUT, by = $("colourBy").value;
   // the N players with most games in the window, plus anyone asked for by name
   const all = current().sort((a, b) => b.t.m - a.t.m || a.p.id.localeCompare(b.p.id));
-  const shown = all.slice(0, NET_N);
-  for (const id of keep) if (!shown.some(o => o.p.id === id)) { const o = all.find(o => o.p.id === id); if (o) shown.push(o); }
+  const ego = EGO && focused && all.some(o => o.p.id === focused);
+  egoFor = ego ? focused : null;
+  let shown;
+  if (ego) {
+    // the selected player and every teammate they share at least the threshold of games with
+    const mates = new Set([focused]);
+    for (const e of T.edges) if (e.a === focused || e.b === focused) {
+      if (d3.sum(sharedSeasons(e), ([, g]) => g) >= minS) mates.add(e.a === focused ? e.b : e.a);
+    }
+    shown = all.filter(o => mates.has(o.p.id));
+  } else {
+    shown = all.slice(0, NET_N);
+    for (const id of keep) if (!shown.some(o => o.p.id === id)) { const o = all.find(o => o.p.id === id); if (o) shown.push(o); }
+  }
   nodes = shown;
   let idx = new Map(nodes.map(n => [n.p.id, n]));
   links = [];
@@ -840,12 +873,14 @@ function drawNetwork() {
   }
   if ($("hideIso").checked) {
     const lk = new Set(links.flatMap(l => [l.source, l.target]));
-    nodes = nodes.filter(n => lk.has(n) || keep.has(n.p.id));
+    nodes = nodes.filter(n => lk.has(n) || keep.has(n.p.id) || n.p.id === focused);
     idx = new Map(nodes.map(n => [n.p.id, n]));
   }
-  $("netN").textContent = nodes.length; $("netOf").textContent = `of ${all.length}`;
-  $("netFewer").disabled = Math.min(NET_N, all.length) <= NET_STEPS[0];
-  $("netMore").disabled = NET_N >= all.length;
+  $("netN").textContent = nodes.length;
+  $("netOf").textContent = ego ? `linked to ${byId.get(focused).name}` : `of ${all.length}`;
+  $("netFewer").disabled = ego || Math.min(NET_N, all.length) <= NET_STEPS[0];
+  $("netMore").disabled = ego || NET_N >= all.length;
+  document.querySelectorAll("#egoSeg button").forEach(b => b.disabled = !focused);
 
   const adj = graphMetrics(nodes, links);
   for (const n of nodes) {
@@ -921,11 +956,12 @@ function drawNetwork() {
   } else if (layout === "radial") {
     // one ring, groups in order round it with a gap between them. Inside a group players are re-ordered so that each sits
     // near the teammates they played most with (weighted mean angle of their links, four passes), which shortens the curves
+    const hub = ego ? idx.get(focused) : null, ring = nodes.filter(n => n !== hub);
     const slot = n => 2 * n.rad + 3, gap = 3 * (2 * d3.mean(nodes, n => n.rad) + 3);
-    const R = Math.max(140, (d3.sum(nodes, slot) + gap * groups.length) / (2 * Math.PI));
+    const R = Math.max(140, (d3.sum(ring, slot) + gap * groups.length) / (2 * Math.PI));
     const nb = new Map(nodes.map(n => [n, []]));
     for (const l of links) { nb.get(l.source).push([l.target, l.w]); nb.get(l.target).push([l.source, l.w]); }
-    for (const g of groups) g.order = seed ? d3.shuffler(rnd)([...g.nodes]) : [...g.nodes].sort((a, b) => b.g_str - a.g_str || b.rad - a.rad);
+    for (const g of groups) { const gn = g.nodes.filter(n => n !== hub); g.order = seed ? d3.shuffler(rnd)(gn) : gn.sort((a, b) => b.g_str - a.g_str || b.rad - a.rad); }
     const place = () => {
       let s = 0;
       for (const g of groups) {
@@ -949,7 +985,8 @@ function drawNetwork() {
       place();
     }
     const cx = W / 2, cy = H / 2;
-    for (const n of nodes) { n.x = cx + R * Math.cos(n.th); n.y = cy + R * Math.sin(n.th); }
+    for (const n of ring) { n.x = cx + R * Math.cos(n.th); n.y = cy + R * Math.sin(n.th); }
+    if (hub) { hub.x = cx; hub.y = cy; hub.th = undefined; }
     const longest = d3.max(nodes, n => n.p.id.length) || 8;
     RC = {x: cx, y: cy, R, out: d3.max(nodes, n => n.rad) + 10 + Math.min(longest, 20) * 5.6};
     sim = d3.forceSimulation(nodes);
@@ -1008,6 +1045,7 @@ function drawNetwork() {
   ng.select("circle.hit").attr("r", n => Math.max(n.rad + 3, 8));
   // group captions: above each cluster when grouped; an arc inside the ring with its name when radial
   gC.selectAll("*").remove();
+  gL.selectAll("text").remove();   // labels are rebuilt for the new layout (radial ones are rotated)
   if (layout === "clusters") gC.selectAll("text").data(groups).join("text")
     .attr("class", "grp-lbl").attr("text-anchor", "middle")
     .attr("x", g => g.cx).attr("y", g => g.top_y - 22).text(g => g.label);
@@ -1046,6 +1084,12 @@ function paintNetwork() {
 }
 
 function focus(id) {
+  if (EGO && (id || null) !== egoFor) {
+    if (id) { const p = T.players.find(p => p.id === id); if (!p || !totals(p).m) return false; }
+    focused = id || null; pathActive = false; currentPath = [];
+    drawNetwork();   // draws the selected player's links, then calls focus again
+    return true;
+  }
   if (id && !nodes.some(n => n.p.id === id)) {
     const p = T.players.find(p => p.id === id);
     if (!p || !totals(p).m) return false;
@@ -1058,6 +1102,7 @@ function focus(id) {
   $("pathResult").replaceChildren();
   gN.selectAll("g.node").classed("selected", d => d.p.id === id)
     .attr("aria-pressed", d => String(d.p.id === id));
+  gN.selectAll(".player-dot").attr("fill", d => d.p.id === id ? "var(--ink)" : nodeColour(d));
   const side = $("side");
   if (!id) {
     gN.selectAll("g.node").classed("faded", false);
@@ -1282,10 +1327,38 @@ function legendSc() {
     lg.append(b);
   }
   if (AGE_MODE !== "dots") lg.append(el("span", {class: "ramp"}, "fewer to more player-seasons"));
-  lg.append(el("span", {class: "trend"}, "median at each age (band: middle half)"));
+  lg.append(el("span", {class: "trend"}, "median by age, smoothed (band: middle half; open dots: each age on its own)"));
+  if ($("trendFit").value !== "0") lg.append(el("span", {class: "fit"}, ($("trendFit").value === "2" ? "quadratic" : "linear") + " fit, 95% band"));
 }
 const groupKey = t => t.active ? t.slug : "old";
 
+// least-squares polynomial fit of y on age (degree 1 or 2), centred on the mean age for stability;
+// se(x) is the standard error of the fitted mean at x, for a 95% band like seaborn's regplot
+function invertM(A) {
+  const n = A.length, M = A.map((r, i) => [...r, ...d3.range(n).map(j => +(i === j))]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    const d = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; }
+  }
+  return M.map(r => r.slice(n));
+}
+function fitPoly(xs, ys, deg) {
+  const n = xs.length, k = deg + 1;
+  if (n <= k + 2) return null;
+  const xm = d3.mean(xs), row = x => d3.range(k).map(j => (x - xm) ** j), X = xs.map(row);
+  const inv = invertM(d3.range(k).map(i => d3.range(k).map(j => d3.sum(X, r => r[i] * r[j]))));
+  if (!inv) return null;
+  const Xty = d3.range(k).map(i => d3.sum(X, (r, t) => r[i] * ys[t]));
+  const b = inv.map(r => d3.sum(r, (v, j) => v * Xty[j]));
+  const pred = x => d3.sum(row(x), (v, j) => v * b[j]);
+  const res = ys.map((y, t) => y - pred(xs[t])), sse = d3.sum(res, r => r * r), s2 = sse / (n - k);
+  const se = x => { const v = row(x); return Math.sqrt(s2 * d3.sum(v, (vi, i) => vi * d3.sum(v, (vj, j) => inv[i][j] * vj))); };
+  const ym = d3.mean(ys), r2 = 1 - sse / (d3.sum(ys, y => (y - ym) ** 2) || 1);
+  return {b, xm, pred, se, r2, n, seB: j => Math.sqrt(s2 * inv[j][j])};
+}
 let AGE_MODE = "kde";
 try { AGE_MODE = localStorage.getItem("crick-age") || "kde"; } catch (e) {}
 document.querySelectorAll("#ageSeg button").forEach(b => {
@@ -1321,6 +1394,7 @@ function drawScatter() {
 
   // 2D kernel density of the shown player-seasons (Gaussian, in screen space), filled from light to dark green
   const mode = AGE_MODE, bw = Math.max(10, Math.min(26, (W - M.l - M.r) / 45));
+  let outer = null;   // the outermost contour drawn; seasons outside it are the outliers
   if (mode !== "dots" && shown.length >= 10) {
     const dens = d3.contourDensity().x(d => x(d.x)).y(d => y(d.y)).size([W, H]).bandwidth(bw).thresholds(14)(shown);
     const top = d3.max(dens, c => c.value) || 1;
@@ -1328,7 +1402,11 @@ function drawScatter() {
     sc.insert("g", ".axis").attr("class", "kde").attr("clip-path", "url(#ageClip)").selectAll("path").data(dens.slice(1)).join("path")
       .attr("d", d3.geoPath()).attr("fill", c => fillC(c.value)).attr("fill-opacity", mode === "both" ? 0.75 : 0.95)
       .attr("stroke", "var(--accent)").attr("stroke-opacity", 0.35).attr("stroke-width", 0.6);
+    if (dens[1]) outer = dens[1].coordinates;
   }
+  // outliers: seasons outside the outermost contour, drawn as dots in density mode; the furthest from the middle are named
+  const inside = (px, py) => outer.some(([ring, ...holes]) => d3.polygonContains(ring, [px, py]) && !holes.some(hl => d3.polygonContains(hl, [px, py])));
+  const outliers = outer ? shown.filter(d => !inside(x(d.x), y(d.y))) : [];
   sc.append("clipPath").attr("id", "ageClip").append("rect").attr("x", M.l).attr("y", M.t).attr("width", W - M.l - M.r).attr("height", H - M.t - M.b);
   // dots: faded ones first so the isolated teams sit on top; in density mode they are left out
   if (mode !== "kde") {
@@ -1340,23 +1418,85 @@ function drawScatter() {
       .attr("stroke", mode === "both" ? "none" : "var(--surface)").attr("stroke-width", 0.8);
   }
 
-  // median and IQR per whole year of age, over the shown dots; ages with fewer than 15 player-seasons are skipped
-  const bins = d3.rollups(shown, v => {
-    const a = v.map(d => d.y).sort(d3.ascending);
-    return {n: a.length, q1: d3.quantile(a, .25), med: d3.quantile(a, .5), q3: d3.quantile(a, .75)};
-  }, d => Math.floor(d.x)).filter(([, b]) => b.n >= 15).sort((a, b) => a[0] - b[0])
-    .map(([age, b]) => ({age, ...b}));
+  if (outliers.length) {
+    if (mode === "kde") sc.append("g").selectAll("circle").data(outliers).join("circle")
+      .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 3)
+      .attr("fill", d => teamColor(d.t)).attr("fill-opacity", 0.85).attr("stroke", "var(--surface)").attr("stroke-width", 0.8);
+    const mx = d3.median(shown, d => d.x), my = d3.median(shown, d => d.y);
+    const sx = d3.deviation(shown, d => d.x) || 1, sy = d3.deviation(shown, d => d.y) || 1;
+    const far = d => Math.hypot((d.x - mx) / sx, (d.y - my) / sy);
+    const boxes = [], named = [];
+    for (const d of [...outliers].sort((a, b) => far(b) - far(a))) {
+      const px = x(d.x), py = y(d.y), w = (d.p.name.length + 5) * 6.4 + 4, left = px > (M.l + W - M.r) / 2;
+      const bx = {x0: left ? px - w - 6 : px + 6, x1: left ? px - 6 : px + w + 6, y0: py - 8, y1: py + 6};
+      if (bx.x0 < M.l || bx.x1 > W - M.r || boxes.some(o => bx.x0 < o.x1 && bx.x1 > o.x0 && bx.y0 < o.y1 && bx.y1 > o.y0)) continue;
+      boxes.push(bx); named.push({d, px, py, left});
+      if (named.length >= 8) break;
+    }
+    sc.append("g").selectAll("text").data(named).join("text").attr("class", "lbl")
+      .attr("x", o => o.left ? o.px - 6 : o.px + 6).attr("y", o => o.py + 4).attr("text-anchor", o => o.left ? "end" : "start")
+      .text(o => `${o.d.p.name} ${o.d.s}`);
+  }
+
+  // median by whole year of age, smoothed: each age pools the seasons at age - 1, age and age + 1, drawn as a smooth curve.
+  // Ages with fewer than 15 player-seasons of their own are skipped; open dots are each age's own median
+  const byAge = d3.group(shown, d => Math.floor(d.x));
+  const vals = a => [a - 1, a, a + 1].flatMap(k => (byAge.get(k) || []).map(d => d.y)).sort(d3.ascending);
+  const bins = [...byAge].map(([age, v]) => {
+    const own = v.map(d => d.y).sort(d3.ascending), pool = vals(age);
+    return {age, n: own.length, raw: d3.quantile(own, .5), q1: d3.quantile(pool, .25), med: d3.quantile(pool, .5), q3: d3.quantile(pool, .75)};
+  }).filter(b => b.n >= 15).sort((a, b) => a.age - b.age);
   const bx = b => x(b.age + 0.5);
   sc.append("path").datum(bins).attr("class", "band")
-    .attr("d", d3.area().x(bx).y0(b => y(b.q1)).y1(b => y(b.q3)).curve(d3.curveMonotoneX));
+    .attr("d", d3.area().x(bx).y0(b => y(b.q1)).y1(b => y(b.q3)).curve(d3.curveBasis));
+
+  // regression trend (regplot): least squares on every shown season, with the 95% band of the fitted mean
+  const deg = +$("trendFit").value;
+  const lin = fitPoly(shown.map(d => d.x), shown.map(d => d.y), 1);
+  const fitd = deg === 2 ? fitPoly(shown.map(d => d.x), shown.map(d => d.y), 2) : lin;
+  const [ax0, ax1] = d3.extent(shown, d => d.x);
+  if (deg && fitd) {
+    const grid = d3.range(ax0, ax1 + 1e-9, (ax1 - ax0) / 80 || 1).map(a => ({a, m: fitd.pred(a), e: 1.96 * fitd.se(a)}));
+    sc.append("path").datum(grid).attr("class", "fitband").attr("clip-path", "url(#ageClip)")
+      .attr("d", d3.area().x(g => x(g.a)).y0(g => y(g.m - g.e)).y1(g => y(g.m + g.e)));
+    sc.append("path").datum(grid).attr("class", "fitline").attr("clip-path", "url(#ageClip)")
+      .attr("d", d3.line().x(g => x(g.a)).y(g => y(g.m)));
+  }
   sc.append("path").datum(bins).attr("class", "trendline")
-    .attr("d", d3.line().x(bx).y(b => y(b.med)).curve(d3.curveMonotoneX));
-  sc.append("g").selectAll("circle").data(bins).join("circle").attr("class", "trenddot")
-    .attr("cx", bx).attr("cy", b => y(b.med)).attr("r", 3.5);
-  // name the peak, the one direct label on this chart
-  const peak = bins.length ? bins.reduce((a, b) => (st.lowGood ? b.med < a.med : b.med > a.med) ? b : a) : null;
+    .attr("d", d3.line().x(bx).y(b => y(b.med)).curve(d3.curveBasis));
+  sc.append("g").selectAll("circle").data(bins).join("circle").attr("class", "rawdot")
+    .attr("cx", bx).attr("cy", b => y(b.raw)).attr("r", 2.6);
+  // name the peak of the smoothed median, the one direct label on this chart
+  const better = (a, b) => st.lowGood ? a < b : a > b;
+  const peak = bins.length ? bins.reduce((a, b) => better(b.med, a.med) ? b : a) : null;
   if (peak) sc.append("text").attr("class", "lbl").attr("x", bx(peak)).attr("y", y(peak.med) - 10).attr("text-anchor", "middle")
-    .text(`best median at ${peak.age}: ${fmt(peak.med, yk)}`);
+    .text(`median peaks at ${peak.age}: ${fmt(peak.med, yk)}`);
+
+  // summary tiles: trend, best and worst medians, best and worst single seasons, ages covered
+  const sf = v => d3.format(Math.abs(v) < 1 ? "+.2f" : "+.1f")(v), f1 = d3.format(".1f");
+  const tiles = [];
+  if (lin) {
+    const b1 = lin.b[1], e = 1.96 * lin.seB(1), r = Math.sign(b1) * Math.sqrt(Math.max(0, lin.r2));
+    tiles.push(["Trend a year of age", sf(b1), `95% CI ${sf(b1 - e)} to ${sf(b1 + e)}${b1 - e < 0 && b1 + e > 0 ? " (includes 0)" : ""} · r ${d3.format(".2f")(r)}`]);
+  }
+  if (deg === 2 && fitd && fitd.b[2]) {
+    const turn = fitd.xm - fitd.b[1] / (2 * fitd.b[2]), hump = fitd.b[2] < 0;
+    tiles.push([hump ? "Curve peaks at" : "Curve lowest at", turn >= ax0 && turn <= ax1 ? `age ${f1(turn)}` : "outside the ages",
+      `${hump ? "highest" : "lowest"} fitted value ${turn >= ax0 && turn <= ax1 ? fmt(fitd.pred(turn), yk) : "-"} · R² ${d3.format(".3f")(fitd.r2)}`]);
+  }
+  if (bins.length) {
+    const lo = bins.reduce((a, b) => better(a.raw, b.raw) ? b : a), hi = bins.reduce((a, b) => better(b.raw, a.raw) ? b : a);
+    tiles.push(["Best median", `age ${hi.age}`, `${fmt(hi.raw, yk)} over ${hi.n} player-seasons`]);
+    tiles.push(["Worst median", `age ${lo.age}`, `${fmt(lo.raw, yk)} over ${lo.n} player-seasons`]);
+  }
+  if (shown.length) {
+    const top = shown.reduce((a, b) => better(b.y, a.y) ? b : a), bot = shown.reduce((a, b) => better(a.y, b.y) ? b : a);
+    const who = d => `${d.p.name}, ${d.t.slug.toUpperCase()} ${d.s}, age ${Math.floor(d.x)}`;
+    tiles.push(["Best season", fmt(top.y, yk), who(top)]);
+    tiles.push(["Worst season", fmt(bot.y, yk), who(bot)]);
+    tiles.push(["Ages", `${Math.floor(ax0)} to ${Math.floor(ax1)}`, `median age ${f1(d3.median(shown, d => d.x))}, ${d3.format(",")(shown.length)} seasons`]);
+  }
+  $("ageFacts").replaceChildren(...tiles.map(([k, v, s]) => { const d = el("div"); d.append(el("small", {}, k), el("b", {}, v), el("span", {}, s)); return d; }));
 
   // hover: nearest shown dot, plus that age's summary
   const del = d3.Delaunay.from(shown, d => x(d.x), d => y(d.y));
@@ -1373,7 +1513,8 @@ function drawScatter() {
         lines.push([d.t.name + ", " + d.s, ""], ["Age", d3.format(".1f")(d.x)], [st.label, fmt(d.y, yk)],
           ["Matches", String(d.v.m)], "hr");
       } else ring.style("display", "none");
-      if (b) lines.push([`Age ${age}`, `median ${fmt(b.med, yk)}, middle half ${fmt(b.q1, yk)} to ${fmt(b.q3, yk)}`], ["Player-seasons", String(b.n)]);
+      if (b) lines.push([`Age ${age}`, `median ${fmt(b.raw, yk)} (smoothed ${fmt(b.med, yk)}, middle half ${fmt(b.q1, yk)} to ${fmt(b.q3, yk)})`], ["Player-seasons", String(b.n)]);
+      if (deg && fitd) { const a = x.invert(mx); lines.push(["Trend line", `${fmt(fitd.pred(a), yk)} at ${f1(a)}`]); }
       else lines.push([`Age ${age}`, "too few player-seasons for a median"]);
       tipLines(near ? d.p.name : `Age ${age}`, near ? lines : lines.slice(0));
       moveTip(ev);
@@ -1388,6 +1529,9 @@ function drawScatter() {
   if (noAge) bits.push(`${noAge} without a known birth date.`);
   if (yHi < ys.at(-1)) bits.push(`The top 0.5% of values are drawn at the top edge.`);
   if (!bins.length) bits.push("No age has 15 or more of the shown player-seasons, so there is no median line.");
+  if (outliers.length) bits.push(`${d3.format(",")(outliers.length)} seasons lie outside the outermost contour${AGE_MODE === "kde" ? " and are drawn as dots" : ""}; the furthest from the middle are named.`);
+  bits.push("The median line pools each age with the years either side; open dots are each age's own median.");
+  if (deg) bits.push(`The ${deg === 2 ? "curve" : "straight line"} is a least-squares fit to every season shown, with a 95% band for the fitted mean; most seasons sit far from it, so treat the slope as a summary, not a prediction.`);
   bits.push("Click team names to isolate them.");
   $("scNote").textContent = bits.join(" ");
 }
@@ -1557,6 +1701,11 @@ document.querySelectorAll("#laySeg button").forEach(b => b.onclick = () => {
   drawNetwork();
 });
 $("colourBy").onchange = drawNetwork;
+document.querySelectorAll("#egoSeg button").forEach(b => b.onclick = () => {
+  EGO = b.dataset.ego === "1";
+  document.querySelectorAll("#egoSeg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  drawNetwork();
+});
 $("hideIso").onchange = drawNetwork;
 $("edgeStyle").onchange = paintNetwork;
 $("nodeStyle").onchange = () => { const flat = $("nodeStyle").value === "flat"; net.classed("bubble", !flat); gN.selectAll(".gloss").style("display", flat ? "none" : null); };
@@ -1564,6 +1713,7 @@ $("netMore").onclick = () => { NET_N = NET_STEPS.find(x => x > NET_N) ?? Infinit
 $("netFewer").onclick = () => { const cap = Math.min(NET_N, current().length); NET_N = [...NET_STEPS].reverse().find(x => x < cap) ?? NET_STEPS[0]; drawNetwork(); };
 $("minShared").oninput = () => { $("minSharedV").textContent = $("minShared").value; drawNetwork(); };
 $("yStat").onchange = drawScatter;
+$("trendFit").onchange = drawScatter;
 $("find").oninput = () => $("find").setCustomValidity("");
 $("find").onchange = () => {
   const search = $("find");

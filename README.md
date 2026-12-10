@@ -40,7 +40,10 @@ To rebuild from the raw data, see [Build](#build).
 
 ## Questions
 
-1. **Which ages do players do best at?** Age chart: a 2D kernel density of player-seasons (or the dots themselves), with the median and middle half by age.
+1. **Which ages do players do best at?** Age chart: a 2D kernel density of player-seasons (or the dots themselves),
+   with seasons outside the outermost contour drawn and the furthest named, a smoothed median by age (each age pooled
+   with the years either side), a least-squares trend line or quadratic curve with a 95% band, and tiles for the slope
+   (with its CI), best and worst medians, best and worst seasons and the ages covered.
 2. **How complete was each XI?** Every XI is checked against 14 role slots (below). Coverage = slots filled, quality =
    how good the slot holders were.
 3. **Can individual performances carry a squad with gaps?** Compare quality and star power (best three players) as
@@ -163,6 +166,9 @@ unless the nav toggle picks one.
 - **Size by: network position.** Computed on the players and links drawn, so they change with the player count, the
   seasons and the threshold: teammates linked (degree); games with linked teammates (weighted degree); bridging
   between groups (betweenness, unweighted, normalised); linked to well-linked players (eigenvector centrality).
+- **Selected player.** Selecting a player (click, search or a `p=` link) draws only that player, in black (white in
+  dark mode), and the teammates they share at least the threshold of games with, plus the links among those teammates.
+  In the radial layout the player sits in the middle. *Whole team* keeps the full graph with the player highlighted.
 - **Display.** Curved or straight links; shaded or flat nodes; hide players with no link; zoom, fit and full screen.
 
 ## Definitions
