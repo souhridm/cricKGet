@@ -173,13 +173,19 @@ the home page, `index.html#p=<Cricsheet id>`. Clicking a dot in the age chart do
 - **Group by.** Teammate group (Louvain community detection on games played together, ordered by era and captioned
   with the middle 80% of their seasons; groups of one or two join "Few shared games"), role, first season in the
   window, country (the seven most common, then Other), or, in All teams, team (each player's franchise with most
-  games in the window; defunct franchises join "Former teams"). Grouping sets both colour and layout.
+  games in the window; former franchises such as Rising Pune Supergiant have their own colour). With a player
+  selected, Team means the team each teammate played in *with that player*, so Dhoni's teammates split into CSK, RPS
+  and "More than one team" (grey). Grouping sets both colour and layout.
 - **Size by: network position.** Computed on the players and links drawn, so they change with the player count, the
   seasons and the threshold: teammates linked (degree); games with linked teammates (weighted degree); bridging
   between groups (betweenness, unweighted, normalised); linked to well-linked players (eigenvector centrality).
 - **Selected player.** Selecting a player (click, search or a `p=` link) draws only that player, in black (white in
   dark mode), and the teammates they share at least the threshold of games with, plus the links among those teammates.
   In the radial layout the player sits in the middle. *Whole team* keeps the full graph with the player highlighted.
+- **Link colour (All teams).** *Team played in together* colours each link by the franchise where the pair played
+  together, grey when they did so at more than one; *Number of teams together* colours by how many franchises the
+  pair shared (1, 2, 3 or more); *Plain* turns it off. The side panel says how many teams the player played for,
+  with matches at each, and, for the selected player, how many teammates came from each shared team.
 - **Display.** Curved or straight links; shaded or flat nodes; hide players with no link; zoom, fit and full screen.
 
 ## Definitions

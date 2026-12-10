@@ -85,6 +85,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 va
   --div-lo: #cf3f48; --div-mid: #eef0ee; --div-hi: #13897d;
   --t-kkr: #6a4ce2; --t-csk: #d9a300; --t-mi: #1f5fbf; --t-rcb: #d62828; --t-dc: #1d9fc4;
   --t-pbks: #a0522d; --t-rr: #e8489a; --t-srh: #f47230; --t-gt: #44546a; --t-lsg: #00a878; --t-old: #b0b0b0;
+  --t-dec: #77862f; --t-pwi: #5e7a96; --t-ktk: #8c6239; --t-rps: #a3305f; --t-gl: #c96a1b;
   --c1: #13897d; --c2: #d0651d; --c3: #2f6fd0; --c4: #a88400; --c5: #cf3f48; --c6: #5b8a1e; --c7: #8a5a3c; --c8: #c2477f;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -93,6 +94,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 va
   --div-lo: #ff8b92; --div-mid: #2a302b; --div-hi: #5fd9c9;
   --t-kkr: #aa92ff; --t-csk: #f2c200; --t-mi: #73aaef; --t-rcb: #f17777; --t-dc: #4cc6e8;
   --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #aab7ce; --t-lsg: #36ce9c; --t-old: #929a96;
+  --t-dec: #b6c463; --t-pwi: #9db4cc; --t-ktk: #c99a6c; --t-rps: #e0709c; --t-gl: #f0a052;
   --c1: #5fd9c9; --c2: #ffad66; --c3: #79a9f5; --c4: #e9cb63; --c5: #ff8b92; --c6: #a6e07a; --c7: #d1a283; --c8: #f39bc4;
 } }
 :root[data-theme="dark"] {
@@ -101,6 +103,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 va
   --div-lo: #ff8b92; --div-mid: #2a302b; --div-hi: #5fd9c9;
   --t-kkr: #aa92ff; --t-csk: #f2c200; --t-mi: #73aaef; --t-rcb: #f17777; --t-dc: #4cc6e8;
   --t-pbks: #c87a4a; --t-rr: #f06aae; --t-srh: #f4893f; --t-gt: #aab7ce; --t-lsg: #36ce9c; --t-old: #929a96;
+  --t-dec: #b6c463; --t-pwi: #9db4cc; --t-ktk: #c99a6c; --t-rps: #e0709c; --t-gl: #f0a052;
   --c1: #5fd9c9; --c2: #ffad66; --c3: #79a9f5; --c4: #e9cb63; --c5: #ff8b92; --c6: #a6e07a; --c7: #d1a283; --c8: #f39bc4;
 }
 * { box-sizing: border-box; }
@@ -129,6 +132,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid
 .legend { display: flex; gap: 6px 14px; flex-wrap: wrap; color: var(--ink-2); font-size: 12.5px; }
 .legend span::before, .legend button::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
   background: var(--c); margin-right: 5px; vertical-align: -1px; }
+.legend .ln::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
+.legend .lg-links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 6px; }
 .legend .ovs::before { background: none; border: 1.5px dashed var(--ink-2); width: 9px; height: 9px; }
 .legend .trend::before { width: 16px; height: 2px; border-radius: 1px; background: var(--ink); vertical-align: 3px; }
 .legend button { font: inherit; color: var(--ink-2); background: none; border: 1px solid transparent; border-radius: 999px;
@@ -163,7 +168,7 @@ a.plink:hover { color: var(--accent); text-decoration-color: currentColor; }
 .node { transition: opacity .15s; }
 .faded { opacity: .12; }
 .edge { stroke: var(--edge); }
-.edge.hi { stroke: var(--accent); }
+.edge.hi:not(.tc) { stroke: var(--accent) !important; }
 .band { fill: var(--ink); opacity: .09; }
 .fitband { fill: var(--ink-2); opacity: .18; }
 .fitline { fill: none; stroke: var(--ink-2); stroke-width: 2.5px; }
@@ -297,7 +302,8 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   #net.bubble .player-dot { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: .8px; }
   .node .gloss { pointer-events: none; stroke: none; }
   .edge { fill: none; }
-  .edge.hi { stroke: var(--accent); stroke-opacity: .95; }
+  .edge.hi { stroke-opacity: .95; }
+  .edge.hi:not(.tc) { stroke: var(--accent) !important; }
   .lbl { stroke: var(--sunk); }
   .rlbl { fill: var(--ink); font-size: 10.5px; paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
   .grp-lbl { fill: var(--ink-2); font: 650 12.5px/1 var(--font); paint-order: stroke; stroke: var(--sunk); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
@@ -409,6 +415,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
     </div>
     <div class="net-bar">
       <label class="ctl">Link if at least <input type="range" id="minShared" min="1" max="40" value="5"> <span id="minSharedV">5</span> games together</label>
+      <label class="ctl">Link colour <select id="edgeColour"><option value="team">Team played in together</option><option value="count">Number of teams together</option><option value="plain">Plain</option></select></label>
       <label class="ctl">Edges <select id="edgeStyle"><option value="curved">Curved</option><option value="straight">Straight</option></select></label>
       <label class="ctl">Nodes <select id="nodeStyle"><option value="bubble">Shaded</option><option value="flat">Flat</option></select></label>
       <label class="chk"><input type="checkbox" id="hideIso"> Hide players with no link</label>
@@ -559,6 +566,7 @@ const SBY = Object.fromEntries(STATS.map(s => [s.k, s]));
 const ROLES = [{k: "Batter", c: "var(--s1)"}, {k: "Bowler", c: "var(--s2)"}, {k: "All-rounder", c: "var(--s3)"}];
 const roleColor = Object.fromEntries(ROLES.map(r => [r.k, r.c]));
 const teamColor = t => t.active ? `var(--t-${t.slug})` : "var(--t-old)";
+const netTeamColor = t => t ? `var(--t-${t.slug})` : "var(--t-old)";   // network: former franchises get their own colour
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -584,14 +592,15 @@ const ALL = (() => {
     for (const e of t.edges) {
       const [a, b] = e.a < e.b ? [e.a, e.b] : [e.b, e.a], k = a + "|" + b;
       let o = E.get(k);
-      if (!o) { o = {a, b, s: {}}; E.set(k, o); }
-      for (const [s, g] of Object.entries(e.s)) o.s[s] = (o.s[s] || 0) + g;
+      if (!o) { o = {a, b, s: {}, ts: {}}; E.set(k, o); }
+      for (const [s, g] of Object.entries(e.s)) { o.s[s] = (o.s[s] || 0) + g; if (g) (o.ts[s] || (o.ts[s] = {}))[t.slug] = g; }
     }
   }
   for (const q of P.values()) q.dates.sort();
   return {slug: "all", name: "All teams", active: true, all: true, matches_per_season: mps, players: [...P.values()], edges: [...E.values()]};
 })();
 bySlug.set("all", ALL);
+const ALL_BY = new Map(ALL.players.map(p => [p.id, p]));
 // a player's team in the window: the franchise they played most matches for
 function mainTeam(p) {
   if (!T.all) return T;
@@ -812,6 +821,16 @@ function edgePath(l) {
 }
 
 const sharedSeasons = edge => Object.entries(edge.s).filter(([season, games]) => games && inWindow(season));
+// games a pair played together at each franchise in the window, e.g. {csk: 120, rps: 14}
+function pairTeams(edge) {
+  if (!edge.ts) { const w = d3.sum(sharedSeasons(edge), ([, g]) => g); return w ? {[T.slug]: w} : {}; }
+  const c = {};
+  for (const [s, ts] of Object.entries(edge.ts)) if (inWindow(s)) for (const k in ts) c[k] = (c[k] || 0) + ts[k];
+  return c;
+}
+const teamsText = c => Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, m]) => `${k.toUpperCase()} ${m}`).join(", ");
+const fullWindow = () => $("from").value === allSeasons[0] && $("to").value === allSeasons[allSeasons.length - 1];
+let EGO_TM = new Map();   // teammate id -> pairTeams with the selected player (selected-player view)
 const seasonCounts = seasons => seasons.map(([season, games]) => `${season}: ${games}`).join(" · ");
 
 // ---------- graph metrics ----------
@@ -876,23 +895,39 @@ function communities(nodes, adj) {
 const CLUSTER_C = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)"];
 let groups = [];
 const GROUP_TITLE = {cluster: "Teammate groups", role: "Role", era: "First season", country: "Country", team: "Team (most matches)"};
+const groupTitle = by => by === "team" && egoFor ? `Team played in with ${byId.get(egoFor).name}` : GROUP_TITLE[by];
 const nodeColour = n => n.grp ? n.grp.c : "var(--t-old)";
 let eraScale = () => "var(--s1)";
 function drawLegend() {
   const lg = $("legendNet"), by = $("colourBy").value;
-  lg.replaceChildren(el("b", {class: "lg-title"}, GROUP_TITLE[by]));
+  lg.replaceChildren(el("b", {class: "lg-title"}, groupTitle(by)));
   for (const g of groups) { const s = el("span", {}, g.label); s.style.setProperty("--c", g.c); lg.append(s); }
   lg.append(el("span", {class: "ovs"}, "overseas player"));
+  const ec = edgeMode();
+  if (ec !== "plain") {
+    const row = el("div", {class: "lg-links"});
+    row.append(el("b", {class: "lg-title"}, ec === "team" ? "Links: team the pair played in together" : "Links: number of teams the pair played in together"));
+    const items = ec === "team" ? [["more than one team", "var(--t-old)"]] : EDGE_COUNT;
+    for (const [t, c] of items) { const sp = el("span", {class: "ln"}, t); sp.style.setProperty("--c", c); row.append(sp); }
+    if (ec === "team") row.append(el("span", {class: "muted"}, "one team: that team's colour"));
+    lg.append(row);
+  }
 }
 // groups for the chosen "Group by"; teammate groups (Louvain) are worked out separately and passed in
 function groupBy(by, teamGroups) {
   if (by === "cluster") return teamGroups;
   let key, order, label, colour;
-  if (by === "team") {
-    key = n => n.team ? (n.team.active ? n.team.slug : "old") : "old";
-    order = [...TEAMS.filter(t => t.active).map(t => t.slug), "old"];
-    label = k => k === "old" ? "Former teams" : k.toUpperCase();
-    colour = k => k === "old" ? "var(--t-old)" : teamColor(bySlug.get(k));
+  if (by === "team" && egoFor) {
+    // selected player: each teammate takes the team they played in together; more than one team is grey
+    key = n => { if (n.p.id === egoFor) return "sel"; const ks = Object.keys(EGO_TM.get(n.p.id) || {}); return ks.length === 1 ? ks[0] : "multi"; };
+    order = ["sel", ...TEAMS.map(t => t.slug), "multi"];
+    label = k => k === "sel" ? byId.get(egoFor).name : k === "multi" ? "More than one team" : k.toUpperCase();
+    colour = k => k === "sel" ? "var(--ink)" : k === "multi" ? "var(--t-old)" : netTeamColor(bySlug.get(k));
+  } else if (by === "team") {
+    key = n => n.team ? n.team.slug : "none";
+    order = [...TEAMS.map(t => t.slug), "none"];
+    label = k => k === "none" ? "No team" : k.toUpperCase();
+    colour = k => netTeamColor(bySlug.get(k));
   } else if (by === "role") {
     key = n => n.role; order = ROLES.map(r => r.k); label = k => k + "s"; colour = k => roleColor[k];
   } else if (by === "country") {
@@ -908,6 +943,14 @@ function groupBy(by, teamGroups) {
   }
   const m = d3.group(nodes, key);
   return order.filter(k => m.has(k)).map((k, i) => ({id: String(k), nodes: m.get(k), label: label(k), c: colour(k), mid: i}));
+}
+
+// link colour: the team a pair played in together (grey for more than one), or how many teams they shared
+const EDGE_COUNT = [["1 team", "var(--edge)"], ["2 teams", "var(--c2)"], ["3 or more", "var(--c5)"]];
+const edgeMode = () => T && T.all ? $("edgeColour").value : "plain";
+function edgeColour(l, mode) {
+  if (mode === "count") return EDGE_COUNT[Math.min(3, Math.max(1, l.nt)) - 1][1];
+  return l.nt === 1 ? netTeamColor(bySlug.get(Object.keys(l.tm)[0])) : "var(--t-old)";
 }
 
 // sunflower spiral: even, compact spacing, first item at the centre
@@ -929,8 +972,9 @@ function drawNetwork() {
   if (ego) {
     // the selected player and every teammate they share at least the threshold of games with
     const mates = new Set([focused]);
+    EGO_TM = new Map();
     for (const e of T.edges) if (e.a === focused || e.b === focused) {
-      if (d3.sum(sharedSeasons(e), ([, g]) => g) >= minS) mates.add(e.a === focused ? e.b : e.a);
+      if (d3.sum(sharedSeasons(e), ([, g]) => g) >= minS) { const o = e.a === focused ? e.b : e.a; mates.add(o); EGO_TM.set(o, pairTeams(e)); }
     }
     shown = all.filter(o => mates.has(o.p.id));
   } else if (T.all) {
@@ -953,7 +997,7 @@ function drawNetwork() {
     if (!idx.has(e.a) || !idx.has(e.b)) continue;
     const seasons = sharedSeasons(e);
     const w = d3.sum(seasons, ([, games]) => games);
-    if (w >= minS) links.push({source: idx.get(e.a), target: idx.get(e.b), w, seasons});
+    if (w >= minS) { const tm = pairTeams(e); links.push({source: idx.get(e.a), target: idx.get(e.b), w, seasons, tm, nt: Object.keys(tm).length}); }
   }
   if ($("hideIso").checked) {
     const lk = new Set(links.flatMap(l => [l.source, l.target]));
@@ -1011,6 +1055,8 @@ function drawNetwork() {
   const ww = d3.scaleLinear().domain([minS, wmax]).range([0.4, 3.2]);
   const wo = d3.scaleLinear().domain([minS, wmax]).range([0.08, 0.45]);
   const cross = l => layout === "clusters" && l.source.grp !== l.target.grp;
+  $("edgeColour").disabled = !T.all;
+  const ec = edgeMode(), coloured = ec !== "plain";
 
   // ---- layout, settled before drawing; "Re-run layout" changes the seed, so the start positions change ----
   if (sim) sim.stop();
@@ -1042,14 +1088,15 @@ function drawNetwork() {
     // one ring, groups in order round it with a gap between them. Inside a group players are re-ordered so that each sits
     // near the teammates they played most with (weighted mean angle of their links, four passes), which shortens the curves
     const hub = ego ? idx.get(focused) : null, ring = nodes.filter(n => n !== hub);
+    const rgroups = groups.filter(g => g.nodes.some(n => n !== hub));   // the hub sits in the middle, not on the ring
     const slot = n => 2 * n.rad + 3, gap = 3 * (2 * d3.mean(nodes, n => n.rad) + 3);
-    const R = Math.max(140, (d3.sum(ring, slot) + gap * groups.length) / (2 * Math.PI));
+    const R = Math.max(140, (d3.sum(ring, slot) + gap * rgroups.length) / (2 * Math.PI));
     const nb = new Map(nodes.map(n => [n, []]));
     for (const l of links) { nb.get(l.source).push([l.target, l.w]); nb.get(l.target).push([l.source, l.w]); }
-    for (const g of groups) { const gn = g.nodes.filter(n => n !== hub); g.order = seed ? d3.shuffler(rnd)(gn) : gn.sort((a, b) => b.g_str - a.g_str || b.rad - a.rad); }
+    for (const g of rgroups) { const gn = g.nodes.filter(n => n !== hub); g.order = seed ? d3.shuffler(rnd)(gn) : gn.sort((a, b) => b.g_str - a.g_str || b.rad - a.rad); }
     const place = () => {
       let s = 0;
-      for (const g of groups) {
+      for (const g of rgroups) {
         g.a0 = s / R;
         for (const n of g.order) { s += slot(n) / 2; n.th = s / R - Math.PI / 2; s += slot(n) / 2; }
         g.a1 = s / R; s += gap;
@@ -1058,7 +1105,7 @@ function drawNetwork() {
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
     place();
     for (let pass = 0; pass < 4; pass++) {
-      for (const g of groups) {
+      for (const g of rgroups) {
         const mid = (g.a0 + g.a1) / 2 - Math.PI / 2, pos = new Map();
         for (const n of g.order) {
           const ws = nb.get(n);
@@ -1099,8 +1146,8 @@ function drawNetwork() {
   sim.alpha(0).on("tick", paintNetwork);
 
   gE.selectAll("path.edge").data(links, l => l.source.p.id + "|" + l.target.p.id).join("path")
-    .attr("class", "edge").attr("stroke-width", l => ww(l.w))
-    .attr("stroke-opacity", l => cross(l) ? Math.min(0.06, wo(l.w)) : layout === "radial" ? Math.min(0.55, wo(l.w) * 1.25) : wo(l.w));
+    .attr("class", coloured ? "edge tc" : "edge").attr("stroke-width", l => ww(l.w)).style("stroke", l => coloured ? edgeColour(l, ec) : null)
+    .attr("stroke-opacity", l => (coloured ? 1.5 : 1) * (cross(l) ? Math.min(0.06, wo(l.w)) : layout === "radial" ? Math.min(0.55, wo(l.w) * 1.25) : wo(l.w)));
   const ng = gN.selectAll("g.node").data(nodes, n => n.p.id).join(enter => {
       const g = enter.append("g").attr("class", "node");
       g.append("circle").attr("class", "player-dot");
@@ -1117,7 +1164,8 @@ function drawNetwork() {
       focus(n.p.id);
     })
     .on("mousemove", (ev, n) => playerTip(ev, n, [[SZ[sk].label, SZ[sk].fmt ? SZ[sk].fmt(n[sk]) : fmt(n[sk], sk)],
-      ["Teammates linked", String(n.g_deg)], [GROUP_TITLE[by].replace(/s$/, ""), n.grp.label]]))
+      ["Teammates linked", String(n.g_deg)], [groupTitle(by).replace(/s$/, ""), n.grp.label],
+      ...(egoFor && n.p.id !== egoFor && EGO_TM.has(n.p.id) ? [[`Games with ${byId.get(egoFor).name}`, teamsText(EGO_TM.get(n.p.id))]] : [])]))
     .on("mouseleave", hideTip)
     .on("click", (ev, n) => { ev.stopPropagation(); focus(n.p.id); })
     .call(d3.drag()
@@ -1131,15 +1179,15 @@ function drawNetwork() {
   // group captions: above each cluster when grouped; an arc inside the ring with its name when radial
   gC.selectAll("*").remove();
   gL.selectAll("text").remove();   // labels are rebuilt for the new layout (radial ones are rotated)
-  if (layout === "clusters") gC.selectAll("text").data(groups).join("text")
+  if (layout === "clusters") gC.selectAll("text").data(groups.filter(g => g.id !== "sel")).join("text")
     .attr("class", "grp-lbl").attr("text-anchor", "middle")
     .attr("x", g => g.cx).attr("y", g => g.top_y - 22).text(g => g.label);
   if (layout === "radial") {
     const ri = RC.R - d3.max(nodes, n => n.rad) - 7, arc = d3.arc().innerRadius(ri - 5).outerRadius(ri).cornerRadius(2);
     const gg = gC.append("g").attr("transform", `translate(${RC.x},${RC.y})`);
-    gg.selectAll("path").data(groups).join("path").attr("class", "grp-arc").attr("fill", g => g.c)
+    gg.selectAll("path").data(groups.filter(g => g.a0 != null && g.id !== "sel")).join("path").attr("class", "grp-arc").attr("fill", g => g.c)
       .attr("d", g => arc({startAngle: g.a0 + 0.004, endAngle: Math.max(g.a0 + 0.012, g.a1 - 0.004)}));
-    gg.selectAll("text").data(groups.filter(g => (g.a1 - g.a0) * ri > 40)).join("text").attr("class", "grp-lbl")
+    gg.selectAll("text").data(groups.filter(g => g.id !== "sel" && (g.a1 - g.a0) * ri > 40)).join("text").attr("class", "grp-lbl")
       .attr("text-anchor", g => { const c = Math.sin((g.a0 + g.a1) / 2); return Math.abs(c) < 0.3 ? "middle" : c > 0 ? "end" : "start"; })
       .attr("dy", "0.35em")
       .attr("x", g => (ri - 14) * Math.sin((g.a0 + g.a1) / 2)).attr("y", g => -(ri - 14) * Math.cos((g.a0 + g.a1) / 2)).text(g => g.label);
@@ -1231,7 +1279,14 @@ function focus(id) {
   side.append(el("p", {}, "")); side.lastChild.append(el("a", {class: "plink", href: HOME(n.p.id)}, "Player page"));
   const ds = n.p.dates.filter(d => inWindow(d.slice(0, 4)));
   const a = n.p.dob && ds.length ? (new Date(ds.at(-1)) - new Date(n.p.dob)) / YEAR : null;
-  if (T.all) side.append(el("p", {class: "muted"}, "Teams (matches): " + teamList(n.p)));
+  {
+    const ap = ALL_BY.get(n.p.id), tl = ap ? teamList(ap) : "", nt = tl ? tl.split(", ").length : 0;
+    if (nt) side.append(el("p", {class: "muted"}, `Played for ${nt} ${nt === 1 ? "team" : "teams"}${fullWindow() ? "" : " in these seasons"} (matches): ${tl}`));
+    if (T.all && egoFor === n.p.id && EGO_TM.size) {
+      const c = d3.rollup([...EGO_TM.values()], v => v.length, tm => { const ks = Object.keys(tm); return ks.length === 1 ? ks[0].toUpperCase() : "more than one team"; });
+      side.append(el("p", {class: "muted"}, "Teammates drawn, by team played in together: " + [...c].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ")));
+    }
+  }
   side.append(el("p", {class: "muted"}, `${n.role}${n.t.st ? ", keeper" : ""}${n.p.country ? " · " + n.p.country : ""}${a ? " · age " + Math.floor(a) + " at last game" : ""}`));
   const tb = el("table");
   for (const [k, v] of [["Matches", fmt(n.m)], ["Runs", fmt(n.r)], ["Batting SR", fmt(n.sr, "sr")], ["Batting avg", fmt(n.avg, "avg")],
@@ -1810,6 +1865,7 @@ document.querySelectorAll("#egoSeg button").forEach(b => b.onclick = () => {
 });
 $("hideIso").onchange = drawNetwork;
 $("edgeStyle").onchange = paintNetwork;
+$("edgeColour").onchange = drawNetwork;
 $("nodeStyle").onchange = () => { const flat = $("nodeStyle").value === "flat"; net.classed("bubble", !flat); gN.selectAll(".gloss").style("display", flat ? "none" : null); };
 $("netMore").onclick = () => { NET_N = NET_STEPS.find(x => x > NET_N) ?? Infinity; drawNetwork(); };
 $("netFewer").onclick = () => { const cap = Math.min(NET_N, current().length); NET_N = [...NET_STEPS].reverse().find(x => x < cap) ?? NET_STEPS[0]; drawNetwork(); };
