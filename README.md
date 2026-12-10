@@ -193,6 +193,8 @@ the home page, `index.html#p=<Cricsheet id>`. Clicking a dot in the age chart do
 - Stats count only games played for that franchise; in All teams they are summed across franchises. Season = calendar year of the match.
 - Edge weight = games both players were in the match squad. From 2023 Cricsheet lists 12 per side, so the impact player counts.
 - Runs conceded include wides and no-balls, not byes or leg byes. Bowler wickets exclude run outs and retirements.
+- Player table: filter by name, team played for, country and role (batter, bowler, all-rounder, keeper = any
+  stumping); Teams counts the franchises a player played for in the selected seasons (hover for matches at each).
 - Network and table: rate stats need 60 balls faced or 120 balls bowled across the selected seasons.
 - Age chart: one dot per player, season and team. Batting stats (runs and sixes included) need 50 balls faced in that
   season and bowling stats (wickets included) 72 balls bowled, so the medians compare batters with batters.

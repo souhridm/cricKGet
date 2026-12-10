@@ -479,6 +479,15 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   <section class="card" data-panel="tbl">
     <details open>
       <summary id="tblTitle">Player table</summary>
+      <div class="net-bar tbl-bar">
+        <label class="ctl">Name <input type="search" id="tblQ" placeholder="Any player" size="14"></label>
+        <label class="ctl">Played for <select id="tblTeam"><option value="">Any team</option></select></label>
+        <label class="ctl">Country <select id="tblCountry"><option value="">Any country</option></select></label>
+        <span class="seg" id="tblRole" role="group" aria-label="Role">
+          <button type="button" data-role="" aria-pressed="true">All roles</button><button type="button" data-role="Batter" aria-pressed="false">Batters</button><button type="button" data-role="Bowler" aria-pressed="false">Bowlers</button><button type="button" data-role="All-rounder" aria-pressed="false">All-rounders</button><button type="button" data-role="keeper" aria-pressed="false">Keepers</button>
+        </span>
+        <span class="muted" id="tblCount" aria-live="polite"></span>
+      </div>
       <div class="tbl-wrap"><table class="data" id="tbl"></table></div>
     </details>
   </section>
@@ -1642,12 +1651,37 @@ function drawScatter() {
 }
 
 // ---------- table ----------
-let sortK = "m", sortDir = -1;
+let sortK = "m", sortDir = -1, TBL_ROLE = "";
+$("tblQ").addEventListener("input", () => drawTable());
+$("tblTeam").onchange = $("tblCountry").onchange = () => drawTable();
+document.querySelectorAll("#tblRole button").forEach(b => b.onclick = () => {
+  TBL_ROLE = b.dataset.role;
+  document.querySelectorAll("#tblRole button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  drawTable();
+});
 function drawTable() {
   $("tblTitle").textContent = `Player table: ${T.name}`;
-  const cols = [["name", "Player"], ["role", "Role"], ["country", "Country"], ["age", "Age (avg)"], ["m", "M"], ["r", "Runs"], ["sr", "SR"], ["avg", "Avg"], ["s6", "6s"],
+  const cols = [["name", "Player"], ["role", "Role"], ["country", "Country"], ["nt", "Teams"], ["age", "Age (avg)"], ["m", "M"], ["r", "Runs"], ["sr", "SR"], ["avg", "Avg"], ["s6", "6s"],
     ["w", "Wkts"], ["eco", "Econ"], ["bavg", "Bowl avg"], ["ct", "Ct"], ["impact", "Impact"]];
-  const rows = current().map(o => ({...o, name: o.p.name, country: o.p.country || "", age: ageAt(o.p, o.p.dates.filter(d => inWindow(d.slice(0, 4))))}));
+  const base = current().map(o => {
+    const tl = ALL_BY.has(o.p.id) ? teamList(ALL_BY.get(o.p.id)) : "";
+    return {...o, name: o.p.name, country: o.p.country || "", tl, nt: tl ? tl.split(", ").length : 0,
+      tset: new Set(tl ? tl.split(", ").map(x => x.split(" ")[0].toLowerCase()) : []),
+      age: ageAt(o.p, o.p.dates.filter(d => inWindow(d.slice(0, 4))))};
+  });
+  // filter choices come from the players in the window
+  const fill = (id, vals, label) => { const sel = $(id), cur = sel.value;
+    sel.replaceChildren(el("option", {value: ""}, label), ...vals.map(([v, t]) => el("option", {value: v}, t)));
+    sel.value = vals.some(([v]) => v === cur) ? cur : ""; };
+  const tCount = d3.rollup(base.flatMap(r => [...r.tset]), v => v.length, d => d);
+  fill("tblTeam", TEAMS.filter(t => tCount.has(t.slug)).map(t => [t.slug, `${t.name} (${tCount.get(t.slug)})`]), "Any team");
+  const cCount = d3.rollup(base, v => v.length, r => r.country || "Unknown");
+  fill("tblCountry", [...cCount].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, `${c} (${n})`]), "Any country");
+  const q = $("tblQ").value.trim().toLowerCase(), ft = $("tblTeam").value, fc = $("tblCountry").value, fr = TBL_ROLE;
+  const rows = base.filter(r => (!q || r.name.toLowerCase().includes(q) || r.p.id.toLowerCase().includes(q)) &&
+    (!ft || r.tset.has(ft)) && (!fc || (r.country || "Unknown") === fc) &&
+    (!fr || (fr === "keeper" ? r.t.st > 0 : r.role === fr)));
+  $("tblCount").textContent = `${rows.length} of ${base.length} players`;
   const text = new Set(["name", "role", "country"]);
   rows.sort((a, b) => { const A = a[sortK], B = b[sortK]; if (A == null) return 1; if (B == null) return -1; return (A < B ? -1 : A > B ? 1 : 0) * sortDir; });
   const t = $("tbl"); t.replaceChildren();
@@ -1663,6 +1697,7 @@ function drawTable() {
     const tr = el("tr");
     for (const [k] of cols) {
       if (k === "name") { const td = el("td"); td.append(pLink(r.name, r.p.id)); tr.append(td); continue; }
+      if (k === "nt") { tr.append(el("td", {title: r.tl}, String(r.nt))); continue; }
       tr.append(el("td", {}, text.has(k) ? r[k] : k === "age" ? (r.age ? d3.format(".1f")(r.age) : "-") : fmt(r[k], k)));
     }
     tb.append(tr);
