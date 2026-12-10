@@ -82,7 +82,7 @@ a.chip:hover { border-color: var(--accent); }
 
 /* findings: number beside sentence */
 .finds { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.finds > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.finds > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .finds b { font-size: clamp(2.2rem, 4.5vw, 3.2rem); letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
 .finds p { margin: 0; max-width: 62ch; font-size: 1.06rem; }
 @media (max-width: 640px) { .finds > div { grid-template-columns: 1fr; gap: 8px; } }

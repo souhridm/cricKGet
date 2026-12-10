@@ -165,81 +165,124 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
 }
 }
 @layer crickget {
-  .eyebrow { margin: 0; color: var(--ink-2); font-size: .8rem; font-weight: 600; }
-  .page-head { padding-bottom: 14px; }
-  .sub { margin: 10px 0 0; color: var(--ink-2); font: .78rem/1.5 var(--mono); }
-  .filters { background: var(--page); }
-  #seasonCtl[hidden] { display: none; }
-  .filters .row { gap: 8px 20px; }
-  .tabs { gap: 2px 5px; }
-  .tabs button { min-height: 44px; border-radius: var(--r-s) var(--r-s) 0 0; padding: 7px 11px; }
-  .tabs button[aria-selected="true"] { background: var(--raised); color: var(--ink); }
-  .tabs button:hover, .btn:hover { background: var(--raised); color: var(--ink); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  select, input[type=search], .btn { min-height: 38px; }
-  select, input[type=search] { max-width: 100%; }
+  /* explore page: the same type, controls and panels as the home and data pages (site_src/site.css) */
+  body { font-size: 15px; line-height: 1.5; }
+  .wrap, .filters .row, main { max-width: 1200px; }
+  .filters .row, main { padding-left: 24px; padding-right: 24px; }
+  .page-head { padding-bottom: 22px; }
+  .sub { margin: 12px 0 0; color: var(--ink-2); font-size: 14px; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 750; margin: 0; }
+  h3 { font-weight: 700; }
+  label.ctl { font-size: 14px; color: var(--ink-2); }
+  select, input[type=search] { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-s); padding: 7px 10px; min-height: 38px; max-width: 100%; }
+  select:focus, input[type=search]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
   input[type=search]::placeholder { color: var(--ink-2); }
-  .card { border-radius: var(--r-l); padding: 17px; }
-  .card h2 { font-size: clamp(1.15rem, 3vw, 1.65rem); letter-spacing: -.045em; font-weight: 800; }
-  .graph-head { margin-bottom: 12px; }
-  .graph-head .eyebrow { margin-bottom: 4px; }
-  .graph-settings { padding: 8px 0 12px; }
-  .graph-settings label { flex-wrap: wrap; }
-  .legend { row-gap: 9px; }
-  .net-wrap { grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); gap: 12px; }
-  .net-stage {
-    min-width: 0; position: relative; border: 1px solid var(--grid); border-radius: var(--r-l);
-    background-color: var(--sunk);
-    background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px);
-    background-size: 18px 18px;
-  }
-  .net-tools { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; gap: 6px; }
-  .net-tools .btn { margin: 0; }
-  #net { height: clamp(430px, 65vh, 670px); }
+  input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  /* tabs and season range: one sticky bar under the heading */
+  .filters { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .filters .row { padding-top: 12px; padding-bottom: 12px; gap: 10px 20px; }
+  #seasonCtl[hidden] { display: none; }
+  .tabs { gap: 6px; }
+  .tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--line);
+    border-radius: var(--r-s); padding: 7px 13px; min-height: 38px; }
+  .tabs button:hover { color: var(--ink); border-color: var(--ink-2); }
+  .tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); font-weight: 650; }
+
+  main { padding-top: 28px; padding-bottom: 72px; gap: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: 24px; }
+  .card-head { gap: 12px 20px; margin-bottom: 14px; }
+  .note { font-size: 13.5px; }
+  .legend { font-size: 13.5px; gap: 6px 14px; align-items: center; }
+  .legend .lg-title { color: var(--ink); font-weight: 650; margin-right: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 650;
+    color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); padding: 7px 13px;
+    min-height: 38px; margin: 0; cursor: pointer; white-space: nowrap; transition: transform .15s cubic-bezier(.16,1,.3,1), border-color .15s; }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.sq { width: 38px; padding: 0; font-size: 18px; line-height: 1; }
+  .btn[disabled] { opacity: .4; cursor: default; transform: none; }
+  table.data th { background: var(--sunk); }
+  details summary { min-height: 30px; }
+
+  /* network toolbar */
+  .net-bar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .step { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+  .step b { min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-s); overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 0 13px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .chk { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+  #legendNet { padding: 12px 0 14px; border-top: 1px solid var(--line); }
+
+  /* network canvas and inspector */
+  .net-wrap { grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); gap: 16px; }
+  .net-stage { min-width: 0; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-l);
+    background-color: var(--sunk); background-image: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1px); background-size: 20px 20px; }
+  .net-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .net-tools .btn { min-height: 34px; padding: 4px 11px; font-size: 13px; }
+  .net-tools .btn.sq { width: 34px; padding: 0; font-size: 17px; }
+  #net { height: clamp(460px, 68vh, 720px); }
+  #net.bubble .player-dot { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: .8px; }
+  .node .gloss { pointer-events: none; stroke: none; }
+  .edge { fill: none; }
   .edge.hi { stroke: var(--accent); stroke-opacity: .95; }
-  .grp-lbl { fill: var(--ink-2); font: 600 12px/1 var(--mono); letter-spacing: .04em; pointer-events: none; }
-  #side .grp-list { list-style: none; padding: 0; margin: 6px 0 0; }
-  #side .grp-list li { border-bottom: 1px solid var(--ring); padding: 6px 0; cursor: pointer; }
+  .lbl { stroke: var(--sunk); }
+  .rlbl { fill: var(--ink); font-size: 10.5px; paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  .grp-lbl { fill: var(--ink-2); font: 650 12.5px/1 var(--font); paint-order: stroke; stroke: var(--sunk); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  .grp-arc { pointer-events: none; }
+  #side .grp-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  #side .grp-list li { border-bottom: 1px solid var(--line); padding: 7px 0; cursor: pointer; }
   #side .grp-list li:hover b { color: var(--accent); }
   #side .grp-list b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 6px; }
   .node .ring { fill: none; stroke: var(--ink); stroke-dasharray: none; stroke-width: 1.5px; pointer-events: none; opacity: 0; }
   .node.selected .ring, .node:focus-visible .ring { opacity: 1; }
   .node circle.hit { stroke: none; }
-  #side {
-    background: var(--raised); border: 1px solid var(--grid); border-radius: var(--r-l);
-    padding: 13px; max-height: clamp(432px, calc(65vh + 2px), 672px);
-  }
-  #side h3 { margin: 5px 0; }
+  #side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: 16px; max-height: clamp(462px, calc(68vh + 2px), 722px); }
+  #side h3 { margin: 0 0 6px; font-size: 1.05rem; }
   #side p { margin: 7px 0; }
-  #side td { padding: 5px 0; }
+  #side td { padding: 5px 0; border-bottom-color: var(--line); }
   #side .conn-list { list-style: none; padding: 0; margin: 0; }
-  #side .conn-list li { border-bottom: 1px solid var(--ring); padding: 4px 0; }
+  #side .conn-list li { border-bottom: 1px solid var(--line); padding: 5px 0; }
   .connection summary { overflow-wrap: anywhere; min-height: 28px; }
-  .connection p { color: var(--ink-2); font: .72rem/1.6 var(--mono); }
+  .connection p { color: var(--ink-2); font-size: 13px; }
   .connection .btn { margin: 0 0 6px; }
-  .path-finder { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--grid); border-radius: var(--r-s); }
-  .path-finder summary { min-height: 31px; align-content: center; }
+  .path-finder { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-s); }
   .path-finder[open] summary { color: var(--accent); }
-  .path-controls { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; padding: 5px 0; }
-  .path-controls .btn { margin: 0; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 750; }
-  .path-controls .btn:hover { background: var(--accent); color: var(--accent-ink); filter: brightness(1.08); }
-  .path-result:not(:empty) { margin: 7px 0 3px; font-size: .85rem; overflow-wrap: anywhere; }
-  .data-notes { border-top: 1px solid var(--grid); padding-top: 10px; }
+  .path-controls { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; padding: 8px 0 2px; }
+  .path-result:not(:empty) { margin: 7px 0 3px; font-size: .9rem; overflow-wrap: anywhere; }
+  .data-notes { border-top: 1px solid var(--line); padding-top: 14px; }
+
+  /* full screen: the whole network card fills the screen (the browser API where it exists, a fixed panel elsewhere) */
+  [data-panel="net"].is-full { position: fixed; inset: 0; z-index: 50; margin: 0; border: 0; border-radius: 0; overflow: auto; }
+  [data-panel="net"]:fullscreen { background: var(--surface); }
+  [data-panel="net"].is-full #netNote, [data-panel="net"].is-full .path-finder { display: none; }
+  ::backdrop { background: var(--page); }
+
   @media (max-width: 900px) {
     .net-wrap, .comp-wrap { grid-template-columns: minmax(0, 1fr); }
     #side { max-height: none; }
-    #net { height: clamp(320px, 54vh, 520px); }
+    #net { height: clamp(340px, 60vh, 540px); }
     .filters { position: static; }
   }
-  @media (max-width: 540px) {
-    .card { padding: 11px; }
-    .graph-head .ctls, .path-controls { align-items: stretch; }
+  @media (max-width: 640px) {
+    .filters .row, main { padding-left: 16px; padding-right: 16px; }
+    .card { padding: 16px; }
+    .net-bar { gap: 10px 14px; }
+    .net-bar .ctl { max-width: 100%; min-width: 0; }
+    .net-bar .ctl select { min-width: 0; width: 0; flex: 1 1 auto; }
+    .net-bar .ctl:has(select) { flex: 1 1 100%; }
+    .graph-head .ctls, .path-controls { align-items: stretch; width: 100%; }
     .graph-head .ctl, .path-controls .ctl { min-width: 0; flex: 1 1 100%; justify-content: space-between; }
     .graph-head .ctl input, .graph-head .ctl select, .path-controls select { min-width: 0; max-width: 68%; }
-    .net-tools .btn, .path-controls .btn { min-height: 44px; }
-    .graph-settings .ctls { gap: 7px; }
   }
-  @media (prefers-reduced-motion: reduce) { .node { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .node, .btn { transition: none; } }
 }
 </style>
 </head>
@@ -271,35 +314,43 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
 <main>
   <section class="card" data-panel="net">
     <div class="card-head graph-head">
-      <div><p class="eyebrow">Player connections</p><h2>Who played together?</h2></div>
+      <div><h2>Who played together?</h2></div>
       <div class="ctls">
         <label class="ctl">Team <select id="team"></select></label>
         <label class="ctl">Find player <input type="search" id="find" list="names" placeholder="Name" size="14"></label>
         <datalist id="names"></datalist>
       </div>
     </div>
-    <div class="card-head graph-settings">
-      <div class="legend" id="legendNet"></div>
-      <div class="ctls">
-        <label class="ctl">Size by <select id="sizeBy"></select></label>
-        <label class="ctl">Colour by <select id="colourBy">
-          <option value="cluster">Teammate group</option>
-          <option value="role">Role</option>
-          <option value="era">First season</option>
-        </select></label>
-        <label class="ctl">Layout <select id="layout">
-          <option value="clusters">Grouped</option>
-          <option value="force">Free</option>
-        </select></label>
-        <label class="ctl">Link if at least <input type="range" id="minShared" min="1" max="40" value="5"> <span id="minSharedV">5</span> games together</label>
-      </div>
+    <div class="net-bar">
+      <span class="step" role="group" aria-label="Players shown"><span class="muted">Players</span>
+        <button type="button" class="btn sq" id="netFewer" aria-label="Show fewer players">&minus;</button>
+        <b id="netN" aria-live="polite">0</b>
+        <button type="button" class="btn sq" id="netMore" aria-label="Show more players">+</button>
+        <span class="muted" id="netOf"></span></span>
+      <span class="seg" id="laySeg" role="group" aria-label="Layout">
+        <button type="button" data-lay="clusters" aria-pressed="true">Grouped</button><button type="button" data-lay="radial" aria-pressed="false">Radial</button><button type="button" data-lay="force" aria-pressed="false">Free</button>
+      </span>
+      <label class="ctl">Group by <select id="colourBy">
+        <option value="cluster">Teammate group</option>
+        <option value="role">Role</option>
+        <option value="era">First season</option>
+        <option value="country">Country</option>
+      </select></label>
+      <label class="ctl">Size by <select id="sizeBy"></select></label>
     </div>
+    <div class="net-bar">
+      <label class="ctl">Link if at least <input type="range" id="minShared" min="1" max="40" value="5"> <span id="minSharedV">5</span> games together</label>
+      <label class="ctl">Edges <select id="edgeStyle"><option value="curved">Curved</option><option value="straight">Straight</option></select></label>
+      <label class="ctl">Nodes <select id="nodeStyle"><option value="bubble">Shaded</option><option value="flat">Flat</option></select></label>
+      <label class="chk"><input type="checkbox" id="hideIso"> Hide players with no link</label>
+    </div>
+    <div class="legend" id="legendNet"></div>
     <details class="path-finder">
       <summary>Find a teammate path</summary>
       <form id="pathForm" class="path-controls">
         <label class="ctl">From <select id="pathFrom" required></select></label>
         <label class="ctl">To <select id="pathTo" required></select></label>
-        <button type="submit" class="btn">Find path</button>
+        <button type="submit" class="btn primary">Find path</button>
       </form>
       <p class="note">Uses the current team, seasons and minimum shared games.</p>
       <p id="pathResult" class="path-result" role="status"></p>
@@ -307,7 +358,11 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
     <div class="net-wrap">
       <div class="net-stage">
         <div class="net-tools">
-          <button id="fitGraph" class="btn" type="button">Fit graph</button>
+          <button id="rerunGraph" class="btn" type="button" title="Lay the graph out again from a new random start">Re-run layout</button>
+          <button id="fitGraph" class="btn" type="button">Fit</button>
+          <button id="zoomOut" class="btn sq" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="zoomIn" class="btn sq" type="button" aria-label="Zoom in">+</button>
+          <button id="fullGraph" class="btn" type="button" aria-pressed="false">Full screen</button>
           <button id="clearGraph" class="btn" type="button">Clear selection</button>
         </div>
         <svg id="net" role="group" aria-label="Network of players linked by matches played together"></svg>
@@ -525,32 +580,53 @@ for (const s of STATS) $("yStat").append(el("option", {value: s.k}, s.label));
 $("sizeBy").value = "impact"; $("yStat").value = "sr";
 
 // ---------- network ----------
-const net = d3.select("#net");
+const net = d3.select("#net").classed("bubble", true);
+// shaded nodes (STRING style): one shared highlight-and-shadow overlay drawn over each coloured dot
+{
+  const g = net.append("defs").append("radialGradient").attr("id", "gloss").attr("fx", "34%").attr("fy", "30%");
+  for (const [o, c, a] of [[0, "#fff", .7], [.4, "#fff", 0], [.78, "#000", 0], [1, "#000", .3]]) g.append("stop").attr("offset", o).attr("stop-color", c).attr("stop-opacity", a);
+}
 const gZoom = net.append("g"), gC = gZoom.append("g"), gE = gZoom.append("g"), gN = gZoom.append("g"), gL = gZoom.append("g");
 const zoom = d3.zoom().scaleExtent([0.3, 5]).on("zoom", e => gZoom.attr("transform", e.transform));
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 net.call(zoom);
 net.on("click", e => { if (e.target === net.node()) focus(null); });
 let sim, nodes = [], links = [], focused = null, pos = new Map();
+let LAYOUT = "clusters", NET_N = 100, seed = 0, RC = null;
+const NET_STEPS = [20, 40, 60, 100, 150, 250, 400];
+const keep = new Set();   // players asked for by name or from a link, drawn even when outside the top N
 
 function fit(includeUnlinked = true, path = []) {
   if (!nodes.length || !$("net").clientWidth) return;
-  const W = $("net").clientWidth, H = $("net").clientHeight, pad = 30;
-  const linked = new Set(links.flatMap(l => [l.source, l.target]));
-  const scope = path.length ? new Set(path.map(id => nodes.find(n => n.p.id === id))) : linked;
-  const fs = !includeUnlinked && scope.size ? nodes.filter(n => scope.has(n)) : nodes;
-  const x0 = d3.min(fs, n => n.x - n.rad), x1 = d3.max(fs, n => n.x + n.rad);
-  const y0 = d3.min(fs, n => n.y - n.rad - (path.length ? 16 : 40)), y1 = d3.max(fs, n => n.y + n.rad);
+  const W = $("net").clientWidth, H = $("net").clientHeight, pad = 24;
+  let x0, x1, y0, y1;
+  if (LAYOUT === "radial" && RC && !path.length) {
+    const m = RC.R + RC.out; x0 = RC.x - m; x1 = RC.x + m; y0 = RC.y - m; y1 = RC.y + m;
+  } else {
+    const linked = new Set(links.flatMap(l => [l.source, l.target]));
+    const scope = path.length ? new Set(path.map(id => nodes.find(n => n.p.id === id))) : linked;
+    const fs = !includeUnlinked && scope.size ? nodes.filter(n => scope.has(n)) : nodes;
+    x0 = d3.min(fs, n => n.x - n.rad); x1 = d3.max(fs, n => n.x + n.rad);
+    y0 = d3.min(fs, n => n.y - n.rad - (path.length ? 16 : 40)); y1 = d3.max(fs, n => n.y + n.rad);
+  }
   const k = Math.min(2.5, (W - 2 * pad) / (x1 - x0 || 1), (H - 2 * pad) / (y1 - y0 || 1));
   const transform = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k);
   const view = reducedMotion.matches ? net.interrupt() : net.transition().duration(350);
   view.call(zoom.transform, transform);
 }
-// labels: biggest nodes first, skipping any that would overlap a label already placed
+// labels: in the radial layout every player gets a label pointing outwards (up to 160);
+// otherwise the biggest nodes first, skipping any that would overlap a label already placed
 function labelSet(path = []) {
+  const f = focused && nodes.find(n => n.p.id === focused);
+  if (LAYOUT === "radial" && RC && !path.length) {
+    const top = new Set([...nodes].sort((a, b) => b.rad - a.rad).slice(0, 160));
+    gL.selectAll("text").data(nodes.filter(n => top.has(n) || n === f), n => n.p.id).join("text")
+      .attr("class", "rlbl").text(n => n.p.id);
+    placeLabels();
+    return;
+  }
   const want = path.length ? path.map(id => nodes.find(n => n.p.id === id)).filter(Boolean)
     : [...nodes].sort((a, b) => b.rad - a.rad).slice(0, 40);
-  const f = focused && nodes.find(n => n.p.id === focused);
   if (f && !want.includes(f)) want.unshift(f);
   const placed = [], boxes = [];
   for (const n of want) {
@@ -561,8 +637,34 @@ function labelSet(path = []) {
     if (!path.length && placed.length >= 18) break;
   }
   gL.selectAll("text").data(placed, n => n.p.id).join("text")
-    .attr("class", "lbl").attr("text-anchor", "middle").text(n => n.p.id)
-    .attr("x", n => n.x).attr("y", n => n.y - n.rad - 4);
+    .attr("class", "lbl").attr("text-anchor", "middle").attr("transform", null).attr("dy", null).text(n => n.p.id);
+  placeLabels();
+}
+function placeLabels() {
+  gL.selectAll("text").each(function (n) {
+    const s = d3.select(this);
+    if (!this.classList.contains("rlbl")) { s.attr("x", n.x).attr("y", n.y - n.rad - 4); return; }
+    const a = Math.atan2(n.y - RC.y, n.x - RC.x), d = n.rad + 5, deg = a * 180 / Math.PI, flip = Math.cos(a) < 0;
+    s.attr("x", null).attr("y", null).attr("dy", "0.33em").attr("text-anchor", flip ? "end" : "start")
+      .attr("transform", `translate(${(n.x + d * Math.cos(a)).toFixed(1)},${(n.y + d * Math.sin(a)).toFixed(1)}) rotate(${(flip ? deg + 180 : deg).toFixed(1)})`);
+  });
+}
+// curved links: in the radial layout a link bends towards the middle of the ring, more the further apart its two players sit
+// (as in Flourish radial networks); elsewhere it bows gently to one side, which keeps parallel links apart
+function edgePath(l) {
+  const a = l.source, b = l.target, f1 = v => v.toFixed(1);
+  if ($("edgeStyle").value === "straight") return `M${f1(a.x)},${f1(a.y)}L${f1(b.x)},${f1(b.y)}`;
+  let cx, cy;
+  if (LAYOUT === "radial" && RC) {
+    let sep = Math.abs(Math.atan2(a.y - RC.y, a.x - RC.x) - Math.atan2(b.y - RC.y, b.x - RC.x));
+    if (sep > Math.PI) sep = 2 * Math.PI - sep;
+    const k = 1 - sep / Math.PI;
+    cx = RC.x + ((a.x + b.x) / 2 - RC.x) * k; cy = RC.y + ((a.y + b.y) / 2 - RC.y) * k;
+  } else {
+    const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, bend = Math.min(50, L * 0.14);
+    cx = (a.x + b.x) / 2 - (b.y - a.y) / L * bend; cy = (a.y + b.y) / 2 + (b.x - a.x) / L * bend;
+  }
+  return `M${f1(a.x)},${f1(a.y)}Q${f1(cx)},${f1(cy)} ${f1(b.x)},${f1(b.y)}`;
 }
 
 const sharedSeasons = edge => Object.entries(edge.s).filter(([season, games]) => games && inWindow(season));
@@ -629,19 +731,34 @@ function communities(nodes, adj) {
 
 const CLUSTER_C = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)"];
 let groups = [];
-const nodeColour = n => {
-  const by = $("colourBy").value;
-  if (by === "role") return roleColor[n.role];
-  if (by === "era") return eraScale(n.first);
-  return n.grp ? n.grp.c : "var(--t-old)";
-};
+const GROUP_TITLE = {cluster: "Teammate groups", role: "Role", era: "First season", country: "Country"};
+const nodeColour = n => n.grp ? n.grp.c : "var(--t-old)";
 let eraScale = () => "var(--s1)";
 function drawLegend() {
-  const lg = $("legendNet"), by = $("colourBy").value; lg.replaceChildren();
-  if (by === "role") for (const r of ROLES) { const s = el("span", {}, r.k); s.style.setProperty("--c", r.c); lg.append(s); }
-  else if (by === "era") { const [a, b] = eraScale.domain(); for (const y of [a, Math.round((a + b) / 2), b]) { const s = el("span", {}, "from " + y); s.style.setProperty("--c", eraScale(y)); lg.append(s); } }
-  else for (const g of groups) if (g.id >= 0) { const s = el("span", {}, g.label); s.style.setProperty("--c", g.c); lg.append(s); }
+  const lg = $("legendNet"), by = $("colourBy").value;
+  lg.replaceChildren(el("b", {class: "lg-title"}, GROUP_TITLE[by]));
+  for (const g of groups) { const s = el("span", {}, g.label); s.style.setProperty("--c", g.c); lg.append(s); }
   lg.append(el("span", {class: "ovs"}, "overseas player"));
+}
+// groups for the chosen "Group by"; teammate groups (Louvain) are worked out separately and passed in
+function groupBy(by, teamGroups) {
+  if (by === "cluster") return teamGroups;
+  let key, order, label, colour;
+  if (by === "role") {
+    key = n => n.role; order = ROLES.map(r => r.k); label = k => k + "s"; colour = k => roleColor[k];
+  } else if (by === "country") {
+    const cnt = d3.rollup(nodes, v => v.length, n => n.p.country || "Unknown");
+    const top = [...cnt].filter(d => d[0] !== "Unknown").sort((a, b) => b[1] - a[1]).slice(0, 7).map(d => d[0]);
+    key = n => top.includes(n.p.country) ? n.p.country : "Other"; order = [...top, "Other"]; label = k => k;
+    colour = k => k === "Other" ? "var(--t-old)" : CLUSTER_C[top.indexOf(k) % CLUSTER_C.length];
+  } else {
+    const [a, b] = d3.extent(nodes, n => n.first), span = Math.max(1, Math.ceil((b - a + 1) / 5));
+    key = n => a + Math.floor((n.first - a) / span) * span; order = d3.range(a, b + 1, span);
+    label = k => { const e = Math.min(b, k + span - 1); return e === k ? String(k) : `${k}-${String(e).slice(2)}`; };
+    colour = k => eraScale(Math.min(b, k + (span - 1) / 2));
+  }
+  const m = d3.group(nodes, key);
+  return order.filter(k => m.has(k)).map((k, i) => ({id: String(k), nodes: m.get(k), label: label(k), c: colour(k), mid: i}));
 }
 
 // sunflower spiral: even, compact spacing, first item at the centre
@@ -653,65 +770,81 @@ function spiral(items, cx, cy, gap) {
 function drawNetwork() {
   if (!$("net").clientWidth) return;   // hidden tab: drawn when shown
   const W = $("net").clientWidth, H = $("net").clientHeight;
-  const cur = current(), minS = +$("minShared").value, sk = $("sizeBy").value, layout = $("layout").value;
-  const ids = new Set(cur.map(o => o.p.id));
-  nodes = cur;
-  const idx = new Map(nodes.map(n => [n.p.id, n]));
+  const minS = +$("minShared").value, sk = $("sizeBy").value, layout = LAYOUT, by = $("colourBy").value;
+  // the N players with most games in the window, plus anyone asked for by name
+  const all = current().sort((a, b) => b.t.m - a.t.m || a.p.id.localeCompare(b.p.id));
+  const shown = all.slice(0, NET_N);
+  for (const id of keep) if (!shown.some(o => o.p.id === id)) { const o = all.find(o => o.p.id === id); if (o) shown.push(o); }
+  nodes = shown;
+  let idx = new Map(nodes.map(n => [n.p.id, n]));
   links = [];
   for (const e of T.edges) {
-    if (!ids.has(e.a) || !ids.has(e.b)) continue;
+    if (!idx.has(e.a) || !idx.has(e.b)) continue;
     const seasons = sharedSeasons(e);
     const w = d3.sum(seasons, ([, games]) => games);
     if (w >= minS) links.push({source: idx.get(e.a), target: idx.get(e.b), w, seasons});
   }
+  if ($("hideIso").checked) {
+    const lk = new Set(links.flatMap(l => [l.source, l.target]));
+    nodes = nodes.filter(n => lk.has(n) || keep.has(n.p.id));
+    idx = new Map(nodes.map(n => [n.p.id, n]));
+  }
+  $("netN").textContent = nodes.length; $("netOf").textContent = `of ${all.length}`;
+  $("netFewer").disabled = Math.min(NET_N, all.length) <= NET_STEPS[0];
+  $("netMore").disabled = NET_N >= all.length;
+
   const adj = graphMetrics(nodes, links);
   for (const n of nodes) {
     const ys = Object.entries(n.p.seasons).filter(([s, v]) => inWindow(s) && v.m).map(([s]) => +s);
     n.first = d3.min(ys); n.years = ys;
   }
-  eraScale = d3.scaleSequential(d3.interpolateRgb(getComputedStyle(document.documentElement).getPropertyValue("--seq-0").trim() || "#e6f2e9",
-    getComputedStyle(document.documentElement).getPropertyValue("--seq-1").trim() || "#1d5e33")).domain(d3.extent(nodes, n => n.first).map(Number));
+  eraScale = d3.scaleSequential(d3.interpolateRgb(cssVar("--seq-0") || "#e6f2e9", cssVar("--seq-1") || "#1d5e33"))
+    .domain(d3.extent(nodes, n => n.first).map(Number));
 
-  // teammate groups, ordered by era
+  // teammate groups (Louvain on games together), ordered by era
   const memb = communities(nodes, adj);
   const byG = d3.group(nodes.map((n, i) => [n, memb[i]]), d => d[1]);
-  groups = [...byG].map(([id, arr]) => {
+  let tg = [...byG].map(([id, arr]) => {
     const ns = arr.map(d => d[0]), yrs = ns.flatMap(n => n.years).sort(d3.ascending);
     return {id, nodes: ns, lo: d3.quantile(yrs, 0.1), hi: d3.quantile(yrs, 0.9), mid: d3.median(yrs)};
   });
   // tiny groups (one or two players) read as noise: fold them into the unlinked group
-  const loose = groups.filter(g => g.id >= 0 && g.nodes.length < 3);
+  const loose = tg.filter(g => g.id >= 0 && g.nodes.length < 3);
   if (loose.length) {
-    let u = groups.find(g => g.id === -1);
-    if (!u) { u = {id: -1, nodes: [], mid: Infinity}; groups.push(u); }
+    let u = tg.find(g => g.id === -1);
+    if (!u) { u = {id: -1, nodes: [], mid: Infinity}; tg.push(u); }
     for (const g of loose) u.nodes.push(...g.nodes);
-    groups = groups.filter(g => !loose.includes(g));
+    tg = tg.filter(g => !loose.includes(g));
   }
-  groups.sort((a, b) => (a.id === -1) - (b.id === -1) || a.mid - b.mid);
-  groups.forEach((g, i) => {
+  tg.sort((a, b) => (a.id === -1) - (b.id === -1) || a.mid - b.mid);
+  tg.forEach((g, i) => {
     g.c = g.id === -1 ? "var(--t-old)" : CLUSTER_C[i % CLUSTER_C.length];
     g.label = g.id === -1 ? `Few shared games (${g.nodes.length})` : (Math.round(g.lo) === Math.round(g.hi) ? `${Math.round(g.lo)}` : `${Math.round(g.lo)}-${String(Math.round(g.hi)).slice(2)}`);
+    for (const n of g.nodes) n.comm = g;
+  });
+  groups = groupBy(by, tg).filter(g => g.nodes.length);
+  for (const g of groups) {
     g.top = [...g.nodes].sort((a, b) => b.g_str - a.g_str).slice(0, 4);
     for (const n of g.nodes) n.grp = g;
-  });
+  }
 
   const small = nodes.length < 40;
   const vals = nodes.map(n => n[sk]).filter(v => v != null);
   const lo = (SZ[sk].bat || SZ[sk].bowl) && vals.length ? d3.min(vals) * .9 : 0;
-  const rs = d3.scaleSqrt().domain([lo, d3.max(vals) || 1]).range([3, small ? 22 : 15]).clamp(true);
+  const rs = d3.scaleSqrt().domain([lo, d3.max(vals) || 1]).range([3, small ? 22 : layout === "radial" ? 11 : 15]).clamp(true);
   for (const n of nodes) n.rad = n[sk] == null || (sk.startsWith("g_") && !n[sk]) ? 3 : rs(n[sk]);
   const wmax = d3.max(links, l => l.w) || 1;
   const ww = d3.scaleLinear().domain([minS, wmax]).range([0.4, 3.2]);
   const wo = d3.scaleLinear().domain([minS, wmax]).range([0.08, 0.45]);
   const cross = l => layout === "clusters" && l.source.grp !== l.target.grp;
 
-  // ---- layout, settled before drawing ----
+  // ---- layout, settled before drawing; "Re-run layout" changes the seed, so the start positions change ----
   if (sim) sim.stop();
-  const pad = 2;
+  const pad = 2, rnd = d3.randomLcg(seed * 7919 + 17), jit = s => seed ? (rnd() - 0.5) * s : 0;
+  RC = null;
   if (layout === "clusters") {
-    // each group a compact spiral (best-linked players in the middle); groups packed side by side in era order
+    // each group a compact spiral (best-linked players in the middle); groups packed side by side in order
     const circles = groups.map(g => ({g, r: Math.sqrt(d3.sum(g.nodes, n => (n.rad + pad) ** 2)) * 1.25 + 14}));
-    // rows in era order, wrapped so the block roughly matches the canvas shape
     const gapC = 34, area = d3.sum(circles, c => (2 * c.r + gapC) ** 2);
     const rowW = Math.max(d3.max(circles, c => 2 * c.r), Math.sqrt(area * W / H));
     let x = 0, y = 0, rowH = 0, row = [];
@@ -725,15 +858,52 @@ function drawNetwork() {
       c.g.cx = c.x; c.g.cy = c.y; c.g.r = c.r;
       spiral([...c.g.nodes].sort((a, b) => b.g_str - a.g_str || b.rad - a.rad), c.x, c.y, d3.mean(c.g.nodes, n => n.rad) * 1.9 + pad);
     }
+    for (const n of nodes) { n.x += jit(24); n.y += jit(24); }
     sim = d3.forceSimulation(nodes)
       .force("x", d3.forceX(n => n.grp.cx).strength(0.12))
       .force("y", d3.forceY(n => n.grp.cy).strength(0.12))
       .force("collide", d3.forceCollide(n => n.rad + pad).iterations(3))
       .force("link", d3.forceLink(links.filter(l => !cross(l))).strength(l => 0.02 * l.w / wmax).distance(l => l.source.rad + l.target.rad + 8));
+  } else if (layout === "radial") {
+    // one ring, groups in order round it with a gap between them. Inside a group players are re-ordered so that each sits
+    // near the teammates they played most with (weighted mean angle of their links, four passes), which shortens the curves
+    const slot = n => 2 * n.rad + 3, gap = 3 * (2 * d3.mean(nodes, n => n.rad) + 3);
+    const R = Math.max(140, (d3.sum(nodes, slot) + gap * groups.length) / (2 * Math.PI));
+    const nb = new Map(nodes.map(n => [n, []]));
+    for (const l of links) { nb.get(l.source).push([l.target, l.w]); nb.get(l.target).push([l.source, l.w]); }
+    for (const g of groups) g.order = seed ? d3.shuffler(rnd)([...g.nodes]) : [...g.nodes].sort((a, b) => b.g_str - a.g_str || b.rad - a.rad);
+    const place = () => {
+      let s = 0;
+      for (const g of groups) {
+        g.a0 = s / R;
+        for (const n of g.order) { s += slot(n) / 2; n.th = s / R - Math.PI / 2; s += slot(n) / 2; }
+        g.a1 = s / R; s += gap;
+      }
+    };
+    const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+    place();
+    for (let pass = 0; pass < 4; pass++) {
+      for (const g of groups) {
+        const mid = (g.a0 + g.a1) / 2 - Math.PI / 2, pos = new Map();
+        for (const n of g.order) {
+          const ws = nb.get(n);
+          const sx = d3.sum(ws, ([m, w]) => w * Math.cos(m.th)), sy = d3.sum(ws, ([m, w]) => w * Math.sin(m.th));
+          pos.set(n, wrap((ws.length ? Math.atan2(sy, sx) : n.th) - mid) * 0.7 + wrap(n.th - mid) * 0.3);
+        }
+        g.order.sort((a, b) => pos.get(a) - pos.get(b));
+      }
+      place();
+    }
+    const cx = W / 2, cy = H / 2;
+    for (const n of nodes) { n.x = cx + R * Math.cos(n.th); n.y = cy + R * Math.sin(n.th); }
+    const longest = d3.max(nodes, n => n.p.id.length) || 8;
+    RC = {x: cx, y: cy, R, out: d3.max(nodes, n => n.rad) + 10 + Math.min(longest, 20) * 5.6};
+    sim = d3.forceSimulation(nodes);
   } else {
     // free force layout; players with no link are placed on a ring outside afterwards
     const linked = nodes.filter(n => n.g_deg);
     spiral([...linked].sort((a, b) => b.g_str - a.g_str), W / 2, H / 2, 10);
+    for (const n of linked) { n.x += jit(60); n.y += jit(60); }
     sim = d3.forceSimulation(linked)
       .force("link", d3.forceLink(links).distance(l => 24 + 120 / Math.sqrt(l.w)).strength(l => Math.min(1, l.w / 30)))
       .force("charge", d3.forceManyBody().strength(small ? -300 : -70).distanceMax(320))
@@ -741,25 +911,24 @@ function drawNetwork() {
       .force("x", d3.forceX(W / 2).strength(0.05)).force("y", d3.forceY(H / 2).strength(0.05));
   }
   sim.stop();
-  for (let i = 0; i < 320; i++) sim.tick();
+  if (layout !== "radial") for (let i = 0; i < 320; i++) sim.tick();
   if (layout === "force") {
     const linked = nodes.filter(n => n.g_deg), iso = nodes.filter(n => !n.g_deg);
     const cx = d3.mean(linked, n => n.x) ?? W / 2, cy = d3.mean(linked, n => n.y) ?? H / 2;
     const R = (d3.max(linked, n => Math.hypot(n.x - cx, n.y - cy)) || 100) + 30;
     iso.forEach((n, i) => { const a = 2 * Math.PI * i / iso.length; n.x = cx + R * Math.cos(a); n.y = cy + R * Math.sin(a); });
-    for (const g of groups) { g.cx = d3.mean(g.nodes, n => n.x); g.cy = d3.mean(g.nodes, n => n.y); }
-  } else {
-    for (const g of groups) { g.cx = d3.mean(g.nodes, n => n.x); g.r = d3.max(g.nodes, n => Math.hypot(n.x - g.cx, 0)) || 10;
-      g.top_y = d3.min(g.nodes, n => n.y - n.rad); g.cy = d3.mean(g.nodes, n => n.y); }
+  } else if (layout === "clusters") {
+    for (const g of groups) { g.cx = d3.mean(g.nodes, n => n.x); g.top_y = d3.min(g.nodes, n => n.y - n.rad); }
   }
   sim.alpha(0).on("tick", paintNetwork);
 
-  gE.selectAll("line").data(links, l => l.source.p.id + "|" + l.target.p.id).join("line")
+  gE.selectAll("path.edge").data(links, l => l.source.p.id + "|" + l.target.p.id).join("path")
     .attr("class", "edge").attr("stroke-width", l => ww(l.w))
-    .attr("stroke-opacity", l => cross(l) ? Math.min(0.06, wo(l.w)) : wo(l.w));
+    .attr("stroke-opacity", l => cross(l) ? Math.min(0.06, wo(l.w)) : layout === "radial" ? Math.min(0.55, wo(l.w) * 1.25) : wo(l.w));
   const ng = gN.selectAll("g.node").data(nodes, n => n.p.id).join(enter => {
       const g = enter.append("g").attr("class", "node");
       g.append("circle").attr("class", "player-dot");
+      g.append("circle").attr("class", "gloss").attr("fill", "url(#gloss)");
       g.append("circle").attr("class", "ring").attr("aria-hidden", "true");
       g.append("circle").attr("class", "hit").attr("fill", "transparent").attr("stroke", "none");
       return g;
@@ -772,7 +941,7 @@ function drawNetwork() {
       focus(n.p.id);
     })
     .on("mousemove", (ev, n) => playerTip(ev, n, [[SZ[sk].label, SZ[sk].fmt ? SZ[sk].fmt(n[sk]) : fmt(n[sk], sk)],
-      ["Teammates linked", String(n.g_deg)], ["Group", n.grp.label]]))
+      ["Teammates linked", String(n.g_deg)], [GROUP_TITLE[by].replace(/s$/, ""), n.grp.label]]))
     .on("mouseleave", hideTip)
     .on("click", (ev, n) => { ev.stopPropagation(); focus(n.p.id); })
     .call(d3.drag()
@@ -780,12 +949,24 @@ function drawNetwork() {
       .on("drag", (ev, n) => { n.fx = ev.x; n.fy = ev.y; })
       .on("end", (ev, n) => { if (!ev.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
   ng.select(".player-dot").attr("r", n => n.rad).attr("fill", nodeColour);
+  ng.select(".gloss").attr("r", n => n.rad).style("display", $("nodeStyle").value === "flat" ? "none" : null);
   ng.select(".ring").attr("r", n => n.rad + 4);
   ng.select("circle.hit").attr("r", n => Math.max(n.rad + 3, 8));
-  // group captions above each cluster
-  gC.selectAll("text").data(layout === "clusters" ? groups : [], g => g.id).join("text")
+  // group captions: above each cluster when grouped; an arc inside the ring with its name when radial
+  gC.selectAll("*").remove();
+  if (layout === "clusters") gC.selectAll("text").data(groups).join("text")
     .attr("class", "grp-lbl").attr("text-anchor", "middle")
     .attr("x", g => g.cx).attr("y", g => g.top_y - 22).text(g => g.label);
+  if (layout === "radial") {
+    const ri = RC.R - d3.max(nodes, n => n.rad) - 7, arc = d3.arc().innerRadius(ri - 5).outerRadius(ri).cornerRadius(2);
+    const gg = gC.append("g").attr("transform", `translate(${RC.x},${RC.y})`);
+    gg.selectAll("path").data(groups).join("path").attr("class", "grp-arc").attr("fill", g => g.c)
+      .attr("d", g => arc({startAngle: g.a0 + 0.004, endAngle: Math.max(g.a0 + 0.012, g.a1 - 0.004)}));
+    gg.selectAll("text").data(groups.filter(g => (g.a1 - g.a0) * ri > 40)).join("text").attr("class", "grp-lbl")
+      .attr("text-anchor", g => { const c = Math.sin((g.a0 + g.a1) / 2); return Math.abs(c) < 0.3 ? "middle" : c > 0 ? "end" : "start"; })
+      .attr("dy", "0.35em")
+      .attr("x", g => (ri - 14) * Math.sin((g.a0 + g.a1) / 2)).attr("y", g => -(ri - 14) * Math.cos((g.a0 + g.a1) / 2)).text(g => g.label);
+  }
   paintNetwork();
   labelSet();
   drawLegend();
@@ -793,10 +974,11 @@ function drawNetwork() {
 
   const iso = nodes.filter(n => !n.g_deg).length;
   $("netNote").textContent = !nodes.length ? `${T.name} played no matches in the selected seasons.` :
-    `${nodes.length} players, ${links.length} links. ` +
-    (iso ? `${iso} players share fewer than ${minS} games with anyone. ` : "") +
-    (layout === "clusters" ? `Groups are teammate communities (Louvain, on games played together), ordered by era and labelled with the middle 80% of their seasons. ` : "") +
-    `Network measures use only the links drawn, so they change with the seasons and the threshold. Rate stats need ${FLOOR.net.bf} balls faced or ${FLOOR.net.bb} balls bowled; players below that are drawn at the smallest size.`;
+    `${nodes.length} of ${all.length} players (most games first), ${links.length} links. ` +
+    (iso ? `${iso} players share fewer than ${minS} games with anyone drawn. ` : "") +
+    (by === "cluster" ? `Teammate groups are communities (Louvain, on games played together), ordered by era and labelled with the middle 80% of their seasons. ` : "") +
+    (layout === "radial" ? `Radial: players sit round a ring by group, each placed near the teammates they played most with; links curve through the middle. ` : "") +
+    `Network measures use only the players and links drawn, so they change with the player count, the seasons and the threshold. Rate stats need ${FLOOR.net.bf} balls faced or ${FLOOR.net.bb} balls bowled; players below that are drawn at the smallest size.`;
   const recalculatePath = pathActive;
   focus(focused && idx.has(focused) ? focused : null);
   syncPathOptions();
@@ -804,13 +986,18 @@ function drawNetwork() {
 }
 
 function paintNetwork() {
-  gE.selectAll("line").attr("x1", l => l.source.x).attr("y1", l => l.source.y).attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+  gE.selectAll("path.edge").attr("d", edgePath);
   gN.selectAll("g.node").attr("transform", n => `translate(${n.x},${n.y})`);
-  gL.selectAll("text").attr("x", n => n.x).attr("y", n => n.y - n.rad - 4);
+  placeLabels();
 }
 
 function focus(id) {
-  if (id && !nodes.some(n => n.p.id === id)) return false;
+  if (id && !nodes.some(n => n.p.id === id)) {
+    const p = T.players.find(p => p.id === id);
+    if (!p || !totals(p).m) return false;
+    keep.add(id); focused = id; drawNetwork();   // drawNetwork focuses them once drawn
+    return true;
+  }
   focused = id;
   pathActive = false;
   currentPath = [];
@@ -820,11 +1007,10 @@ function focus(id) {
   const side = $("side");
   if (!id) {
     gN.selectAll("g.node").classed("faded", false);
-    gE.selectAll("line").classed("hi", false).classed("faded", false);
+    gE.selectAll("path.edge").classed("hi", false).classed("faded", false);
     side.replaceChildren(
-      el("p", {class: "eyebrow"}, "Graph inspector"),
-      el("h3", {}, "Teammate groups"),
-      el("p", {class: "muted"}, "Players who shared the most games, found from the links drawn. Click a group to pick it out, or a player to see their teammates.")
+      el("h3", {}, GROUP_TITLE[$("colourBy").value]),
+      el("p", {class: "muted"}, ($("colourBy").value === "cluster" ? "Players who shared the most games, found from the links drawn. " : "") + "Click a group to pick it out, or a player to see their teammates.")
     );
     const ul = el("ul", {class: "grp-list"});
     for (const g of groups) {
@@ -833,7 +1019,7 @@ function focus(id) {
       li.append(b, el("div", {class: "muted"}, `${g.nodes.length} players · ` + g.top.map(n => n.p.name).join(", ")));
       li.onclick = () => {
         gN.selectAll("g.node").classed("faded", d => d.grp !== g);
-        gE.selectAll("line").classed("hi", false).classed("faded", l => l.source.grp !== g || l.target.grp !== g);
+        gE.selectAll("path.edge").classed("hi", false).classed("faded", l => l.source.grp !== g || l.target.grp !== g);
       };
       ul.append(li);
     }
@@ -854,10 +1040,10 @@ function focus(id) {
   const nb = new Set([id]);
   for (const l of links) if (l.source.p.id === id || l.target.p.id === id) { nb.add(l.source.p.id); nb.add(l.target.p.id); }
   gN.selectAll("g.node").classed("faded", d => !nb.has(d.p.id));
-  gE.selectAll("line").classed("hi", l => l.source.p.id === id || l.target.p.id === id)
+  gE.selectAll("path.edge").classed("hi", l => l.source.p.id === id || l.target.p.id === id)
     .classed("faded", l => !(l.source.p.id === id || l.target.p.id === id));
 
-  side.replaceChildren(el("p", {class: "eyebrow"}, "Selected player"), el("h3", {}, n.p.name));
+  side.replaceChildren(el("h3", {}, n.p.name));
   const ds = n.p.dates.filter(d => inWindow(d.slice(0, 4)));
   const a = n.p.dob && ds.length ? (new Date(ds.at(-1)) - new Date(n.p.dob)) / YEAR : null;
   side.append(el("p", {class: "muted"}, `${n.role}${n.t.st ? ", keeper" : ""}${n.p.country ? " · " + n.p.country : ""}${a ? " · age " + Math.floor(a) + " at last game" : ""}`));
@@ -865,7 +1051,7 @@ function focus(id) {
   for (const [k, v] of [["Matches", fmt(n.m)], ["Runs", fmt(n.r)], ["Batting SR", fmt(n.sr, "sr")], ["Batting avg", fmt(n.avg, "avg")],
     ["High score", String(n.t.hs)], ["Wickets", fmt(n.w)], ["Economy", fmt(n.eco, "eco")], ["Catches", fmt(n.ct)],
     ...NETSTATS.map(s => [s.label.replace(/ \(.*\)$/, ""), `${s.fmt(n[s.k])} (#${1 + nodes.filter(o => o[s.k] > n[s.k]).length} of ${nodes.length})`]),
-    ["Teammate group", n.grp ? n.grp.label : "-"]]) {
+    ["Teammate group", n.comm ? n.comm.label : "-"]]) {
     const tr = el("tr"); tr.append(el("td", {class: "muted"}, k), el("td", {}, v)); tb.append(tr);
   }
   side.append(tb, el("h3", {style: "margin-top:12px"}, `Played with (${mates.length})`));
@@ -900,7 +1086,7 @@ let pathActive = false;
 let currentPath = [];
 function syncPathOptions() {
   const sorted = [...nodes].sort((a, b) => a.p.name.localeCompare(b.p.name) || a.p.id.localeCompare(b.p.id));
-  $("names").replaceChildren(...sorted.map(({p}) => el("option", {value: p.name})));
+  $("names").replaceChildren(...T.players.filter(p => totals(p).m).sort((a, b) => a.name.localeCompare(b.name)).map(p => el("option", {value: p.name})));
   for (const control of [$("pathFrom"), $("pathTo")]) {
     const previous = control.value;
     control.replaceChildren(
@@ -959,7 +1145,7 @@ function showPath() {
     const a = source.p.id, b = target.p.id;
     return pathNodes.has(a) && pathNodes.has(b) && (previous.get(a) === b || previous.get(b) === a);
   };
-  gE.selectAll("line").classed("hi", isPathEdge).classed("faded", edge => !isPathEdge(edge));
+  gE.selectAll("path.edge").classed("hi", isPathEdge).classed("faded", edge => !isPathEdge(edge));
   result.textContent = `${ids.length - 1} ${ids.length === 2 ? "link" : "links"} · ${ids.map(id => byId.get(id).name).join(" → ")}`;
 
   const steps = el("ol", {class: "conn-list"});
@@ -971,7 +1157,6 @@ function showPath() {
     steps.append(step);
   }
   $("side").replaceChildren(
-    el("p", {class: "eyebrow"}, "Teammate path"),
     el("h3", {}, "Shared-match connections"),
     steps,
     el("p", {class: "muted"}, "Source: Cricsheet, aggregated shared matches")
@@ -984,6 +1169,33 @@ for (const id of ["pathFrom", "pathTo"]) $(id).addEventListener("change", () => 
   else $("pathResult").replaceChildren();
 });
 $("fitGraph").addEventListener("click", () => fit(true));
+$("rerunGraph").addEventListener("click", () => { seed++; drawNetwork(); });
+for (const [id, k] of [["zoomIn", 1.4], ["zoomOut", 1 / 1.4]]) $(id).addEventListener("click", () =>
+  (reducedMotion.matches ? net : net.transition().duration(220)).call(zoom.scaleBy, k));
+// full screen: the browser API where there is one, otherwise the card is pinned over the page
+{
+  const card = document.querySelector('[data-panel="net"]'), btn = $("fullGraph");
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const apply = on => {
+    card.classList.toggle("is-full", on);
+    btn.textContent = on ? "Exit full screen" : "Full screen"; btn.setAttribute("aria-pressed", String(on));
+    requestAnimationFrame(() => {
+      const h = on ? Math.max(320, innerHeight - $("net").getBoundingClientRect().top - 20) + "px" : "";
+      $("net").style.height = h; $("side").style.maxHeight = h;
+      drawNetwork();
+    });
+  };
+  btn.addEventListener("click", () => {
+    const on = card.classList.contains("is-full");
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (!on && (card.requestFullscreen || card.webkitRequestFullscreen)) {
+      // some browsers and embedded views refuse; fill the window instead
+      try { Promise.resolve((card.requestFullscreen || card.webkitRequestFullscreen).call(card)).catch(() => apply(true)); } catch (e) { apply(true); }
+    } else apply(!on);
+  });
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => apply(fsEl() === card));
+  addEventListener("keydown", e => { if (e.key === "Escape" && card.classList.contains("is-full") && !fsEl()) apply(false); });
+}
 $("clearGraph").addEventListener("click", () => { focus(null); fit(); });
 
 // ---------- age scatter: one dot per player-season per team, all teams ----------
@@ -1245,7 +1457,7 @@ function setTeam(slug) {
   T = bySlug.get(slug) || TEAMS[0];
   $("team").value = T.slug;
   byId = new Map(T.players.map(p => [p.id, p]));
-  pos.clear(); focused = null; pathActive = false; $("find").value = "";
+  pos.clear(); keep.clear(); focused = null; pathActive = false; $("find").value = "";
   $("pathFrom").value = ""; $("pathTo").value = ""; $("pathResult").replaceChildren();
   try { history.replaceState(null, "", "#" + T.slug); } catch (e) {}
 }
@@ -1257,8 +1469,17 @@ function windowChanged() {
 $("team").onchange = teamChanged;
 $("from").onchange = $("to").onchange = windowChanged;
 $("sizeBy").onchange = drawNetwork;
-$("layout").onchange = drawNetwork;
-$("colourBy").onchange = () => { gN.selectAll(".player-dot").attr("fill", nodeColour); drawLegend(); };
+document.querySelectorAll("#laySeg button").forEach(b => b.onclick = () => {
+  LAYOUT = b.dataset.lay; seed = 0;
+  document.querySelectorAll("#laySeg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  drawNetwork();
+});
+$("colourBy").onchange = drawNetwork;
+$("hideIso").onchange = drawNetwork;
+$("edgeStyle").onchange = paintNetwork;
+$("nodeStyle").onchange = () => { const flat = $("nodeStyle").value === "flat"; net.classed("bubble", !flat); gN.selectAll(".gloss").style("display", flat ? "none" : null); };
+$("netMore").onclick = () => { NET_N = NET_STEPS.find(x => x > NET_N) ?? Infinity; drawNetwork(); };
+$("netFewer").onclick = () => { const cap = Math.min(NET_N, current().length); NET_N = [...NET_STEPS].reverse().find(x => x < cap) ?? NET_STEPS[0]; drawNetwork(); };
 $("minShared").oninput = () => { $("minSharedV").textContent = $("minShared").value; drawNetwork(); };
 $("yStat").onchange = drawScatter;
 $("find").oninput = () => $("find").setCustomValidity("");
@@ -1266,8 +1487,8 @@ $("find").onchange = () => {
   const search = $("find");
   const name = search.value.trim().toLowerCase();
   if (!name) { focus(null); return; }
-  const n = nodes.find(({p}) => p.name.toLowerCase() === name);
-  if (n) { focus(n.p.id); return; }
+  const p = T.players.find(p => p.name.toLowerCase() === name && totals(p).m);
+  if (p) { focus(p.id); return; }
   search.setCustomValidity("No player with that name in the current team and season range.");
   search.reportValidity();
 };
