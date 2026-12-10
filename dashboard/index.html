@@ -161,8 +161,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; display: grid
 .edge { stroke: var(--edge); }
 .edge.hi { stroke: var(--accent); }
 .band { fill: var(--ink); opacity: .09; }
-.fitband { fill: var(--s2); opacity: .2; }
-.fitline { fill: none; stroke: var(--s2); stroke-width: 2.5px; }
+.fitband { fill: var(--ink-2); opacity: .18; }
+.fitline { fill: none; stroke: var(--ink-2); stroke-width: 2.5px; }
+.outlier { fill: var(--ink); fill-opacity: .7; stroke: var(--surface); stroke-width: .8px; }
 .rawdot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2px; }
 .trendline { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; }
 .trenddot { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5px; }
@@ -247,7 +248,8 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
   .card-head { gap: 12px 20px; margin-bottom: 14px; }
   .note { font-size: 13.5px; }
   .legend { font-size: 13.5px; gap: 6px 14px; align-items: center; }
-  .legend .fit::before { width: 16px; height: 3px; border-radius: 2px; background: var(--s2); vertical-align: 3px; }
+  .legend .fit::before { width: 16px; height: 3px; border-radius: 2px; background: var(--ink-2); vertical-align: 3px; }
+  .legend .outl::before { width: 7px; height: 7px; background: var(--ink); opacity: .7; }
   .age-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0 4px; }
   .age-facts div { background: var(--sunk); border-radius: var(--r-s); padding: 12px 14px; min-width: 0; }
   .age-facts small { display: block; font-size: 12.5px; color: var(--ink-2); }
@@ -1327,6 +1329,7 @@ function legendSc() {
     lg.append(b);
   }
   if (AGE_MODE !== "dots") lg.append(el("span", {class: "ramp"}, "fewer to more player-seasons"));
+  if (AGE_MODE === "kde") lg.append(el("span", {class: "outl"}, "outside the outermost contour"));
   lg.append(el("span", {class: "trend"}, "median by age, smoothed (band: middle half; open dots: each age on its own)"));
   if ($("trendFit").value !== "0") lg.append(el("span", {class: "fit"}, ($("trendFit").value === "2" ? "quadratic" : "linear") + " fit, 95% band"));
 }
@@ -1420,8 +1423,7 @@ function drawScatter() {
 
   if (outliers.length) {
     if (mode === "kde") sc.append("g").selectAll("circle").data(outliers).join("circle")
-      .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 3)
-      .attr("fill", d => teamColor(d.t)).attr("fill-opacity", 0.85).attr("stroke", "var(--surface)").attr("stroke-width", 0.8);
+      .attr("class", "outlier").attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 3);
     const mx = d3.median(shown, d => d.x), my = d3.median(shown, d => d.y);
     const sx = d3.deviation(shown, d => d.x) || 1, sy = d3.deviation(shown, d => d.y) || 1;
     const far = d => Math.hypot((d.x - mx) / sx, (d.y - my) / sy);
