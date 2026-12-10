@@ -399,6 +399,7 @@ h3.mini { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--ink-2
         <option value="role">Role</option>
         <option value="era">First season</option>
         <option value="country">Country</option>
+        <option value="team" id="grpTeamOpt">Team</option>
       </select></label>
       <label class="ctl">Size by <select id="sizeBy"></select></label>
     </div>
@@ -560,6 +561,46 @@ const $ = id => document.getElementById(id);
 const RATE = new Set(["sr", "avg", "rpi", "bnd", "eco", "bavg", "bsr", "dot", "wpm"]);
 const fmt = (v, k) => v == null ? "-" : RATE.has(k) ? d3.format(k === "wpm" ? ".2f" : ".1f")(v) : d3.format(",")(Math.round(v));
 const TEAMS = DATA.teams, bySlug = new Map(TEAMS.map(t => [t.slug, t]));
+// the whole league as one "team": each player's stats summed across franchises (p.teams keeps season -> team -> matches),
+// and each pair's games together summed over every franchise they shared
+const ALL = (() => {
+  const P = new Map(), E = new Map(), mps = {};
+  for (const t of TEAMS) {
+    for (const [s, n] of Object.entries(t.matches_per_season)) mps[s] = (mps[s] || 0) + n;
+    for (const p of t.players) {
+      let q = P.get(p.id);
+      if (!q) { q = {...p, seasons: {}, dates: [], teams: {}}; P.set(p.id, q); }
+      q.dates.push(...p.dates);
+      for (const [s, v] of Object.entries(p.seasons)) {
+        const o = q.seasons[s] || (q.seasons[s] = {});
+        for (const k in v) o[k] = k === "hs" ? Math.max(o[k] || 0, v[k]) : (o[k] || 0) + v[k];
+        if (v.m) (q.teams[s] || (q.teams[s] = {}))[t.slug] = v.m;
+      }
+    }
+    for (const e of t.edges) {
+      const [a, b] = e.a < e.b ? [e.a, e.b] : [e.b, e.a], k = a + "|" + b;
+      let o = E.get(k);
+      if (!o) { o = {a, b, s: {}}; E.set(k, o); }
+      for (const [s, g] of Object.entries(e.s)) o.s[s] = (o.s[s] || 0) + g;
+    }
+  }
+  for (const q of P.values()) q.dates.sort();
+  return {slug: "all", name: "All teams", active: true, all: true, matches_per_season: mps, players: [...P.values()], edges: [...E.values()]};
+})();
+bySlug.set("all", ALL);
+// a player's team in the window: the franchise they played most matches for
+function mainTeam(p) {
+  if (!T.all) return T;
+  const c = {};
+  for (const [s, ts] of Object.entries(p.teams)) if (inWindow(s)) for (const k in ts) c[k] = (c[k] || 0) + ts[k];
+  const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  return best ? bySlug.get(best[0]) : null;
+}
+function teamList(p) {
+  const c = {};
+  for (const [s, ts] of Object.entries(p.teams || {})) if (inWindow(s)) for (const k in ts) c[k] = (c[k] || 0) + ts[k];
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, m]) => `${k.toUpperCase()} ${m}`).join(", ");
+}
 const allSeasons = [...new Set(TEAMS.flatMap(t => Object.keys(t.matches_per_season)))].sort();
 let T = TEAMS[0], byId = new Map();
 
@@ -593,7 +634,7 @@ function current() {
   return T.players.map(p => {
     const t = totals(p);
     if (!t.m) return null;
-    const o = {p, t, role: role(t), ovs: overseas(p)};
+    const o = {p, t, role: role(t), ovs: overseas(p), team: mainTeam(p)};
     for (const s of STATS) o[s.k] = s.f(t, FLOOR.net);
     return o;
   }).filter(Boolean);
@@ -624,6 +665,7 @@ function playerTip(ev, o, extra = []) {
     ["Matches", fmt(o.m)],
     ["Runs", fmt(o.r) + (o.t.bf ? ` (SR ${d3.format(".1f")(100 * o.t.r / o.t.bf)})` : "")],
     ["Wickets", fmt(o.w) + (o.t.bb ? ` (econ ${d3.format(".2f")(6 * o.t.rc / o.t.bb)})` : "")],
+    ...(T.all && o.p.teams ? [["Teams (matches)", teamList(o.p)]] : []),
     ...extra]);
   moveTip(ev);
 }
@@ -636,7 +678,7 @@ for (const t of TEAMS) {
   const yrs = Object.keys(t.matches_per_season);
   (t.active ? og1 : og2).append(el("option", {value: t.slug}, t.active ? t.name : `${t.name} (${yrs[0]}-${yrs.at(-1)})`));
 }
-$("team").append(og1, og2);
+$("team").append(el("option", {value: "all"}, "All teams"), og1, og2);
 // graph metrics, computed on the links drawn (current team, seasons and shared-games threshold)
 const NETSTATS = [
   {k: "g_deg", label: "Teammates linked (degree)", fmt: d3.format(",")},
@@ -808,7 +850,7 @@ function communities(nodes, adj) {
 
 const CLUSTER_C = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)"];
 let groups = [];
-const GROUP_TITLE = {cluster: "Teammate groups", role: "Role", era: "First season", country: "Country"};
+const GROUP_TITLE = {cluster: "Teammate groups", role: "Role", era: "First season", country: "Country", team: "Team (most matches)"};
 const nodeColour = n => n.grp ? n.grp.c : "var(--t-old)";
 let eraScale = () => "var(--s1)";
 function drawLegend() {
@@ -821,7 +863,12 @@ function drawLegend() {
 function groupBy(by, teamGroups) {
   if (by === "cluster") return teamGroups;
   let key, order, label, colour;
-  if (by === "role") {
+  if (by === "team") {
+    key = n => n.team ? (n.team.active ? n.team.slug : "old") : "old";
+    order = [...TEAMS.filter(t => t.active).map(t => t.slug), "old"];
+    label = k => k === "old" ? "Former teams" : k.toUpperCase();
+    colour = k => k === "old" ? "var(--t-old)" : teamColor(bySlug.get(k));
+  } else if (by === "role") {
     key = n => n.role; order = ROLES.map(r => r.k); label = k => k + "s"; colour = k => roleColor[k];
   } else if (by === "country") {
     const cnt = d3.rollup(nodes, v => v.length, n => n.p.country || "Unknown");
@@ -847,6 +894,7 @@ function spiral(items, cx, cy, gap) {
 function drawNetwork() {
   if (!$("net").clientWidth) return;   // hidden tab: drawn when shown
   const W = $("net").clientWidth, H = $("net").clientHeight;
+  if (!T.all && $("colourBy").value === "team") $("colourBy").value = "cluster";
   const minS = +$("minShared").value, sk = $("sizeBy").value, layout = LAYOUT, by = $("colourBy").value;
   // the N players with most games in the window, plus anyone asked for by name
   const all = current().sort((a, b) => b.t.m - a.t.m || a.p.id.localeCompare(b.p.id));
@@ -860,6 +908,15 @@ function drawNetwork() {
       if (d3.sum(sharedSeasons(e), ([, g]) => g) >= minS) mates.add(e.a === focused ? e.b : e.a);
     }
     shown = all.filter(o => mates.has(o.p.id));
+  } else if (T.all) {
+    // the players in the strongest pairs (most games together), pair by pair until N players are in
+    const inW = new Set(all.map(o => o.p.id)), pick = new Set();
+    const pairs = [];
+    for (const e of T.edges) if (inW.has(e.a) && inW.has(e.b)) { const w = d3.sum(sharedSeasons(e), ([, g]) => g); if (w) pairs.push([e, w]); }
+    pairs.sort((a, b) => b[1] - a[1]);
+    for (const [e] of pairs) { if (pick.size >= NET_N) break; pick.add(e.a); pick.add(e.b); }
+    shown = all.filter(o => pick.has(o.p.id));
+    for (const id of keep) if (!pick.has(id)) { const o = all.find(o => o.p.id === id); if (o) shown.push(o); }
   } else {
     shown = all.slice(0, NET_N);
     for (const id of keep) if (!shown.some(o => o.p.id === id)) { const o = all.find(o => o.p.id === id); if (o) shown.push(o); }
@@ -883,6 +940,7 @@ function drawNetwork() {
   $("netFewer").disabled = ego || Math.min(NET_N, all.length) <= NET_STEPS[0];
   $("netMore").disabled = ego || NET_N >= all.length;
   document.querySelectorAll("#egoSeg button").forEach(b => b.disabled = !focused);
+  $("grpTeamOpt").disabled = !T.all;
 
   const adj = graphMetrics(nodes, links);
   for (const n of nodes) {
@@ -1068,7 +1126,7 @@ function drawNetwork() {
 
   const iso = nodes.filter(n => !n.g_deg).length;
   $("netNote").textContent = !nodes.length ? `${T.name} played no matches in the selected seasons.` :
-    `${nodes.length} of ${all.length} players (most games first), ${links.length} links. ` +
+    `${nodes.length} of ${all.length} players (${ego ? "the selected player and their teammates" : T.all ? "from the pairs with most games together, any team" : "most games first"}), ${links.length} links. ` +
     (iso ? `${iso} players share fewer than ${minS} games with anyone drawn. ` : "") +
     (by === "cluster" ? `Teammate groups are communities (Louvain, on games played together), ordered by era and labelled with the middle 80% of their seasons. ` : "") +
     (layout === "radial" ? `Radial: players sit round a ring by group, each placed near the teammates they played most with; links curve through the middle. ` : "") +
@@ -1147,6 +1205,7 @@ function focus(id) {
   side.replaceChildren(el("h3", {}, n.p.name));
   const ds = n.p.dates.filter(d => inWindow(d.slice(0, 4)));
   const a = n.p.dob && ds.length ? (new Date(ds.at(-1)) - new Date(n.p.dob)) / YEAR : null;
+  if (T.all) side.append(el("p", {class: "muted"}, "Teams (matches): " + teamList(n.p)));
   side.append(el("p", {class: "muted"}, `${n.role}${n.t.st ? ", keeper" : ""}${n.p.country ? " · " + n.p.country : ""}${a ? " · age " + Math.floor(a) + " at last game" : ""}`));
   const tb = el("table");
   for (const [k, v] of [["Matches", fmt(n.m)], ["Runs", fmt(n.r)], ["Batting SR", fmt(n.sr, "sr")], ["Batting avg", fmt(n.avg, "avg")],
@@ -1679,7 +1738,7 @@ function drawCompSc() {
 function subtitle() {
   const n = allSeasons.filter(inWindow).reduce((a, s) => a + (T.matches_per_season[s] || 0), 0);
   const w = `${$("from").value}${$("from").value !== $("to").value ? " to " + $("to").value : ""}`;
-  $("subtitle").textContent = `${T.name} · ${w} · ${n} team matches`;
+  $("subtitle").textContent = T.all ? `All teams · ${w} · ${Math.round(n / 2)} matches` : `${T.name} · ${w} · ${n} team matches`;
 }
 function setTeam(slug) {
   T = bySlug.get(slug) || TEAMS[0];
@@ -1740,7 +1799,7 @@ function parseHash() {
   return o;
 }
 const HASH = parseHash();
-setTeam(bySlug.has(HASH.team) ? HASH.team : "kkr");
+setTeam(bySlug.has(HASH.team) ? HASH.team : "all");
 windowChanged();
 $("replV").textContent = d3.format("+.2f")(COMP.rules.replacement) + " SD";
 drawHeat(); drawCompSide(); drawCompSc();

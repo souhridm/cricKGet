@@ -153,7 +153,10 @@ unless the nav toggle picks one.
 
 ## Network view
 
-- **Players.** The players with most games in the selected seasons, 20 to all of them (minus and plus buttons).
+- **All teams (default).** The league-wide graph: players are added pair by pair, strongest pairs first (most
+  games together across all franchises), until the player count is reached. Pick a franchise in the Team list to
+  show only that team.
+- **Players.** On a team, the players with most games in the selected seasons, 20 to all of them (minus and plus buttons).
   A player searched for or opened from a link is always drawn.
 - **Layout.** *Grouped* (default) draws each group as a compact spiral (best-linked players in the middle), groups
   side by side in order. *Radial* puts every player on one ring, groups in order with gaps between them; inside a
@@ -162,7 +165,8 @@ unless the nav toggle picks one.
   ring outside. Layouts are settled before drawing; *Re-run layout* starts again from new positions.
 - **Group by.** Teammate group (Louvain community detection on games played together, ordered by era and captioned
   with the middle 80% of their seasons; groups of one or two join "Few shared games"), role, first season in the
-  window, or country (the seven most common, then Other). Grouping sets both colour and layout.
+  window, country (the seven most common, then Other), or, in All teams, team (each player's franchise with most
+  games in the window; defunct franchises join "Former teams"). Grouping sets both colour and layout.
 - **Size by: network position.** Computed on the players and links drawn, so they change with the player count, the
   seasons and the threshold: teammates linked (degree); games with linked teammates (weighted degree); bridging
   between groups (betweenness, unweighted, normalised); linked to well-linked players (eigenvector centrality).
@@ -173,7 +177,7 @@ unless the nav toggle picks one.
 
 ## Definitions
 
-- Stats count only games played for that franchise. Season = calendar year of the match.
+- Stats count only games played for that franchise; in All teams they are summed across franchises. Season = calendar year of the match.
 - Edge weight = games both players were in the match squad. From 2023 Cricsheet lists 12 per side, so the impact player counts.
 - Runs conceded include wides and no-balls, not byes or leg byes. Bowler wickets exclude run outs and retirements.
 - Network and table: rate stats need 60 balls faced or 120 balls bowled across the selected seasons.
